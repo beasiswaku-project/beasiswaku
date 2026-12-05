@@ -47,7 +47,7 @@ class PendaftaranController extends Controller
     {
         abort_if($pendaftaran->isDraft(), 404);
 
-        $pendaftaran->load(['mahasiswa.user', 'program.penyedia', 'dokumen']);
+        $pendaftaran->load(['mahasiswa.user', 'program.penyedia', 'program.persyaratan', 'dokumen', 'jadwalWawancara']);
 
         return view('admin.pendaftaran.show', [
             'pendaftaran' => $pendaftaran,

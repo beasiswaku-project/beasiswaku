@@ -1,0 +1,81 @@
+@php($isFiltered = array_filter($filter) !== [])
+
+<x-layouts.app title="Jadwal wawancara" :breadcrumbs="['Admin', 'Seleksi', 'Jadwal wawancara']">
+    <h1 class="text-3xl font-semibold tracking-tight">Seleksi</h1>
+    <p class="mt-2 text-gray-500">Jadwal wawancara dibuat dari halaman detail pendaftaran yang dokumen wajibnya sudah valid.</p>
+
+    <x-seleksi.tabs class="mt-8" />
+
+    <x-flash class="mt-6" />
+
+    <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
+        <div class="border-b border-gray-200 p-5">
+            <form method="GET" action="{{ route('admin.jadwal-wawancara.index') }}" class="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <label for="filter-program" class="sr-only">Filter program</label>
+                <select id="filter-program" name="program" class="block w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto sm:max-w-xs">
+                    <option value="">Semua program</option>
+                    @foreach ($daftarProgram as $program)
+                        <option value="{{ $program->id }}" @selected(($filter['program'] ?? '') == $program->id)>{{ $program->judul }}</option>
+                    @endforeach
+                </select>
+
+                <label for="filter-status" class="sr-only">Filter status</label>
+                <select id="filter-status" name="status" class="block w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+                    <option value="">Semua status</option>
+                    @foreach ($daftarStatus as $status)
+                        <option value="{{ $status->value }}" @selected(($filter['status'] ?? '') === $status->value)>{{ $status->label() }}</option>
+                    @endforeach
+                </select>
+
+                <div class="flex items-center gap-3">
+                    <x-button variant="secondary">Terapkan</x-button>
+                    @if ($isFiltered)
+                        <a href="{{ route('admin.jadwal-wawancara.index') }}" class="text-sm font-medium text-gray-500 hover:text-gray-900">Reset</a>
+                    @endif
+                </div>
+            </form>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+                <thead class="bg-gray-50 text-gray-900">
+                    <tr>
+                        <th scope="col" class="px-5 py-3.5 font-semibold">Waktu</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold">Pendaftar</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold">Lokasi atau tautan</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold">Status</th>
+                        <th scope="col" class="px-5 py-3.5"><span class="sr-only">Aksi</span></th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    @forelse ($jadwal as $item)
+                        <tr class="hover:bg-gray-50">
+                            <td class="px-5 py-4 whitespace-nowrap">{{ $item->tanggal->translatedFormat('j M Y, H:i') }}</td>
+                            <td class="px-5 py-4">
+                                <a href="{{ route('admin.pendaftaran.show', $item->pendaftaran) }}" class="font-medium hover:text-blue-600">{{ $item->pendaftaran->mahasiswa->user->nama }}</a>
+                                <p class="text-gray-500">{{ $item->pendaftaran->program->judul }}</p>
+                            </td>
+                            <td class="px-5 py-4 break-all text-gray-700">{{ $item->lokasi_atau_link }}</td>
+                            <td class="px-5 py-4"><x-jadwal.status-badge :jadwal="$item" /></td>
+                            <td class="px-5 py-4"><x-jadwal.aksi :jadwal="$item" /></td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-5 py-12 text-center text-gray-500">
+                                {{ $isFiltered ? 'Tidak ada jadwal yang cocok dengan filter ini.' : 'Belum ada jadwal wawancara.' }}
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+
+        @if ($jadwal->hasPages())
+            <div class="border-t border-gray-200 px-5 py-4">
+                {{ $jadwal->links() }}
+            </div>
+        @endif
+    </section>
+
+    <x-jadwal.ubah-dialog />
+</x-layouts.app>
