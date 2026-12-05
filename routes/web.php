@@ -14,6 +14,7 @@ Route::middleware(['auth', 'active'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', Admin\DashboardController::class)->name('dashboard');
         Route::get('/dashboard/kesenjangan', Admin\KesenjanganController::class)->name('dashboard.kesenjangan');
+        Route::get('/progress-sprint', Admin\ProgressSprintController::class)->name('progress-sprint');
 
         Route::resource('kategori', Admin\KategoriController::class)->except(['create', 'edit']);
         Route::resource('jenjang', Admin\JenjangController::class)->except(['create', 'edit']);

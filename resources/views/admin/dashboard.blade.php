@@ -4,10 +4,19 @@
             <h1 class="text-3xl font-semibold tracking-tight">Dashboard</h1>
             <p class="mt-2 text-gray-500">Selamat datang kembali, {{ auth()->user()->nama }}.</p>
         </div>
-        <a href="{{ route('admin.dashboard.kesenjangan') }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">
-            Dashboard kesenjangan
-            <x-icon name="arrow-right" class="size-4" />
-        </a>
+        <div class="flex flex-wrap gap-3">
+            <a href="{{ route('admin.dashboard.kesenjangan') }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">
+                Dashboard kesenjangan
+                <x-icon name="arrow-right" class="size-4" />
+            </a>
+            <a
+                href="{{ route('admin.progress-sprint') }}"
+                class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+            >
+                <x-icon name="clipboard-check" class="size-4" />
+                Progress Sprint 1
+            </a>
+        </div>
     </div>
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
