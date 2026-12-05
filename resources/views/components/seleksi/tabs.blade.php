@@ -6,6 +6,7 @@
      */
     $tabs = [
         ['label' => 'Pendaftaran', 'route' => 'admin.pendaftaran.index', 'active' => 'admin.pendaftaran.*'],
+        ['label' => 'Jadwal wawancara', 'route' => 'admin.jadwal-wawancara.index', 'active' => 'admin.jadwal-wawancara.*'],
         ['label' => 'Konfigurasi penilaian', 'route' => 'admin.konfigurasi-penilaian.index', 'active' => 'admin.konfigurasi-penilaian.*'],
     ];
 @endphp
