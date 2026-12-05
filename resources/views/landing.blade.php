@@ -9,5 +9,9 @@
         <x-landing.program :program="$programUnggulan" />
         <x-landing.cara-kerja />
         <x-landing.misi />
+        <x-landing.faq />
+        <x-landing.cta />
     </main>
+
+    <x-landing.footer />
 </x-layouts.base>
