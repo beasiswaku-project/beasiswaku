@@ -15,6 +15,7 @@
             ['label' => 'Beasiswa', 'icon' => 'graduation-cap', 'route' => 'admin.program.index', 'active' => ['admin.program.*', 'admin.penyedia.*']],
             ['label' => 'Seleksi', 'icon' => 'clipboard-check', 'route' => 'admin.pendaftaran.index', 'active' => ['admin.pendaftaran.*', 'admin.jadwal-wawancara.*', 'admin.konfigurasi-penilaian.*']],
             ['label' => 'Penerima', 'icon' => 'award', 'route' => 'admin.penerima.index', 'active' => ['admin.penerima.*', 'admin.laporan-studi.*']],
+            ['label' => 'Konten', 'icon' => 'megaphone', 'route' => 'admin.pengumuman.index', 'active' => 'admin.pengumuman.*'],
             ['label' => 'Pengguna', 'icon' => 'users', 'route' => 'admin.profil.index', 'active' => 'admin.profil.*'],
             ['label' => 'Laporan', 'icon' => 'file-text', 'route' => 'admin.dashboard.kesenjangan', 'active' => 'admin.dashboard.*'],
             ['label' => 'Pengaturan', 'icon' => 'settings', 'route' => 'admin.kategori.index', 'active' => ['admin.kategori.*', 'admin.jenjang.*', 'admin.wilayah.*']],
