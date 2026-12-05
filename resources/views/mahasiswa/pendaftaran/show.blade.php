@@ -13,19 +13,28 @@
             <p class="mt-2 text-gray-500">{{ $pendaftaran->program->penyedia->nama_penyedia }} · Deadline {{ $pendaftaran->program->deadline?->translatedFormat('j F Y') ?? '–' }}</p>
         </div>
 
-        @if ($pendaftaran->isDapatDibatalkan())
-            <form
-                method="POST"
-                action="{{ route('mahasiswa.pendaftaran.destroy', $pendaftaran) }}"
-                data-confirm="Batalkan pendaftaran pada &quot;{{ $pendaftaran->program->judul }}&quot;? Berkas yang sudah diunggah ikut terhapus."
-            >
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
-                    Batalkan pendaftaran
-                </button>
-            </form>
-        @endif
+        <div class="flex flex-wrap items-center gap-2">
+            @unless ($pendaftaran->isDraft())
+                <a href="{{ route('mahasiswa.pendaftaran.hasil', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">
+                    Hasil seleksi
+                    <x-icon name="arrow-right" class="size-4" />
+                </a>
+            @endunless
+
+            @if ($pendaftaran->isDapatDibatalkan())
+                <form
+                    method="POST"
+                    action="{{ route('mahasiswa.pendaftaran.destroy', $pendaftaran) }}"
+                    data-confirm="Batalkan pendaftaran pada &quot;{{ $pendaftaran->program->judul }}&quot;? Berkas yang sudah diunggah ikut terhapus."
+                >
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+                        Batalkan pendaftaran
+                    </button>
+                </form>
+            @endif
+        </div>
     </div>
 
     <x-flash class="mt-6" />

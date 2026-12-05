@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\KomponenPenilaian;
 use App\Enums\StatusEsai;
 use App\Enums\StatusPendaftaran;
 use Database\Factories\PendaftaranFactory;
@@ -108,6 +109,24 @@ class Pendaftaran extends Model
     public function esai(): HasOne
     {
         return $this->hasOne(Esai::class);
+    }
+
+    /**
+     * Component scores given by admins; soft-deleted scores are left out.
+     *
+     * @return HasMany<Penilaian, $this>
+     */
+    public function penilaian(): HasMany
+    {
+        return $this->hasMany(Penilaian::class);
+    }
+
+    /**
+     * The current score of a component, or null when it has not been scored.
+     */
+    public function nilaiKomponen(KomponenPenilaian $komponen): ?float
+    {
+        return $this->penilaian->firstWhere('komponen', $komponen)?->nilai;
     }
 
     /**
