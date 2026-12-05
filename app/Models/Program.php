@@ -91,6 +91,16 @@ class Program extends Model
     }
 
     /**
+     * Selection stages in the order they run.
+     *
+     * @return HasMany<TahapSeleksi, $this>
+     */
+    public function tahapSeleksi(): HasMany
+    {
+        return $this->hasMany(TahapSeleksi::class)->orderBy('urutan');
+    }
+
+    /**
      * Match the student's current profile against this program's requirements
      * (proposal subbab 4.6.3). Document requirements are left out. The program
      * qualifies only when every mandatory requirement is met; the percentage is

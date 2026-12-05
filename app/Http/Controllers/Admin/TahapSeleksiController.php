@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Enums\NamaTahap;
+use App\Enums\StatusTahap;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\TahapSeleksiRequest;
+use App\Models\Program;
+use App\Models\TahapSeleksi;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
+
+class TahapSeleksiController extends Controller
+{
+    /**
+     * Display the program's selection stages and the ones not activated yet.
+     */
+    public function index(Program $program): View
+    {
+        $program->load(['penyedia', 'tahapSeleksi']);
+
+        $aktif = $program->tahapSeleksi->pluck('nama_tahap');
+
+        return view('admin.tahap.index', [
+            'program' => $program,
+            'tahapTersedia' => array_values(array_filter(NamaTahap::cases(), fn (NamaTahap $tahap): bool => ! $aktif->contains($tahap))),
+            'daftarStatus' => StatusTahap::cases(),
+        ]);
+    }
+
+    /**
+     * Activate a fixed stage on the program at its default position.
+     */
+    public function store(TahapSeleksiRequest $request, Program $program): RedirectResponse
+    {
+        $nama = $request->enum('nama_tahap', NamaTahap::class);
+
+        $tahap = new TahapSeleksi;
+        $tahap->nama_tahap = $nama;
+        $tahap->urutan = $program->tahapSeleksi()->where('urutan', $nama->urutanBawaan())->exists()
+            ? $program->tahapSeleksi()->max('urutan') + 1
+            : $nama->urutanBawaan();
+        $program->tahapSeleksi()->save($tahap);
+
+        return to_route('admin.program.tahap.index', $program)
+            ->with('success', "Tahap {$nama->label()} berhasil diaktifkan.");
+    }
+
+    /**
+     * Change a stage's order or move its status forward.
+     */
+    public function update(TahapSeleksiRequest $request, TahapSeleksi $tahap): RedirectResponse
+    {
+        $tahap->urutan = $request->integer('urutan');
+        $tahap->status = $request->enum('status', StatusTahap::class);
+        $tahap->save();
+
+        return to_route('admin.program.tahap.index', $tahap->program_id)
+            ->with('success', "Tahap {$tahap->nama_tahap->label()} diperbarui menjadi {$tahap->status->label()}.");
+    }
+
+    /**
+     * Remove a stage that has not started, so no score is lost.
+     */
+    public function destroy(TahapSeleksi $tahap): RedirectResponse
+    {
+        if (! $tahap->isDeletable()) {
+            return to_route('admin.program.tahap.index', $tahap->program_id)
+                ->with('error', "Tahap {$tahap->nama_tahap->label()} tidak dapat dihapus karena sudah berjalan.");
+        }
+
+        $tahap->delete();
+
+        return to_route('admin.program.tahap.index', $tahap->program_id)
+            ->with('success', "Tahap {$tahap->nama_tahap->label()} berhasil dihapus.");
+    }
+}
