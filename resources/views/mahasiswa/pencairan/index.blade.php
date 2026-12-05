@@ -2,6 +2,8 @@
     <h1 class="text-3xl font-semibold tracking-tight">Beasiswa saya</h1>
     <p class="mt-2 text-gray-500">Riwayat penyaluran dana beasiswa yang kamu terima.</p>
 
+    <x-penerimaan.tabs class="mt-8" />
+
     <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">

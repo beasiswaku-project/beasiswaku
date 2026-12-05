@@ -63,6 +63,16 @@ class Penerima extends Model
     }
 
     /**
+     * Semester progress reports, the latest semester first.
+     *
+     * @return HasMany<LaporanStudi, $this>
+     */
+    public function laporanStudi(): HasMany
+    {
+        return $this->hasMany(LaporanStudi::class)->orderByDesc('semester');
+    }
+
+    /**
      * A recipient entered by mistake can be removed only while no
      * disbursement has been recorded for them.
      */
