@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\NamaTahap;
 use App\Enums\StatusProgram;
 use Database\Factories\ProgramFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -88,6 +89,33 @@ class Program extends Model
     public function persyaratan(): HasMany
     {
         return $this->hasMany(Persyaratan::class)->orderByDesc('wajib')->orderBy('id');
+    }
+
+    /**
+     * Selection stages in the order they run.
+     *
+     * @return HasMany<TahapSeleksi, $this>
+     */
+    public function tahapSeleksi(): HasMany
+    {
+        return $this->hasMany(TahapSeleksi::class)->orderBy('urutan');
+    }
+
+    /**
+     * The activated stage with the given name, if any.
+     */
+    public function tahap(NamaTahap $nama): ?TahapSeleksi
+    {
+        return $this->tahapSeleksi->firstWhere('nama_tahap', $nama);
+    }
+
+    /**
+     * The economic score is locked once the administrative stage has finished
+     * (KF-30); later document changes no longer affect it.
+     */
+    public function isSkorEkonomiTerkunci(): bool
+    {
+        return (bool) $this->tahap(NamaTahap::Administrasi)?->isSelesai();
     }
 
     /**
