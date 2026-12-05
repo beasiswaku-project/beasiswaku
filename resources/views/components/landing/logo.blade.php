@@ -16,7 +16,7 @@
     </span>
 
     @if ($withText)
-        <span class="text-xl font-black tracking-tight text-ink">
+        <span class="font-display text-2xl font-bold tracking-tight text-ink">
             Beasiswa<span class="text-bubblegum">Ku</span>
         </span>
     @endif
