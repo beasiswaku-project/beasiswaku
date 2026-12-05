@@ -4,6 +4,8 @@
     <h1 class="text-3xl font-semibold tracking-tight">Penerima</h1>
     <p class="mt-2 text-gray-500">Penerima ditetapkan dari halaman peringkat setiap program.</p>
 
+    <x-penerima.tabs class="mt-8" />
+
     <x-flash class="mt-6" />
 
     <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
