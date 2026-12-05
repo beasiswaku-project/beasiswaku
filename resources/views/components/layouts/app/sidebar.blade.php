@@ -13,7 +13,7 @@
         UserRole::Admin => [
             ['label' => 'Dashboard', 'icon' => 'layout-grid', 'route' => 'admin.dashboard'],
             ['label' => 'Beasiswa', 'icon' => 'graduation-cap', 'route' => 'admin.program.index', 'active' => ['admin.program.*', 'admin.penyedia.*']],
-            ['label' => 'Seleksi', 'icon' => 'clipboard-check', 'route' => 'admin.pendaftaran.index', 'active' => 'admin.pendaftaran.*'],
+            ['label' => 'Seleksi', 'icon' => 'clipboard-check', 'route' => 'admin.pendaftaran.index', 'active' => ['admin.pendaftaran.*', 'admin.konfigurasi-penilaian.*']],
             ['label' => 'Pengguna', 'icon' => 'users', 'route' => 'admin.profil.index', 'active' => 'admin.profil.*'],
             ['label' => 'Laporan', 'icon' => 'file-text', 'route' => null],
             ['label' => 'Pengaturan', 'icon' => 'settings', 'route' => 'admin.kategori.index', 'active' => ['admin.kategori.*', 'admin.jenjang.*', 'admin.wilayah.*']],

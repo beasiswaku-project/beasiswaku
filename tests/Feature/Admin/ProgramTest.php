@@ -94,7 +94,8 @@ class ProgramTest extends TestCase
 
         $konfigurasi = KonfigurasiPenilaian::sole();
         $this->assertSame(1, $konfigurasi->versi);
-        $this->assertSame(KonfigurasiPenilaian::BOBOT_AWAL, $konfigurasi->bobot);
+        $this->assertSame(KonfigurasiPenilaian::BOBOT_AWAL, $konfigurasi->bobotNilaiAkhir());
+        $this->assertSame(KonfigurasiPenilaian::BOBOT_EKONOMI_AWAL, $konfigurasi->bobotSkorEkonomi());
         $this->assertSame($konfigurasi->id, Program::sole()->konfigurasi_id);
     }
 

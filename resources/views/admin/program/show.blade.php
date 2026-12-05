@@ -19,6 +19,8 @@
                 Tahap seleksi
             </a>
 
+            <a href="{{ route('admin.program.peringkat', $program) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">Peringkat</a>
+
             <button
                 type="button"
                 class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50"

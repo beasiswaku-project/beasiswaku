@@ -8,7 +8,9 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\TahapSeleksiRequest;
 use App\Models\Program;
 use App\Models\TahapSeleksi;
+use App\Services\ScoringService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class TahapSeleksiController extends Controller
@@ -48,13 +50,25 @@ class TahapSeleksiController extends Controller
     }
 
     /**
-     * Change a stage's order or move its status forward.
+     * Change a stage's order or move its status forward. Closing the
+     * administrative stage locks the economic score (KF-30): from then on
+     * only valid assistance proofs count.
      */
-    public function update(TahapSeleksiRequest $request, TahapSeleksi $tahap): RedirectResponse
+    public function update(TahapSeleksiRequest $request, TahapSeleksi $tahap, ScoringService $scoring): RedirectResponse
     {
-        $tahap->urutan = $request->integer('urutan');
-        $tahap->status = $request->enum('status', StatusTahap::class);
-        $tahap->save();
+        DB::transaction(function () use ($request, $tahap, $scoring): void {
+            $isAdministrasiDitutup = $tahap->nama_tahap === NamaTahap::Administrasi
+                && ! $tahap->isSelesai()
+                && $request->enum('status', StatusTahap::class) === StatusTahap::Selesai;
+
+            $tahap->urutan = $request->integer('urutan');
+            $tahap->status = $request->enum('status', StatusTahap::class);
+            $tahap->save();
+
+            if ($isAdministrasiDitutup) {
+                $scoring->hitungUlang($tahap->program, kunciSkorEkonomi: true);
+            }
+        });
 
         return to_route('admin.program.tahap.index', $tahap->program_id)
             ->with('success', "Tahap {$tahap->nama_tahap->label()} diperbarui menjadi {$tahap->status->label()}.");
