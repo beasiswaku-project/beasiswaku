@@ -21,14 +21,16 @@
         <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('admin.pendaftaran.show', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">Pendaftaran</a>
 
-            <form method="POST" action="{{ route('admin.penerima.destroy', $penerima) }}" data-confirm="Hapus data penerima {{ $nama }}? Pendaftarannya kembali ke tahap seleksi.">
-                @csrf
-                @method('DELETE')
-                <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
-                    <x-icon name="trash" class="size-4" />
-                    Hapus
-                </button>
-            </form>
+            @if ($penerima->pencairan->isEmpty())
+                <form method="POST" action="{{ route('admin.penerima.destroy', $penerima) }}" data-confirm="Hapus data penerima {{ $nama }}? Pendaftarannya kembali ke tahap seleksi.">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+                        <x-icon name="trash" class="size-4" />
+                        Hapus
+                    </button>
+                </form>
+            @endif
         </div>
     </div>
 
@@ -76,4 +78,6 @@
             <x-button variant="secondary">Simpan status</x-button>
         </form>
     </section>
+
+    <x-pencairan.admin :penerima="$penerima" :daftar-status="$daftarStatusPencairan" class="mt-6" />
 </x-layouts.app>

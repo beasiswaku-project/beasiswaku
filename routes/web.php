@@ -35,6 +35,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('konfigurasi-penilaian', Admin\KonfigurasiPenilaianController::class)->only(['index', 'store']);
         Route::resource('jadwal-wawancara', Admin\JadwalWawancaraController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['jadwal-wawancara' => 'jadwalWawancara']);
         Route::resource('penerima', Admin\PenerimaController::class)->except(['create', 'edit'])->parameters(['penerima' => 'penerima']);
+        Route::resource('penerima.pencairan', Admin\PencairanController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['penerima' => 'penerima', 'pencairan' => 'pencairan']);
         Route::patch('/dokumen/{dokumen}/verifikasi', [Admin\DokumenController::class, 'verifikasi'])->name('dokumen.verifikasi');
     });
 
@@ -60,6 +61,7 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::post('/pendaftaran/{pendaftaran}/kirim', [Mahasiswa\PendaftaranController::class, 'kirim'])->name('pendaftaran.kirim');
             Route::get('/pendaftaran/{pendaftaran}/hasil', Mahasiswa\HasilSeleksiController::class)->name('pendaftaran.hasil');
             Route::get('/jadwal-wawancara', Mahasiswa\JadwalWawancaraController::class)->name('jadwal-wawancara.index');
+            Route::get('/pencairan', Mahasiswa\PencairanController::class)->name('pencairan.index');
             Route::resource('pendaftaran.dokumen', Mahasiswa\DokumenController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['dokumen' => 'dokumen']);
             Route::resource('pendaftaran.esai', Mahasiswa\EsaiController::class)->shallow()->only(['index', 'store', 'update', 'destroy'])->parameters(['esai' => 'esai']);
         });

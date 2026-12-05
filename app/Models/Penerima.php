@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * A registration chosen as a scholarship recipient. Every column is set by
@@ -49,6 +50,25 @@ class Penerima extends Model
     public function pendaftaran(): BelongsTo
     {
         return $this->belongsTo(Pendaftaran::class);
+    }
+
+    /**
+     * Disbursements, the newest period first.
+     *
+     * @return HasMany<Pencairan, $this>
+     */
+    public function pencairan(): HasMany
+    {
+        return $this->hasMany(Pencairan::class)->orderByDesc('id');
+    }
+
+    /**
+     * A recipient entered by mistake can be removed only while no
+     * disbursement has been recorded for them.
+     */
+    public function isDeletable(): bool
+    {
+        return ! $this->pencairan()->exists();
     }
 
     public function isAktif(): bool

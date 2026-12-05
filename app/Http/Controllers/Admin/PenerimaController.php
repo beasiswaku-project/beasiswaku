@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\StatusPencairan;
 use App\Enums\StatusPendaftaran;
 use App\Enums\StatusPenerima;
 use App\Http\Controllers\Controller;
@@ -80,11 +81,12 @@ class PenerimaController extends Controller
      */
     public function show(Penerima $penerima): View
     {
-        $penerima->load(['pendaftaran.mahasiswa.user', 'pendaftaran.mahasiswa.wilayah', 'pendaftaran.program.penyedia']);
+        $penerima->load(['pendaftaran.mahasiswa.user', 'pendaftaran.mahasiswa.wilayah', 'pendaftaran.program.penyedia', 'pencairan']);
 
         return view('admin.penerima.show', [
             'penerima' => $penerima,
             'daftarStatus' => StatusPenerima::cases(),
+            'daftarStatusPencairan' => StatusPencairan::cases(),
         ]);
     }
 
@@ -107,9 +109,14 @@ class PenerimaController extends Controller
 
     /**
      * Remove a wrongly chosen recipient; the registration returns to selection.
+     * Recipients with recorded disbursements must be revoked instead.
      */
     public function destroy(Request $request, Penerima $penerima): RedirectResponse
     {
+        if (! $penerima->isDeletable()) {
+            return back()->with('error', 'Data penerima tidak dapat dihapus karena sudah memiliki catatan pencairan. Ubah statusnya menjadi Dicabut.');
+        }
+
         DB::transaction(function () use ($request, $penerima): void {
             $penerima->delete();
 

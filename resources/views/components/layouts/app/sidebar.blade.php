@@ -24,6 +24,7 @@
             ['label' => 'Profil', 'icon' => 'user', 'route' => 'mahasiswa.profil.show', 'active' => ['mahasiswa.profil.*', 'mahasiswa.riwayat-pendidikan.*', 'mahasiswa.prestasi.*']],
             ['label' => 'Beasiswa', 'icon' => 'graduation-cap', 'route' => 'beasiswa.index', 'active' => ['beasiswa.*', 'mahasiswa.pencocokan']],
             ['label' => 'Pendaftaran', 'icon' => 'clipboard-check', 'route' => 'mahasiswa.pendaftaran.index', 'active' => ['mahasiswa.pendaftaran.*', 'mahasiswa.jadwal-wawancara.*']],
+            ['label' => 'Beasiswa saya', 'icon' => 'award', 'route' => 'mahasiswa.pencairan.index', 'active' => 'mahasiswa.pencairan.*'],
         ],
     };
 @endphp
