@@ -8,6 +8,7 @@
      */
     $menu = [
         ['label' => 'Pengumuman', 'route' => 'pengumuman.index', 'active' => 'pengumuman.*'],
+        ['label' => 'Artikel', 'route' => 'artikel.index', 'active' => 'artikel.*'],
     ];
 @endphp
 
