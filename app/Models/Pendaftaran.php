@@ -155,6 +155,16 @@ class Pendaftaran extends Model
     }
 
     /**
+     * The recipient record once the applicant has been chosen.
+     *
+     * @return HasOne<Penerima, $this>
+     */
+    public function penerima(): HasOne
+    {
+        return $this->hasOne(Penerima::class);
+    }
+
+    /**
      * Interview appointments, the newest first.
      *
      * @return HasMany<JadwalWawancara, $this>

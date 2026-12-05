@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 /**
  * A student's academic and economic profile, used for scholarship matching
@@ -187,5 +188,15 @@ class Mahasiswa extends Model
             in_array($status, ['aktif', 'nonaktif'], true),
             fn (Builder $query) => $query->whereHas('user', fn (Builder $query) => $query->where('is_active', $status === 'aktif')),
         );
+    }
+
+    /**
+     * Scholarships the student has been awarded, through their registrations.
+     *
+     * @return HasManyThrough<Penerima, Pendaftaran, $this>
+     */
+    public function penerima(): HasManyThrough
+    {
+        return $this->hasManyThrough(Penerima::class, Pendaftaran::class);
     }
 }

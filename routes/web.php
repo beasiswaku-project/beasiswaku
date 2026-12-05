@@ -34,6 +34,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('pendaftaran.penilaian', Admin\PenilaianController::class)->shallow()->only(['index', 'store', 'update', 'destroy']);
         Route::resource('konfigurasi-penilaian', Admin\KonfigurasiPenilaianController::class)->only(['index', 'store']);
         Route::resource('jadwal-wawancara', Admin\JadwalWawancaraController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['jadwal-wawancara' => 'jadwalWawancara']);
+        Route::resource('penerima', Admin\PenerimaController::class)->except(['create', 'edit'])->parameters(['penerima' => 'penerima']);
         Route::patch('/dokumen/{dokumen}/verifikasi', [Admin\DokumenController::class, 'verifikasi'])->name('dokumen.verifikasi');
     });
 
