@@ -2,6 +2,8 @@
     <h1 class="text-3xl font-semibold tracking-tight">Pendaftaran saya</h1>
     <p class="mt-2 text-gray-500">Pantau status beasiswa yang sedang kamu daftar.</p>
 
+    <x-pendaftaran.tabs class="mt-8" />
+
     <x-flash class="mt-6" />
 
     <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
