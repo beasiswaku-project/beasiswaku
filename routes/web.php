@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\DokumenUnduhController;
 use App\Http\Controllers\LandingController;
+use App\Http\Controllers\LaporanStudiBuktiController;
 use App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\PrestasiBuktiController;
 use Illuminate\Support\Facades\Route;
@@ -12,6 +13,7 @@ Route::get('/', LandingController::class)->name('home');
 Route::middleware(['auth', 'active'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
         Route::get('/dashboard', Admin\DashboardController::class)->name('dashboard');
+        Route::get('/dashboard/kesenjangan', Admin\KesenjanganController::class)->name('dashboard.kesenjangan');
 
         Route::resource('kategori', Admin\KategoriController::class)->except(['create', 'edit']);
         Route::resource('jenjang', Admin\JenjangController::class)->except(['create', 'edit']);
@@ -34,6 +36,10 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('pendaftaran.penilaian', Admin\PenilaianController::class)->shallow()->only(['index', 'store', 'update', 'destroy']);
         Route::resource('konfigurasi-penilaian', Admin\KonfigurasiPenilaianController::class)->only(['index', 'store']);
         Route::resource('jadwal-wawancara', Admin\JadwalWawancaraController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['jadwal-wawancara' => 'jadwalWawancara']);
+        Route::resource('penerima', Admin\PenerimaController::class)->except(['create', 'edit'])->parameters(['penerima' => 'penerima']);
+        Route::resource('penerima.pencairan', Admin\PencairanController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['penerima' => 'penerima', 'pencairan' => 'pencairan']);
+        Route::get('/laporan-studi', [Admin\LaporanStudiController::class, 'index'])->name('laporan-studi.index');
+        Route::patch('/laporan-studi/{laporanStudi}/review', [Admin\LaporanStudiController::class, 'review'])->name('laporan-studi.review');
         Route::patch('/dokumen/{dokumen}/verifikasi', [Admin\DokumenController::class, 'verifikasi'])->name('dokumen.verifikasi');
     });
 
@@ -59,6 +65,8 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::post('/pendaftaran/{pendaftaran}/kirim', [Mahasiswa\PendaftaranController::class, 'kirim'])->name('pendaftaran.kirim');
             Route::get('/pendaftaran/{pendaftaran}/hasil', Mahasiswa\HasilSeleksiController::class)->name('pendaftaran.hasil');
             Route::get('/jadwal-wawancara', Mahasiswa\JadwalWawancaraController::class)->name('jadwal-wawancara.index');
+            Route::get('/pencairan', Mahasiswa\PencairanController::class)->name('pencairan.index');
+            Route::resource('laporan-studi', Mahasiswa\LaporanStudiController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['laporan-studi' => 'laporanStudi']);
             Route::resource('pendaftaran.dokumen', Mahasiswa\DokumenController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['dokumen' => 'dokumen']);
             Route::resource('pendaftaran.esai', Mahasiswa\EsaiController::class)->shallow()->only(['index', 'store', 'update', 'destroy'])->parameters(['esai' => 'esai']);
         });
@@ -66,6 +74,7 @@ Route::middleware(['auth', 'active'])->group(function () {
 
     Route::get('/prestasi/{prestasi}/bukti', PrestasiBuktiController::class)->name('prestasi.bukti');
     Route::get('/dokumen/{dokumen}/unduh', DokumenUnduhController::class)->name('dokumen.unduh');
+    Route::get('/laporan-studi/{laporanStudi}/bukti', LaporanStudiBuktiController::class)->name('laporan-studi.bukti');
 });
 
 require __DIR__.'/auth.php';

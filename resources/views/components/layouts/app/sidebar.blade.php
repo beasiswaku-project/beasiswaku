@@ -11,11 +11,12 @@
      */
     $menu = match ($user->role) {
         UserRole::Admin => [
-            ['label' => 'Dashboard', 'icon' => 'layout-grid', 'route' => 'admin.dashboard'],
+            ['label' => 'Dashboard', 'icon' => 'layout-grid', 'route' => 'admin.dashboard', 'active' => 'admin.dashboard'],
             ['label' => 'Beasiswa', 'icon' => 'graduation-cap', 'route' => 'admin.program.index', 'active' => ['admin.program.*', 'admin.penyedia.*']],
             ['label' => 'Seleksi', 'icon' => 'clipboard-check', 'route' => 'admin.pendaftaran.index', 'active' => ['admin.pendaftaran.*', 'admin.jadwal-wawancara.*', 'admin.konfigurasi-penilaian.*']],
+            ['label' => 'Penerima', 'icon' => 'award', 'route' => 'admin.penerima.index', 'active' => ['admin.penerima.*', 'admin.laporan-studi.*']],
             ['label' => 'Pengguna', 'icon' => 'users', 'route' => 'admin.profil.index', 'active' => 'admin.profil.*'],
-            ['label' => 'Laporan', 'icon' => 'file-text', 'route' => null],
+            ['label' => 'Laporan', 'icon' => 'file-text', 'route' => 'admin.dashboard.kesenjangan', 'active' => 'admin.dashboard.*'],
             ['label' => 'Pengaturan', 'icon' => 'settings', 'route' => 'admin.kategori.index', 'active' => ['admin.kategori.*', 'admin.jenjang.*', 'admin.wilayah.*']],
         ],
         UserRole::Mahasiswa => [
@@ -23,6 +24,7 @@
             ['label' => 'Profil', 'icon' => 'user', 'route' => 'mahasiswa.profil.show', 'active' => ['mahasiswa.profil.*', 'mahasiswa.riwayat-pendidikan.*', 'mahasiswa.prestasi.*']],
             ['label' => 'Beasiswa', 'icon' => 'graduation-cap', 'route' => 'beasiswa.index', 'active' => ['beasiswa.*', 'mahasiswa.pencocokan']],
             ['label' => 'Pendaftaran', 'icon' => 'clipboard-check', 'route' => 'mahasiswa.pendaftaran.index', 'active' => ['mahasiswa.pendaftaran.*', 'mahasiswa.jadwal-wawancara.*']],
+            ['label' => 'Beasiswa saya', 'icon' => 'award', 'route' => 'mahasiswa.laporan-studi.index', 'active' => ['mahasiswa.laporan-studi.*', 'mahasiswa.pencairan.*']],
         ],
     };
 @endphp
