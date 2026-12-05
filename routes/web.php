@@ -5,10 +5,13 @@ use App\Http\Controllers\DokumenUnduhController;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\LaporanStudiBuktiController;
 use App\Http\Controllers\Mahasiswa;
+use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\PrestasiBuktiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('home');
+
+Route::get('/pengumuman', PengumumanController::class)->name('pengumuman.index');
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
@@ -39,6 +42,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('jadwal-wawancara', Admin\JadwalWawancaraController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['jadwal-wawancara' => 'jadwalWawancara']);
         Route::resource('penerima', Admin\PenerimaController::class)->except(['create', 'edit'])->parameters(['penerima' => 'penerima']);
         Route::resource('penerima.pencairan', Admin\PencairanController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['penerima' => 'penerima', 'pencairan' => 'pencairan']);
+        Route::resource('pengumuman', Admin\PengumumanController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['pengumuman' => 'pengumuman']);
         Route::get('/laporan-studi', [Admin\LaporanStudiController::class, 'index'])->name('laporan-studi.index');
         Route::patch('/laporan-studi/{laporanStudi}/review', [Admin\LaporanStudiController::class, 'review'])->name('laporan-studi.review');
         Route::patch('/dokumen/{dokumen}/verifikasi', [Admin\DokumenController::class, 'verifikasi'])->name('dokumen.verifikasi');
