@@ -24,6 +24,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('program', Admin\ProgramController::class)->except(['create', 'edit']);
         Route::patch('/program/{program}/status', [Admin\ProgramController::class, 'status'])->name('program.status');
         Route::resource('program.persyaratan', Admin\PersyaratanController::class)->shallow()->only(['store', 'update', 'destroy']);
+        Route::resource('program.tahap', Admin\TahapSeleksiController::class)->shallow()->only(['index', 'store', 'update', 'destroy']);
 
         Route::resource('pendaftaran', Admin\PendaftaranController::class)->only(['index', 'show']);
         Route::get('/pendaftaran/{pendaftaran}/prestasi', [Admin\PendaftaranController::class, 'prestasi'])->name('pendaftaran.prestasi');
