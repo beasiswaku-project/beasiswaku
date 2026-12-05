@@ -7,6 +7,7 @@
     $tabs = [
         ['label' => 'Laporan studi', 'route' => 'mahasiswa.laporan-studi.index', 'active' => 'mahasiswa.laporan-studi.*'],
         ['label' => 'Pencairan dana', 'route' => 'mahasiswa.pencairan.index', 'active' => 'mahasiswa.pencairan.*'],
+        ['label' => 'Testimoni', 'route' => 'mahasiswa.testimoni.index', 'active' => 'mahasiswa.testimoni.*'],
     ];
 @endphp
 

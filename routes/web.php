@@ -8,6 +8,7 @@ use App\Http\Controllers\LaporanStudiBuktiController;
 use App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\PrestasiBuktiController;
+use App\Http\Controllers\TestimoniController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', LandingController::class)->name('home');
@@ -15,6 +16,7 @@ Route::get('/', LandingController::class)->name('home');
 Route::get('/pengumuman', PengumumanController::class)->name('pengumuman.index');
 Route::get('/artikel', [ArtikelController::class, 'index'])->name('artikel.index');
 Route::get('/artikel/{artikel}', [ArtikelController::class, 'show'])->name('artikel.show');
+Route::get('/testimoni', TestimoniController::class)->name('testimoni.index');
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
@@ -47,6 +49,8 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('penerima.pencairan', Admin\PencairanController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['penerima' => 'penerima', 'pencairan' => 'pencairan']);
         Route::resource('pengumuman', Admin\PengumumanController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['pengumuman' => 'pengumuman']);
         Route::resource('artikel', Admin\ArtikelController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['artikel' => 'artikel']);
+        Route::resource('testimoni', Admin\TestimoniController::class)->only(['index', 'destroy'])->parameters(['testimoni' => 'testimoni']);
+        Route::patch('/testimoni/{testimoni}/moderasi', [Admin\TestimoniController::class, 'moderasi'])->name('testimoni.moderasi');
         Route::get('/laporan-studi', [Admin\LaporanStudiController::class, 'index'])->name('laporan-studi.index');
         Route::patch('/laporan-studi/{laporanStudi}/review', [Admin\LaporanStudiController::class, 'review'])->name('laporan-studi.review');
         Route::patch('/dokumen/{dokumen}/verifikasi', [Admin\DokumenController::class, 'verifikasi'])->name('dokumen.verifikasi');
@@ -75,6 +79,7 @@ Route::middleware(['auth', 'active'])->group(function () {
             Route::get('/pendaftaran/{pendaftaran}/hasil', Mahasiswa\HasilSeleksiController::class)->name('pendaftaran.hasil');
             Route::get('/jadwal-wawancara', Mahasiswa\JadwalWawancaraController::class)->name('jadwal-wawancara.index');
             Route::get('/pencairan', Mahasiswa\PencairanController::class)->name('pencairan.index');
+            Route::resource('testimoni', Mahasiswa\TestimoniController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['testimoni' => 'testimoni']);
             Route::resource('laporan-studi', Mahasiswa\LaporanStudiController::class)->only(['index', 'store', 'update', 'destroy'])->parameters(['laporan-studi' => 'laporanStudi']);
             Route::resource('pendaftaran.dokumen', Mahasiswa\DokumenController::class)->shallow()->only(['store', 'update', 'destroy'])->parameters(['dokumen' => 'dokumen']);
             Route::resource('pendaftaran.esai', Mahasiswa\EsaiController::class)->shallow()->only(['index', 'store', 'update', 'destroy'])->parameters(['esai' => 'esai']);
