@@ -2,11 +2,12 @@
 
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\DokumenUnduhController;
+use App\Http\Controllers\LandingController;
 use App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\PrestasiBuktiController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/login');
+Route::get('/', LandingController::class)->name('home');
 
 Route::middleware(['auth', 'active'])->group(function () {
     Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function () {
