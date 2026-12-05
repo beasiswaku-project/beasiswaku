@@ -4,6 +4,8 @@
     <h1 class="text-3xl font-semibold tracking-tight">Pendaftaran</h1>
     <p class="mt-2 text-gray-500">Semua pendaftaran yang sudah dikirim mahasiswa.</p>
 
+    <x-seleksi.tabs class="mt-8" />
+
     <x-flash class="mt-6" />
 
     <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
