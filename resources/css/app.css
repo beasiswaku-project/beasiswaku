@@ -13,6 +13,8 @@
 
 /* Landing page palette and motion. */
 @theme {
+    --font-display: 'Fredoka', 'Inter', ui-rounded, system-ui, sans-serif;
+
     --color-cream: #fffaf0;
     --color-ink: #1e1b4b;
     --color-sunny: #ffd23f;
