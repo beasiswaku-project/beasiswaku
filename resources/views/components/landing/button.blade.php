@@ -1,22 +1,21 @@
 @props([
     'href',
-    'color' => 'sunny',
+    'variant' => 'primary',
 ])
 
 @php
-    $warna = [
-        'sunny' => 'bg-sunny text-ink',
-        'bubblegum' => 'bg-bubblegum text-white',
-        'mint' => 'bg-mint text-ink',
-        'white' => 'bg-white text-ink',
-    ][$color];
+    $gaya = [
+        'primary' => 'bg-linear-to-r from-blue-500 via-blue-600 to-indigo-500 bg-[length:200%_100%] bg-left text-white shadow-glow hover:bg-right',
+        'secondary' => 'glass text-blue-700 shadow-glow hover:bg-white',
+        'light' => 'bg-white/90 text-blue-700 shadow-lg shadow-blue-900/20 hover:bg-white',
+    ][$variant];
 @endphp
 
 <a href="{{ $href }}" {{ $attributes->class([
-    'inline-flex items-center justify-center gap-2 rounded-full border-[3px] border-ink px-6 py-3 font-extrabold shadow-sticker transition-all duration-200',
-    'hover:-translate-y-0.5 hover:shadow-[0_8px_0_0_var(--color-ink)] active:translate-y-1 active:shadow-[0_2px_0_0_var(--color-ink)]',
-    'focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-grape',
-    $warna,
+    'inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-bold transition-all duration-500',
+    'hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-100',
+    'focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-blue-300',
+    $gaya,
 ]) }}>
     {{ $slot }}
 </a>
