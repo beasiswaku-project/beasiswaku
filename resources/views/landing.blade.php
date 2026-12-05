@@ -1,4 +1,4 @@
-<x-layouts.base title="Akses Beasiswa Adil" class="overflow-x-hidden bg-cream text-ink [&_:is(h1,h2,h3)]:font-display [&_:is(h1,h2,h3)]:font-bold [&_:is(h1,h2)]:text-balance">
+<x-layouts.base title="Akses Beasiswa Adil" class="overflow-x-hidden bg-linear-to-b from-blue-50 via-white to-indigo-50/60 text-ink [&_:is(h1,h2,h3)]:font-display [&_:is(h1,h2,h3)]:font-bold [&_:is(h1,h2)]:text-balance">
     <x-landing.navbar />
 
     <main>
