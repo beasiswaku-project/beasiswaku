@@ -1,6 +1,6 @@
 <x-layouts.guest title="Masuk">
     <section class="hidden flex-col justify-center bg-blue-50 px-12 py-16 md:flex">
-        <p class="text-2xl font-semibold text-blue-500">{{ config('app.name') }}</p>
+        <a href="{{ route('home') }}" class="self-start" aria-label="Kembali ke beranda {{ config('app.name') }}"><x-landing.logo /></a>
 
         <h1 class="mt-14 text-4xl leading-tight font-semibold tracking-tight">Akses pendidikan yang lebih setara</h1>
         <p class="mt-4 max-w-md text-lg text-gray-500">Temukan beasiswa yang sesuai dengan kebutuhan dan potensimu.</p>

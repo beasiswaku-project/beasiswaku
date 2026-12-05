@@ -10,3 +10,129 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* Landing page palette and motion. */
+@theme {
+    --font-display: 'Fredoka', 'Inter', ui-rounded, system-ui, sans-serif;
+
+    /* Blue-led palette that matches the dashboard (blue-500 primary). */
+    --color-ink: #172554;
+
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-float-slow: float 9s ease-in-out infinite;
+    --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+    --animate-wave: wave 1.8s ease-in-out infinite;
+    --animate-blink: blink 4s ease-in-out infinite;
+    --animate-blob: blob 14s ease-in-out infinite;
+    --animate-spin-slow: spin 18s linear infinite;
+    --animate-marquee: marquee 28s linear infinite;
+    --animate-pop: pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0) rotate(0deg); }
+        50% { transform: translateY(-14px) rotate(3deg); }
+    }
+
+    @keyframes wiggle {
+        0%, 100% { transform: rotate(-6deg); }
+        50% { transform: rotate(6deg); }
+    }
+
+    @keyframes wave {
+        0%, 60%, 100% { transform: rotate(0deg); }
+        15%, 45% { transform: rotate(-24deg); }
+        30% { transform: rotate(8deg); }
+    }
+
+    @keyframes blink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes blob {
+        0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; transform: translate(0, 0) scale(1); }
+        33% { border-radius: 63% 37% 41% 59% / 55% 38% 62% 45%; transform: translate(24px, -18px) scale(1.06); }
+        66% { border-radius: 38% 62% 52% 48% / 62% 54% 46% 38%; transform: translate(-18px, 14px) scale(0.96); }
+    }
+
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @keyframes pop {
+        from { opacity: 0; transform: translateY(24px) scale(0.92); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+}
+
+@layer components {
+    /* Soft blue glow used by landing buttons and cards instead of hard outlines. */
+    .shadow-glow {
+        box-shadow:
+            0 1px 2px rgb(30 64 175 / 0.06),
+            0 18px 40px -16px rgb(37 99 235 / 0.35);
+    }
+
+    /* Frosted card that lets the gradient background blend through. */
+    .glass {
+        border: 1px solid rgb(255 255 255 / 0.7);
+        background-color: rgb(255 255 255 / 0.65);
+        backdrop-filter: blur(16px);
+    }
+
+    /* Slowly shifting blue gradient text. */
+    .text-gradient {
+        background-image: linear-gradient(100deg, var(--color-blue-600), var(--color-indigo-500), var(--color-sky-500), var(--color-blue-600));
+        background-size: 250% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 6s ease-in-out infinite;
+    }
+
+    /*
+     * Elements fade and pop in once scrolled into view (see resources/js/landing.js).
+     * Only hidden when scripting is enabled, so content never disappears without JS.
+     */
+    @media (scripting: enabled) {
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            transition:
+                opacity 0.7s ease,
+                transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        [data-reveal].is-revealed {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+@keyframes shimmer {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}

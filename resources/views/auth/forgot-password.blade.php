@@ -1,6 +1,6 @@
 <x-layouts.guest title="Lupa kata sandi">
     <section class="hidden flex-col justify-center bg-blue-50 px-12 py-16 md:flex">
-        <p class="text-2xl font-semibold text-blue-500">{{ config('app.name') }}</p>
+        <a href="{{ route('home') }}" class="self-start" aria-label="Kembali ke beranda {{ config('app.name') }}"><x-landing.logo /></a>
         <h1 class="mt-14 text-4xl leading-tight font-semibold tracking-tight">Lupa kata sandi?</h1>
         <p class="mt-4 max-w-md text-lg text-gray-500">Tenang, kami akan membantumu mendapatkan kembali akses ke akunmu.</p>
     </section>
