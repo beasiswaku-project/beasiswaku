@@ -15,14 +15,8 @@
 @theme {
     --font-display: 'Fredoka', 'Inter', ui-rounded, system-ui, sans-serif;
 
-    --color-cream: #fffaf0;
-    --color-ink: #1e1b4b;
-    --color-sunny: #ffd23f;
-    --color-bubblegum: #ff6fb5;
-    --color-mint: #3ddc97;
-    --color-grape: #8b5cf6;
-    --color-sky: #38bdf8;
-    --color-tangerine: #ff8a3d;
+    /* Blue-led palette that matches the dashboard (blue-500 primary). */
+    --color-ink: #172554;
 
     --animate-float: float 6s ease-in-out infinite;
     --animate-float-slow: float 9s ease-in-out infinite;
@@ -73,9 +67,27 @@
 }
 
 @layer components {
-    /* Chunky "sticker" shadow used by landing buttons and cards. */
-    .shadow-sticker {
-        box-shadow: 0 6px 0 0 var(--color-ink);
+    /* Soft blue glow used by landing buttons and cards instead of hard outlines. */
+    .shadow-glow {
+        box-shadow:
+            0 1px 2px rgb(30 64 175 / 0.06),
+            0 18px 40px -16px rgb(37 99 235 / 0.35);
+    }
+
+    /* Frosted card that lets the gradient background blend through. */
+    .glass {
+        border: 1px solid rgb(255 255 255 / 0.7);
+        background-color: rgb(255 255 255 / 0.65);
+        backdrop-filter: blur(16px);
+    }
+
+    /* Slowly shifting blue gradient text. */
+    .text-gradient {
+        background-image: linear-gradient(100deg, var(--color-blue-600), var(--color-indigo-500), var(--color-sky-500), var(--color-blue-600));
+        background-size: 250% 100%;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer 6s ease-in-out infinite;
     }
 
     /*
@@ -96,6 +108,17 @@
             opacity: 1;
             transform: none;
         }
+    }
+}
+
+@keyframes shimmer {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
     }
 }
 
