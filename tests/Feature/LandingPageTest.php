@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -15,5 +16,19 @@ class LandingPageTest extends TestCase
             ->assertOk()
             ->assertSee(route('register'))
             ->assertSee(route('login'));
+    }
+
+    public function test_signed_in_users_get_a_link_to_their_own_dashboard(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee(route('mahasiswa.dashboard'))
+            ->assertDontSee(route('register'));
+
+        $this->actingAs(User::factory()->admin()->create())
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee(route('admin.dashboard'));
     }
 }
