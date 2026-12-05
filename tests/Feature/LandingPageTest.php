@@ -80,4 +80,10 @@ class LandingPageTest extends TestCase
             ->assertOk()
             ->assertSeeText('Belum ada beasiswa yang dibuka');
     }
+
+    public function test_auth_pages_link_back_to_the_landing_page(): void
+    {
+        $this->get(route('login'))->assertOk()->assertSee('href="'.route('home').'"', false);
+        $this->get(route('password.request'))->assertOk()->assertSee('href="'.route('home').'"', false);
+    }
 }
