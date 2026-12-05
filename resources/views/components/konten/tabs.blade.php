@@ -7,6 +7,7 @@
     $tabs = [
         ['label' => 'Pengumuman', 'route' => 'admin.pengumuman.index', 'active' => 'admin.pengumuman.*'],
         ['label' => 'Artikel', 'route' => 'admin.artikel.index', 'active' => 'admin.artikel.*'],
+        ['label' => 'Testimoni', 'route' => 'admin.testimoni.index', 'active' => 'admin.testimoni.*'],
     ];
 @endphp
 
