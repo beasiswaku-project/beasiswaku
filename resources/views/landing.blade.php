@@ -7,5 +7,7 @@
         <x-landing.fitur />
         <x-landing.statistik :statistik="$statistik" />
         <x-landing.program :program="$programUnggulan" />
+        <x-landing.cara-kerja />
+        <x-landing.misi />
     </main>
 </x-layouts.base>
