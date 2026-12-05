@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Kategori;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -30,5 +31,14 @@ class LandingPageTest extends TestCase
             ->get(route('home'))
             ->assertOk()
             ->assertSee(route('admin.dashboard'));
+    }
+
+    public function test_marquee_lists_scholarship_categories(): void
+    {
+        Kategori::factory()->create(['nama_kategori' => 'Beasiswa Afirmasi']);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSeeText('Beasiswa Afirmasi');
     }
 }

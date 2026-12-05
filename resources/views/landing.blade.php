@@ -3,5 +3,7 @@
 
     <main>
         <x-landing.hero />
+        <x-landing.marquee :kategori="$daftarKategori" />
+        <x-landing.fitur />
     </main>
 </x-layouts.base>
