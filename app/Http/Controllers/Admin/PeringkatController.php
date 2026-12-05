@@ -12,7 +12,7 @@ class PeringkatController extends Controller
 {
     /**
      * Display the program's applicants ordered by rank, with every component
-     * score, so the admin can decide who becomes a recipient.
+     * score, so the admin can choose recipients in ranking order.
      */
     public function __invoke(Program $program, ScoringService $scoring): View
     {
@@ -20,7 +20,7 @@ class PeringkatController extends Controller
 
         $pendaftaran = $program->pendaftaran()
             ->terkirim()
-            ->with(['mahasiswa.user', 'penilaian'])
+            ->with(['mahasiswa.user', 'penilaian', 'penerima'])
             ->orderByRaw('peringkat is null')
             ->orderBy('peringkat')
             ->get();
@@ -30,6 +30,7 @@ class PeringkatController extends Controller
             'pendaftaran' => $pendaftaran,
             'skorIpk' => fn (?float $ipk): ?float => $ipk === null ? null : $scoring->skorIpk($ipk),
             'daftarKomponen' => KomponenPenilaian::cases(),
+            'jumlahPenerima' => $pendaftaran->filter(fn ($item): bool => $item->penerima !== null)->count(),
         ]);
     }
 }
