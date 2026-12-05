@@ -1,0 +1,31 @@
+@props(['name'])
+
+{{-- Colourful decorative stickers scattered around the landing page. --}}
+<svg {{ $attributes->merge(['viewBox' => '0 0 64 64', 'aria-hidden' => 'true']) }} xmlns="http://www.w3.org/2000/svg">
+    @switch($name)
+        @case('star')
+            <path d="M32 4l7.6 17.2L58 23.4 44 36l4 19-16-9.6L16 55l4-19L6 23.4l18.4-2.2Z" fill="var(--color-sunny)" stroke="var(--color-ink)" stroke-width="3.5" stroke-linejoin="round" />
+            @break
+        @case('coin')
+            <circle cx="32" cy="32" r="26" fill="var(--color-sunny)" stroke="var(--color-ink)" stroke-width="3.5" />
+            <circle cx="32" cy="32" r="18" fill="none" stroke="var(--color-tangerine)" stroke-width="3" stroke-dasharray="4 5" />
+            <text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="var(--color-ink)" font-family="Inter, sans-serif">Rp</text>
+            @break
+        @case('book')
+            <path d="M8 14c8-4 16-4 24 2 8-6 16-6 24-2v38c-8-4-16-4-24 2-8-6-16-6-24-2Z" fill="var(--color-sky)" stroke="var(--color-ink)" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M32 16v38" stroke="var(--color-ink)" stroke-width="3.5" />
+            <path d="M14 24c4-1 8-1 12 1M14 32c4-1 8-1 12 1M38 25c4-2 8-2 12-1M38 33c4-2 8-2 12-1" stroke="#fff" stroke-width="3" stroke-linecap="round" />
+            @break
+        @case('heart')
+            <path d="M32 54S8 40 8 23a12 12 0 0 1 24-4 12 12 0 0 1 24 4c0 17-24 31-24 31Z" fill="var(--color-bubblegum)" stroke="var(--color-ink)" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M18 22a6 6 0 0 1 6-5" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+            @break
+        @case('plane')
+            <path d="M6 30 58 8 46 56 32 40Z" fill="#fff" stroke="var(--color-ink)" stroke-width="3.5" stroke-linejoin="round" />
+            <path d="M32 40 58 8 24 36l2 16Z" fill="var(--color-mint)" stroke="var(--color-ink)" stroke-width="3.5" stroke-linejoin="round" />
+            @break
+        @case('sparkle')
+            <path d="M32 4c2 16 12 26 28 28-16 2-26 12-28 28-2-16-12-26-28-28 16-2 26-12 28-28Z" fill="var(--color-bubblegum)" stroke="var(--color-ink)" stroke-width="3.5" stroke-linejoin="round" />
+            @break
+    @endswitch
+</svg>
