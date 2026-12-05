@@ -5,5 +5,7 @@
         <x-landing.hero />
         <x-landing.marquee :kategori="$daftarKategori" />
         <x-landing.fitur />
+        <x-landing.statistik :statistik="$statistik" />
+        <x-landing.program :program="$programUnggulan" />
     </main>
 </x-layouts.base>
