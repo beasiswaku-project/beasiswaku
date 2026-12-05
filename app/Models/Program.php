@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Collection;
 
 /**
  * A scholarship program offered by a provider. `status` is changed through its
@@ -140,6 +141,33 @@ class Program extends Model
             'terpenuhi' => $terpenuhi->count(),
             'total' => $syarat->count(),
         ];
+    }
+
+    /**
+     * Open programs recommended for the student's current profile (proposal
+     * subbab 4.6.3): programs for another level are skipped, programs failing
+     * a mandatory requirement are hidden, and the rest are sorted by match
+     * percentage, then by nearest deadline, with programs without
+     * non-document requirements ("terbuka umum") last.
+     *
+     * @return Collection<int, array{program: self, memenuhi: bool, persentase: int|null, terpenuhi: int, total: int}>
+     */
+    public static function rekomendasiUntuk(Mahasiswa $profil): Collection
+    {
+        return static::query()
+            ->terbuka()
+            ->where('jenjang_id', $profil->jenjang_id)
+            ->with(['penyedia', 'kategori', 'jenjang', 'persyaratan'])
+            ->get()
+            ->map(fn (self $program): array => ['program' => $program, ...$program->hasilPencocokan($profil)])
+            ->filter(fn (array $hasil): bool => $hasil['memenuhi'])
+            ->sortBy([
+                fn (array $a, array $b): int => ($a['persentase'] === null) <=> ($b['persentase'] === null),
+                fn (array $a, array $b): int => ($b['persentase'] ?? 0) <=> ($a['persentase'] ?? 0),
+                fn (array $a, array $b): int => $a['program']->deadline <=> $b['program']->deadline,
+            ])
+            ->values()
+            ->toBase();
     }
 
     /**
