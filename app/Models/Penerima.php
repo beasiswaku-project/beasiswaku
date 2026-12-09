@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 /**
  * A registration chosen as a scholarship recipient. Every column is set by
@@ -70,6 +71,16 @@ class Penerima extends Model
     public function laporanStudi(): HasMany
     {
         return $this->hasMany(LaporanStudi::class)->orderByDesc('semester');
+    }
+
+    /**
+     * The recipient's testimonial, if written.
+     *
+     * @return HasOne<Testimoni, $this>
+     */
+    public function testimoni(): HasOne
+    {
+        return $this->hasOne(Testimoni::class);
     }
 
     /**

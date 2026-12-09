@@ -7,6 +7,7 @@ use App\Enums\StatusPendaftaran;
 use App\Enums\StatusVerifikasi;
 use App\Models\Dokumen;
 use App\Models\KonfigurasiPenilaian;
+use App\Models\Mahasiswa;
 use App\Models\Pendaftaran;
 use App\Models\Program;
 use Illuminate\Support\Facades\DB;
@@ -98,6 +99,28 @@ class ScoringService
             $this->skorPenghasilan((float) ($snapshot['penghasilan_ortu'] ?? 0), (int) ($snapshot['jml_tanggungan'] ?? 1), $konfigurasi),
             $isKipk || $isDtsen ? 100 : 0,
             (float) ($snapshot['skor_prioritas_wilayah'] ?? 0),
+            $konfigurasi,
+        );
+    }
+
+    /**
+     * A preview of the economic score from the student's current profile,
+     * shown on their dashboard. Declared assistance status counts as if
+     * proven; the official score is computed from the submission snapshot.
+     */
+    public function pratinjauSkorEkonomi(Mahasiswa $mahasiswa, KonfigurasiPenilaian $konfigurasi): ?float
+    {
+        if ($mahasiswa->penghasilan_ortu === null) {
+            return null;
+        }
+
+        $isBantuan = $mahasiswa->punya_kipk
+            || ($mahasiswa->terdaftar_dtsen && $mahasiswa->desil_dtsen !== null && $mahasiswa->desil_dtsen <= $konfigurasi->desilDtsenMaksimum());
+
+        return $this->skorEkonomi(
+            $this->skorPenghasilan((float) $mahasiswa->penghasilan_ortu, (int) $mahasiswa->jml_tanggungan, $konfigurasi),
+            $isBantuan ? 100 : 0,
+            (float) ($mahasiswa->wilayah?->skor_prioritas ?? 0),
             $konfigurasi,
         );
     }
