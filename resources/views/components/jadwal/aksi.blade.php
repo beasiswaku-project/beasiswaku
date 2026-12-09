@@ -5,7 +5,7 @@
     <div {{ $attributes->class('flex items-center justify-end gap-1') }}>
         <button
             type="button"
-            class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+            class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
             aria-label="Jadwalkan ulang"
             title="Jadwalkan ulang"
             data-dialog-target="jadwal-dialog"

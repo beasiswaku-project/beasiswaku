@@ -6,17 +6,17 @@
 @endphp
 
 {{-- Disbursement records on the recipient detail page (PBI-17). --}}
-<section {{ $attributes->class('overflow-hidden rounded-xl border border-gray-200 bg-white') }} aria-labelledby="pencairan-title">
-    <div class="flex flex-col gap-4 border-b border-gray-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="pencairan-title">
+    <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 id="pencairan-title" class="font-semibold">Pencairan dana</h2>
-            <p class="mt-1 text-sm text-gray-500">Catatan penyaluran dana per periode. Tidak ada transaksi pembayaran yang diproses sistem.</p>
+            <p class="mt-1 text-sm text-slate-500">Catatan penyaluran dana per periode. Tidak ada transaksi pembayaran yang diproses sistem.</p>
         </div>
 
         @if ($penerima->isAktif())
             <button
                 type="button"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="pencairan-dialog"
                 data-dialog-title="Catat pencairan"
                 data-action="{{ route('admin.penerima.pencairan.store', $penerima) }}"
@@ -28,7 +28,7 @@
         @endif
     </div>
 
-    <ul class="divide-y divide-gray-100">
+    <ul class="divide-y divide-blue-50">
         @forelse ($penerima->pencairan as $pencairan)
             <li class="flex items-center justify-between gap-4 px-5 py-4 text-sm">
                 <div>
@@ -36,7 +36,7 @@
                         <span class="font-medium">{{ $pencairan->periode }}</span>
                         <x-pencairan.status-badge :pencairan="$pencairan" />
                     </div>
-                    <p class="text-gray-500">
+                    <p class="text-slate-500">
                         <x-rupiah :value="$pencairan->jumlah" />
                         @if ($pencairan->tgl_cair)
                             · cair {{ $pencairan->tgl_cair->translatedFormat('j M Y') }}
@@ -47,7 +47,7 @@
                 <div class="flex items-center gap-1">
                     <button
                         type="button"
-                        class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                        class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
                         aria-label="Ubah pencairan {{ $pencairan->periode }}"
                         title="Ubah"
                         data-dialog-target="pencairan-dialog"
@@ -69,7 +69,7 @@
                 </div>
             </li>
         @empty
-            <li class="px-5 py-8 text-center text-sm text-gray-500">Belum ada catatan pencairan.</li>
+            <li class="px-5 py-8 text-center text-sm text-slate-500">Belum ada catatan pencairan.</li>
         @endforelse
     </ul>
 </section>

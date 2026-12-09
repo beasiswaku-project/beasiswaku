@@ -4,20 +4,20 @@
 @endphp
 
 <x-layouts.app :title="'Peringkat · '.$program->judul" :breadcrumbs="['Admin', 'Beasiswa', 'Program', $program->judul, 'Peringkat']">
-    <a href="{{ route('admin.program.show', $program) }}" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+    <a href="{{ route('admin.program.show', $program) }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
         <x-icon name="chevron-left" class="size-4" />
         Kembali ke program
     </a>
 
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight">Peringkat pendaftar</h1>
-    <p class="mt-2 text-gray-500">{{ $program->judul }} · {{ $jumlahPenerima }} dari kuota {{ $program->kuota }} penerima · Konfigurasi versi {{ $program->konfigurasi->versi }}</p>
+    <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink">Peringkat pendaftar</h1>
+    <p class="mt-2 text-slate-500">{{ $program->judul }} · {{ $jumlahPenerima }} dari kuota {{ $program->kuota }} penerima · Konfigurasi versi {{ $program->konfigurasi->versi }}</p>
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
+    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="bg-gray-50 text-gray-900">
+                <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">#</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Pendaftar</th>
@@ -31,9 +31,9 @@
                         <th scope="col" class="px-5 py-3.5"><span class="sr-only">Penetapan</span></th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100">
+                <tbody class="divide-y divide-blue-50">
                     @forelse ($pendaftaran as $item)
-                        <tr @class(['hover:bg-gray-50', 'bg-blue-50/40' => $item->peringkat !== null && $item->peringkat <= $program->kuota])>
+                        <tr @class(['hover:bg-blue-50', 'bg-blue-50/40' => $item->peringkat !== null && $item->peringkat <= $program->kuota])>
                             <td class="px-5 py-4 font-semibold tabular-nums">{{ $item->peringkat ?? '–' }}</td>
                             <td class="px-5 py-4">
                                 <a href="{{ route('admin.pendaftaran.penilaian.index', $item) }}" class="font-medium hover:text-blue-600">{{ $item->mahasiswa->user->nama }}</a>
@@ -51,7 +51,7 @@
                                 @elseif ($item->peringkat !== null)
                                     <button
                                         type="button"
-                                        class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-semibold whitespace-nowrap transition hover:bg-gray-50"
+                                        class="inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-white px-3 py-1.5 text-sm font-semibold text-blue-700 whitespace-nowrap transition hover:bg-blue-50"
                                         data-dialog-target="penerima-dialog"
                                         data-dialog-title="Tetapkan {{ $item->mahasiswa->user->nama }}"
                                         data-fields="{{ json_encode(['pendaftaran_id' => $item->id, 'alasan_penetapan' => '', 'konfirmasi_kuota' => false]) }}"
@@ -64,14 +64,14 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ 6 + count($daftarKomponen) }}" class="px-5 py-12 text-center text-gray-500">Belum ada pendaftaran yang dikirim.</td>
+                            <td colspan="{{ 6 + count($daftarKomponen) }}" class="px-5 py-12 text-center text-slate-500">Belum ada pendaftaran yang dikirim.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        <p class="border-t border-gray-200 px-5 py-3 text-xs text-gray-500">Baris berwarna berada dalam kuota. Nilai sama diurutkan berdasarkan skor ekonomi, lalu waktu pengiriman paling awal.</p>
+        <p class="border-t border-blue-100 px-5 py-3 text-xs text-slate-500">Baris berwarna berada dalam kuota. Nilai sama diurutkan berdasarkan skor ekonomi, lalu waktu pengiriman paling awal.</p>
     </section>
 
     <x-modal id="penerima-dialog" title="Tetapkan penerima" :data-open-on-load="$errors->hasAny(['pendaftaran_id', 'alasan_penetapan', 'konfirmasi_kuota'])">
@@ -85,7 +85,7 @@
 
             <div>
                 <x-form.textarea name="alasan_penetapan" label="Alasan penetapan" maxlength="1000" />
-                <p class="mt-1.5 text-sm text-gray-500">Wajib diisi jika pendaftar dengan peringkat lebih tinggi belum ditetapkan.</p>
+                <p class="mt-1.5 text-sm text-slate-500">Wajib diisi jika pendaftar dengan peringkat lebih tinggi belum ditetapkan.</p>
             </div>
 
             @if ($isKuotaPenuh)

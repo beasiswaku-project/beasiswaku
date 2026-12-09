@@ -1,21 +1,21 @@
 <x-layouts.app :title="'Tahap seleksi · '.$program->judul" :breadcrumbs="['Admin', 'Beasiswa', 'Program', $program->judul, 'Tahap seleksi']">
-    <a href="{{ route('admin.program.show', $program) }}" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+    <a href="{{ route('admin.program.show', $program) }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
         <x-icon name="chevron-left" class="size-4" />
         Kembali ke program
     </a>
 
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight">Tahap seleksi</h1>
-    <p class="mt-2 text-gray-500">{{ $program->judul }} · {{ $program->penyedia->nama_penyedia }}</p>
+    <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink">Tahap seleksi</h1>
+    <p class="mt-2 text-slate-500">{{ $program->judul }} · {{ $program->penyedia->nama_penyedia }}</p>
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white" aria-labelledby="tahap-title">
-        <div class="border-b border-gray-200 p-5">
+    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="tahap-title">
+        <div class="border-b border-blue-100 p-5">
             <h2 id="tahap-title" class="font-semibold">Tahap aktif</h2>
-            <p class="mt-1 text-sm text-gray-500">Status tahap hanya bisa maju: Belum aktif → Aktif → Selesai. Nilai hanya dapat diinput pada tahap yang sudah aktif.</p>
+            <p class="mt-1 text-sm text-slate-500">Status tahap hanya bisa maju: Belum aktif → Aktif → Selesai. Nilai hanya dapat diinput pada tahap yang sudah aktif.</p>
         </div>
 
-        <ul class="divide-y divide-gray-100">
+        <ul class="divide-y divide-blue-50">
             @forelse ($program->tahapSeleksi as $tahap)
                 <li class="flex flex-col gap-4 px-5 py-4 lg:flex-row lg:items-end lg:justify-between">
                     <div class="min-w-0">
@@ -23,7 +23,7 @@
                             <span class="font-medium">{{ $tahap->urutan }}. {{ $tahap->nama_tahap->label() }}</span>
                             <x-tahap.status-badge :tahap="$tahap" />
                         </div>
-                        <p class="mt-1 text-sm text-gray-500">{{ $tahap->nama_tahap->deskripsi() }}</p>
+                        <p class="mt-1 text-sm text-slate-500">{{ $tahap->nama_tahap->deskripsi() }}</p>
                     </div>
 
                     <div class="flex flex-wrap items-end gap-3">
@@ -54,13 +54,13 @@
                     </div>
                 </li>
             @empty
-                <li class="px-5 py-10 text-center text-sm text-gray-500">Belum ada tahap seleksi. Aktifkan tahap administrasi untuk mulai menilai pendaftar.</li>
+                <li class="px-5 py-10 text-center text-sm text-slate-500">Belum ada tahap seleksi. Aktifkan tahap administrasi untuk mulai menilai pendaftar.</li>
             @endforelse
         </ul>
     </section>
 
     @if ($tahapTersedia)
-        <section class="mt-6 rounded-xl border border-gray-200 bg-white p-5" aria-labelledby="aktifkan-title">
+        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="aktifkan-title">
             <h2 id="aktifkan-title" class="font-semibold">Aktifkan tahap</h2>
 
             <form method="POST" action="{{ route('admin.program.tahap.store', $program) }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">

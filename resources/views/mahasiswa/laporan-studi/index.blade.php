@@ -6,14 +6,14 @@
 <x-layouts.app title="Laporan studi" :breadcrumbs="['Mahasiswa', 'Beasiswa saya', 'Laporan studi']">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-            <h1 class="text-3xl font-semibold tracking-tight">Beasiswa saya</h1>
-            <p class="mt-2 text-gray-500">Kirim laporan perkembangan studi setiap semester selama menerima beasiswa.</p>
+            <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Beasiswa saya</h1>
+            <p class="mt-2 text-slate-500">Kirim laporan perkembangan studi setiap semester selama menerima beasiswa.</p>
         </div>
 
         @if ($penerimaAktif->isNotEmpty())
             <button
                 type="button"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="laporan-dialog"
                 data-dialog-title="Kirim laporan"
                 data-action="{{ route('mahasiswa.laporan-studi.store') }}"
@@ -30,13 +30,13 @@
     <x-flash class="mt-6" />
 
     @forelse ($penerima as $item)
-        <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white" aria-labelledby="penerima-{{ $item->id }}-title">
-            <div class="flex items-center justify-between gap-4 border-b border-gray-200 p-5">
+        <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="penerima-{{ $item->id }}-title">
+            <div class="flex items-center justify-between gap-4 border-b border-blue-100 p-5">
                 <h2 id="penerima-{{ $item->id }}-title" class="font-semibold">{{ $item->pendaftaran->program->judul }}</h2>
                 <x-penerima.status-badge :penerima="$item" />
             </div>
 
-            <ul class="divide-y divide-gray-100">
+            <ul class="divide-y divide-blue-50">
                 @forelse ($item->laporanStudi as $laporan)
                     <li class="flex flex-col gap-3 px-5 py-4 text-sm sm:flex-row sm:items-start sm:justify-between">
                         <div class="min-w-0">
@@ -45,7 +45,7 @@
                                 <x-laporan-studi.status-badge :laporan="$laporan" />
                             </div>
                             @if ($laporan->kendala)
-                                <p class="mt-1 whitespace-pre-line text-gray-600">{{ $laporan->kendala }}</p>
+                                <p class="mt-1 whitespace-pre-line text-slate-600">{{ $laporan->kendala }}</p>
                             @endif
                             @if ($laporan->catatan)
                                 <p class="mt-1 text-amber-700">Catatan Admin: {{ $laporan->catatan }}</p>
@@ -60,7 +60,7 @@
                             @if ($laporan->isDapatDiubah())
                                 <button
                                     type="button"
-                                    class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                                    class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
                                     aria-label="Ubah laporan semester {{ $laporan->semester }}"
                                     title="Ubah"
                                     data-dialog-target="laporan-dialog"
@@ -85,12 +85,12 @@
                         </div>
                     </li>
                 @empty
-                    <li class="px-5 py-8 text-center text-sm text-gray-500">Belum ada laporan untuk beasiswa ini.</li>
+                    <li class="px-5 py-8 text-center text-sm text-slate-500">Belum ada laporan untuk beasiswa ini.</li>
                 @endforelse
             </ul>
         </section>
     @empty
-        <section class="mt-6 rounded-xl border border-gray-200 bg-white px-5 py-12 text-center text-sm text-gray-500">
+        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-sm text-slate-500">
             Laporan studi tersedia setelah kamu ditetapkan sebagai penerima beasiswa.
         </section>
     @endforelse

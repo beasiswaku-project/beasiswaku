@@ -2,7 +2,7 @@
     <section class="hidden flex-col justify-center bg-blue-50 px-12 py-16 md:flex">
         <a href="{{ route('home') }}" class="self-start" aria-label="Kembali ke beranda {{ config('app.name') }}"><x-landing.logo /></a>
         <h1 class="mt-14 text-4xl leading-tight font-semibold tracking-tight">Buat kata sandi baru</h1>
-        <p class="mt-4 max-w-md text-lg text-gray-500">Gunakan kata sandi yang kuat dan belum pernah kamu pakai sebelumnya.</p>
+        <p class="mt-4 max-w-md text-lg text-slate-500">Gunakan kata sandi yang kuat dan belum pernah kamu pakai sebelumnya.</p>
     </section>
 
     <section class="flex flex-col justify-center px-6 py-12 sm:px-16">

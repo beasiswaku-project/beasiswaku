@@ -1,5 +1,5 @@
 <x-layouts.app :title="$program->judul" :breadcrumbs="['Admin', 'Beasiswa', 'Program', $program->judul]">
-    <a href="{{ route('admin.program.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+    <a href="{{ route('admin.program.index') }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
         <x-icon name="chevron-left" class="size-4" />
         Kembali ke daftar program
     </a>
@@ -7,23 +7,23 @@
     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
             <div class="flex flex-wrap items-center gap-3">
-                <h1 class="text-3xl font-semibold tracking-tight">{{ $program->judul }}</h1>
+                <h1 class="font-display text-3xl font-bold tracking-tight text-ink">{{ $program->judul }}</h1>
                 <x-program.status-badge :program="$program" />
             </div>
-            <p class="mt-2 text-gray-500">{{ $program->penyedia->nama_penyedia }} · {{ $program->kategori->nama_kategori }} · {{ $program->jenjang->nama_jenjang }}</p>
+            <p class="mt-2 text-slate-500">{{ $program->penyedia->nama_penyedia }} · {{ $program->kategori->nama_kategori }} · {{ $program->jenjang->nama_jenjang }}</p>
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('admin.program.tahap.index', $program) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">
+            <a href="{{ route('admin.program.tahap.index', $program) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                 <x-icon name="clipboard-check" class="size-4" />
                 Tahap seleksi
             </a>
 
-            <a href="{{ route('admin.program.peringkat', $program) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">Peringkat</a>
+            <a href="{{ route('admin.program.peringkat', $program) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Peringkat</a>
 
             <button
                 type="button"
-                class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50"
+                class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                 data-dialog-target="program-dialog"
             >
                 <x-icon name="pencil" class="size-4" />
@@ -37,27 +37,27 @@
     <x-flash class="mt-6" />
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">Kuota</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">Kuota</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $program->kuota }}</dd>
         </div>
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">Pendaftar</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">Pendaftar</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $program->pendaftaran_count }}</dd>
         </div>
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">Periode</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">Periode</dt>
             <dd class="mt-1 font-semibold">{{ $program->tgl_buka?->translatedFormat('j M Y') ?? '–' }} – {{ $program->deadline?->translatedFormat('j M Y') ?? '–' }}</dd>
         </div>
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">Konfigurasi penilaian</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">Konfigurasi penilaian</dt>
             <dd class="mt-1 font-semibold">Versi {{ $program->konfigurasi->versi }}</dd>
         </div>
     </dl>
 
-    <section class="mt-6 rounded-xl border border-gray-200 bg-white p-5" aria-labelledby="status-title">
+    <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="status-title">
         <h2 id="status-title" class="font-semibold">Status program</h2>
-        <p class="mt-1 text-sm text-gray-500">Hanya program berstatus Dibuka yang tampil di katalog mahasiswa.</p>
+        <p class="mt-1 text-sm text-slate-500">Hanya program berstatus Dibuka yang tampil di katalog mahasiswa.</p>
 
         <form method="POST" action="{{ route('admin.program.status', $program) }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
             @csrf

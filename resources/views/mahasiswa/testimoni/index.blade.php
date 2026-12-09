@@ -1,15 +1,15 @@
 @use('App\Models\Testimoni')
 
 <x-layouts.app title="Testimoni" :breadcrumbs="['Mahasiswa', 'Beasiswa saya', 'Testimoni']">
-    <h1 class="text-3xl font-semibold tracking-tight">Beasiswa saya</h1>
-    <p class="mt-2 text-gray-500">Ceritakan pengalamanmu agar calon pendaftar lebih percaya diri. Testimoni tampil di halaman publik setelah disetujui Admin.</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Beasiswa saya</h1>
+    <p class="mt-2 text-slate-500">Ceritakan pengalamanmu agar calon pendaftar lebih percaya diri. Testimoni tampil di halaman publik setelah disetujui Admin.</p>
 
     <x-penerimaan.tabs class="mt-8" />
 
     <x-flash class="mt-6" />
 
     @forelse ($penerima as $item)
-        <section class="mt-6 rounded-xl border border-gray-200 bg-white p-5" aria-labelledby="testimoni-{{ $item->id }}-title">
+        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="testimoni-{{ $item->id }}-title">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="testimoni-{{ $item->id }}-title" class="font-semibold">{{ $item->pendaftaran->program->judul }}</h2>
                 @if ($item->testimoni)
@@ -43,7 +43,7 @@
                 <div class="flex flex-wrap items-center gap-3">
                     <x-button>{{ $item->testimoni ? 'Simpan perubahan' : 'Kirim testimoni' }}</x-button>
                     @if ($item->testimoni)
-                        <p class="text-sm text-gray-500">Perubahan akan dimoderasi ulang sebelum tampil.</p>
+                        <p class="text-sm text-slate-500">Perubahan akan dimoderasi ulang sebelum tampil.</p>
                     @endif
                 </div>
             </form>
@@ -57,7 +57,7 @@
             @endif
         </section>
     @empty
-        <section class="mt-6 rounded-xl border border-gray-200 bg-white px-5 py-12 text-center text-sm text-gray-500">
+        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-sm text-slate-500">
             Testimoni dapat ditulis setelah kamu ditetapkan sebagai penerima beasiswa.
         </section>
     @endforelse
