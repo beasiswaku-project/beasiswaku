@@ -5,21 +5,21 @@
 @endphp
 
 <x-layouts.app :title="'Penilaian · '.$nama" :breadcrumbs="['Admin', 'Seleksi', 'Pendaftaran', $nama, 'Penilaian']">
-    <a href="{{ route('admin.pendaftaran.show', $pendaftaran) }}" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+    <a href="{{ route('admin.pendaftaran.show', $pendaftaran) }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
         <x-icon name="chevron-left" class="size-4" />
         Kembali ke detail pendaftaran
     </a>
 
     <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-            <h1 class="text-3xl font-semibold tracking-tight">Penilaian</h1>
-            <p class="mt-2 text-gray-500">{{ $nama }} · {{ $pendaftaran->program->judul }}</p>
+            <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Penilaian</h1>
+            <p class="mt-2 text-slate-500">{{ $nama }} · {{ $pendaftaran->program->judul }}</p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('admin.pendaftaran.prestasi', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">Prestasi</a>
-            <a href="{{ route('admin.pendaftaran.esai', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">Esai</a>
-            <a href="{{ route('admin.program.peringkat', $pendaftaran->program) }}" class="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold transition hover:bg-gray-50">Peringkat program</a>
+            <a href="{{ route('admin.pendaftaran.prestasi', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Prestasi</a>
+            <a href="{{ route('admin.pendaftaran.esai', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Esai</a>
+            <a href="{{ route('admin.program.peringkat', $pendaftaran->program) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Peringkat program</a>
         </div>
     </div>
 
@@ -27,24 +27,24 @@
 
     <x-penilaian.rincian :pendaftaran="$pendaftaran" :rincian="$rincian" class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white" aria-labelledby="nilai-title">
-        <div class="border-b border-gray-200 p-5">
+    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="nilai-title">
+        <div class="border-b border-blue-100 p-5">
             <h2 id="nilai-title" class="font-semibold">Nilai yang diinput</h2>
-            <p class="mt-1 text-sm text-gray-500">Setiap revisi dan penghapusan dicatat pada log aktivitas.</p>
+            <p class="mt-1 text-sm text-slate-500">Setiap revisi dan penghapusan dicatat pada log aktivitas.</p>
         </div>
 
-        <ul class="divide-y divide-gray-100">
+        <ul class="divide-y divide-blue-50">
             @forelse ($pendaftaran->penilaian as $penilaian)
                 <li class="flex items-start justify-between gap-4 px-5 py-4 text-sm">
                     <div class="min-w-0">
                         <p class="font-medium">{{ $penilaian->komponen->label() }}: <span class="tabular-nums">{{ number_format($penilaian->nilai, 2, ',', '.') }}</span></p>
-                        <p class="text-gray-500">Tahap {{ $penilaian->tahap->nama_tahap->label() }}{{ $penilaian->catatan ? ' · '.$penilaian->catatan : '' }}</p>
+                        <p class="text-slate-500">Tahap {{ $penilaian->tahap->nama_tahap->label() }}{{ $penilaian->catatan ? ' · '.$penilaian->catatan : '' }}</p>
                     </div>
 
                     <div class="flex shrink-0 items-center gap-1">
                         <button
                             type="button"
-                            class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                            class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
                             aria-label="Revisi nilai {{ $penilaian->komponen->label() }}"
                             title="Revisi"
                             data-dialog-target="penilaian-dialog"
@@ -69,15 +69,15 @@
                     </div>
                 </li>
             @empty
-                <li class="px-5 py-10 text-center text-sm text-gray-500">Belum ada nilai yang diinput.</li>
+                <li class="px-5 py-10 text-center text-sm text-slate-500">Belum ada nilai yang diinput.</li>
             @endforelse
         </ul>
     </section>
 
     @if ($daftarKomponen)
-        <section class="mt-6 rounded-xl border border-gray-200 bg-white p-5" aria-labelledby="input-title">
+        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="input-title">
             <h2 id="input-title" class="font-semibold">Input nilai</h2>
-            <p class="mt-1 text-sm text-gray-500">Prestasi dan esai dinilai pada tahap administrasi, wawancara pada tahap wawancara. Rentang nilai 0–100.</p>
+            <p class="mt-1 text-sm text-slate-500">Prestasi dan esai dinilai pada tahap administrasi, wawancara pada tahap wawancara. Rentang nilai 0–100.</p>
 
             <form method="POST" action="{{ route('admin.pendaftaran.penilaian.store', $pendaftaran) }}" class="mt-4 grid gap-4 sm:grid-cols-3" novalidate>
                 @csrf

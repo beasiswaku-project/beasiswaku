@@ -1,6 +1,6 @@
 <x-layouts.app title="Profil" :breadcrumbs="['Mahasiswa', 'Profil']">
-    <h1 class="text-3xl font-semibold tracking-tight">Profil saya</h1>
-    <p class="mt-2 text-gray-500">Data ini dipakai untuk mencocokkan beasiswa dan menghitung skor kebutuhan ekonomi.</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Profil saya</h1>
+    <p class="mt-2 text-slate-500">Data ini dipakai untuk mencocokkan beasiswa dan menghitung skor kebutuhan ekonomi.</p>
 
     <x-profil.tabs class="mt-8" />
 
@@ -10,7 +10,7 @@
         <form
             method="POST"
             action="{{ $profil ? route('mahasiswa.profil.update') : route('mahasiswa.profil.store') }}"
-            class="space-y-8 rounded-xl border border-gray-200 bg-white p-6 lg:col-span-2"
+            class="space-y-8 rounded-3xl border border-blue-100 bg-white shadow-glow p-6 lg:col-span-2"
             novalidate
         >
             @csrf
@@ -26,7 +26,7 @@
                     <x-form.field name="no_telepon" label="Nomor telepon" type="tel" :value="$user->no_telepon" placeholder="08xxxxxxxxxx" autocomplete="tel" required />
                 </div>
 
-                <p class="text-sm text-gray-500">Email {{ $user->email }} · NIK {{ $user->nik }}</p>
+                <p class="text-sm text-slate-500">Email {{ $user->email }} · NIK {{ $user->nik }}</p>
             </fieldset>
 
             <fieldset class="space-y-5">
@@ -68,12 +68,12 @@
                             inputmode="numeric"
                             required
                         />
-                        <p class="mt-1.5 text-sm text-gray-500">Isi 0 jika tidak ada penghasilan tetap.</p>
+                        <p class="mt-1.5 text-sm text-slate-500">Isi 0 jika tidak ada penghasilan tetap.</p>
                     </div>
 
                     <div>
                         <x-form.field name="jml_tanggungan" label="Jumlah tanggungan orang tua" type="number" :value="$profil?->jml_tanggungan" min="1" max="30" step="1" inputmode="numeric" required />
-                        <p class="mt-1.5 text-sm text-gray-500">Termasuk kamu sendiri.</p>
+                        <p class="mt-1.5 text-sm text-slate-500">Termasuk kamu sendiri.</p>
                     </div>
                 </div>
 
@@ -83,7 +83,7 @@
 
                 <div class="sm:w-1/2">
                     <x-form.field name="desil_dtsen" label="Desil DTSEN (1–10)" type="number" :value="$profil?->desil_dtsen" min="1" max="10" step="1" inputmode="numeric" />
-                    <p class="mt-1.5 text-sm text-gray-500">Wajib diisi jika terdaftar di DTSEN.</p>
+                    <p class="mt-1.5 text-sm text-slate-500">Wajib diisi jika terdaftar di DTSEN.</p>
                 </div>
 
                 <x-form.textarea name="kondisi_khusus" label="Kondisi khusus (opsional)" :value="$profil?->kondisi_khusus" maxlength="255" placeholder="Contoh: yatim piatu, penyandang disabilitas" />

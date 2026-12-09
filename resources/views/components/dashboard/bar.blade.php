@@ -6,7 +6,7 @@
         <span class="truncate">{{ $label }}</span>
         <span class="shrink-0 font-medium tabular-nums">{{ $nilai ?? number_format((float) $persen, 1, ',', '.').'%' }}</span>
     </div>
-    <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-gray-100" role="presentation">
-        <div class="h-full rounded-full bg-blue-500" style="width: {{ min(100, max(0, (float) $persen)) }}%"></div>
+    <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-blue-50" role="presentation">
+        <div class="h-full rounded-full bg-linear-to-r from-blue-500 to-indigo-500" style="width: {{ min(100, max(0, (float) $persen)) }}%"></div>
     </div>
 </div>

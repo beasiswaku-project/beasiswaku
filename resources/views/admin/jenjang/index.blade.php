@@ -4,31 +4,31 @@
 @endphp
 
 <x-layouts.app title="Jenjang pendidikan" :breadcrumbs="['Admin', 'Pengaturan', 'Data master']">
-    <h1 class="text-3xl font-semibold tracking-tight">Data master</h1>
-    <p class="mt-2 text-gray-500">Atur referensi yang digunakan di seluruh sistem {{ config('app.name') }}.</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Data master</h1>
+    <p class="mt-2 text-slate-500">Atur referensi yang digunakan di seluruh sistem {{ config('app.name') }}.</p>
 
     <x-data-master.tabs class="mt-8" />
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div class="flex flex-col gap-4 border-b border-gray-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+        <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
             <form method="GET" action="{{ route('admin.jenjang.index') }}" role="search" class="relative w-full sm:max-w-sm">
                 <label for="q" class="sr-only">Cari jenjang</label>
-                <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-gray-400" />
+                <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
                 <input
                     id="q"
                     name="q"
                     type="search"
                     value="{{ $search }}"
                     placeholder="Cari jenjang"
-                    class="block w-full rounded-lg border border-gray-200 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                    class="block w-full rounded-xl border border-blue-100 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 >
             </form>
 
             <button
                 type="button"
-                class="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="jenjang-dialog"
                 data-dialog-title="Tambah jenjang"
                 data-action="{{ route('admin.jenjang.store') }}"
@@ -41,7 +41,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="bg-gray-50 text-gray-900">
+                <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Nama jenjang</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Keterangan</th>
@@ -51,13 +51,13 @@
                         <th scope="col" class="px-5 py-3.5 text-right font-semibold">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100">
+                <tbody class="divide-y divide-blue-50">
                     @forelse ($jenjang as $item)
-                        <tr class="hover:bg-gray-50">
+                        <tr class="hover:bg-blue-50">
                             <td class="px-5 py-4 font-medium whitespace-nowrap">
                                 <a href="{{ route('admin.jenjang.show', $item) }}" class="hover:text-blue-600">{{ $item->nama_jenjang }}</a>
                             </td>
-                            <td class="max-w-md px-5 py-4 text-gray-500">
+                            <td class="max-w-md px-5 py-4 text-slate-500">
                                 <span class="line-clamp-2">{{ $item->keterangan ?? '—' }}</span>
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->mahasiswa_count }} profil</td>
@@ -67,7 +67,7 @@
                                 <div class="flex items-center justify-end gap-1">
                                     <button
                                         type="button"
-                                        class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                                        class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
                                         aria-label="Ubah {{ $item->nama_jenjang }}"
                                         title="Ubah"
                                         data-dialog-target="jenjang-dialog"
@@ -88,7 +88,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-5 py-12 text-center text-gray-500">
+                            <td colspan="6" class="px-5 py-12 text-center text-slate-500">
                                 @if ($search !== '')
                                     Tidak ada jenjang yang cocok dengan "{{ $search }}".
                                 @else
@@ -102,7 +102,7 @@
         </div>
 
         @if ($jenjang->hasPages())
-            <div class="border-t border-gray-200 px-5 py-4">
+            <div class="border-t border-blue-100 px-5 py-4">
                 {{ $jenjang->links() }}
             </div>
         @endif

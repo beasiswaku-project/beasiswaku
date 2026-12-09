@@ -1,7 +1,7 @@
 <x-layouts.guest title="Buat akun">
     <section class="px-6 py-12 sm:px-12">
-        <h1 class="text-3xl font-semibold tracking-tight">Buat akun mahasiswa</h1>
-        <p class="mt-2 text-gray-500">Mulai langkahmu mendapatkan dukungan pendidikan</p>
+        <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Buat akun mahasiswa</h1>
+        <p class="mt-2 text-slate-500">Mulai langkahmu mendapatkan dukungan pendidikan</p>
 
         <form method="POST" action="{{ route('register') }}" class="mt-8" novalidate>
             @csrf
@@ -16,8 +16,8 @@
             </div>
 
             <div class="mt-6">
-                <label class="inline-flex items-center gap-2.5 text-sm text-gray-600">
-                    <input type="checkbox" name="terms" value="1" @checked(old('terms')) class="size-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500">
+                <label class="inline-flex items-center gap-2.5 text-sm text-slate-600">
+                    <input type="checkbox" name="terms" value="1" @checked(old('terms')) class="size-4 rounded border-slate-300 text-blue-500 focus:ring-blue-500">
                     Saya menyetujui syarat dan kebijakan privasi
                 </label>
 
@@ -29,7 +29,7 @@
             <x-button class="mt-8 w-full">Buat akun</x-button>
         </form>
 
-        <p class="mt-6 text-center text-sm text-gray-600">
+        <p class="mt-6 text-center text-sm text-slate-600">
             Sudah punya akun?
             <a href="{{ route('login') }}" class="font-medium text-blue-500 hover:text-blue-600">Masuk</a>
         </p>
@@ -45,7 +45,7 @@
                 'clipboard-check' => 'Pantau proses seleksi',
             ] as $icon => $feature)
                 <li class="flex items-center gap-4 font-medium">
-                    <span class="flex size-12 items-center justify-center rounded-lg border border-gray-200 bg-white text-blue-500">
+                    <span class="flex size-12 items-center justify-center rounded-xl border border-blue-100 bg-white text-blue-500">
                         <x-icon :name="$icon" />
                     </span>
                     {{ $feature }}

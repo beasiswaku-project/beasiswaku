@@ -1,24 +1,24 @@
 <x-layouts.app title="Progress Sprint 1" :breadcrumbs="['Admin', 'Progress Sprint 1']">
-    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+    <a href="{{ route('admin.dashboard') }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
         <x-icon name="chevron-left" class="size-4" />
         Kembali ke dashboard
     </a>
 
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight">Progress Sprint 1</h1>
-    <p class="mt-2 text-gray-500">Ringkasan Product Backlog Item yang sudah selesai dan masuk ke branch <code class="rounded bg-gray-100 px-1.5 py-0.5 text-sm">develop</code>.</p>
+    <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink">Progress Sprint 1</h1>
+    <p class="mt-2 text-slate-500">Ringkasan Product Backlog Item yang sudah selesai dan masuk ke branch <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm">develop</code>.</p>
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">PBI selesai</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">PBI selesai</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ count($pbiList) }} / {{ count($pbiList) }}</dd>
         </div>
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">Anggota terlibat</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">Anggota terlibat</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $anggota->count() }}</dd>
-            <p class="mt-1 text-sm text-gray-500">{{ $anggota->join(', ') }}</p>
+            <p class="mt-1 text-sm text-slate-500">{{ $anggota->join(', ') }}</p>
         </div>
-        <div class="rounded-xl border border-gray-200 bg-white p-5">
-            <dt class="text-sm text-gray-500">Status sprint</dt>
+        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <dt class="text-sm text-slate-500">Status sprint</dt>
             <dd class="mt-1 inline-flex items-center gap-1.5 text-2xl font-semibold text-green-600">
                 <x-icon name="check" class="size-6" />
                 Selesai
@@ -28,7 +28,7 @@
 
     <section class="mt-8 grid gap-4 lg:grid-cols-2">
         @foreach ($pbiList as $pbi)
-            <article class="flex flex-col rounded-xl border border-gray-200 bg-white p-5">
+            <article class="flex flex-col rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-semibold tracking-wide text-blue-600 uppercase">{{ $pbi['kode'] }} · {{ $pbi['pic'] }}</p>
@@ -40,12 +40,12 @@
                     </span>
                 </div>
 
-                <p class="mt-2 text-sm text-gray-500">{{ $pbi['ringkasan'] }}</p>
+                <p class="mt-2 text-sm text-slate-500">{{ $pbi['ringkasan'] }}</p>
 
                 <ul class="mt-3 space-y-1.5 text-sm">
                     @foreach ($pbi['fitur'] as $fitur)
                         <li class="flex gap-2">
-                            <x-icon name="chevron-right" class="mt-0.5 size-4 text-gray-400" />
+                            <x-icon name="chevron-right" class="mt-0.5 size-4 text-slate-400" />
                             <span>{{ $fitur }}</span>
                         </li>
                     @endforeach
