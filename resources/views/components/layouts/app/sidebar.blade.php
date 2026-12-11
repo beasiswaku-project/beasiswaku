@@ -18,6 +18,7 @@
             ['label' => 'Konten', 'icon' => 'megaphone', 'route' => 'admin.pengumuman.index', 'active' => ['admin.pengumuman.*', 'admin.artikel.*', 'admin.testimoni.*']],
             ['label' => 'Pengguna', 'icon' => 'users', 'route' => 'admin.profil.index', 'active' => 'admin.profil.*'],
             ['label' => 'Laporan', 'icon' => 'file-text', 'route' => 'admin.dashboard.kesenjangan', 'active' => 'admin.dashboard.*'],
+            ['label' => 'Log aktivitas', 'icon' => 'history', 'route' => 'admin.log-aktivitas.index', 'active' => 'admin.log-aktivitas.*'],
             ['label' => 'Pengaturan', 'icon' => 'settings', 'route' => 'admin.kategori.index', 'active' => ['admin.kategori.*', 'admin.jenjang.*', 'admin.wilayah.*']],
         ],
         UserRole::Mahasiswa => [
