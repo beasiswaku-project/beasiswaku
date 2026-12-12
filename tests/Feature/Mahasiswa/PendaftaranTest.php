@@ -12,6 +12,7 @@ use App\Models\Persyaratan;
 use App\Models\Program;
 use App\Models\RiwayatPendidikan;
 use App\Models\User;
+use App\Services\ScoringService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -122,6 +123,32 @@ class PendaftaranTest extends TestCase
         $this->assertSame(4, $pendaftaran->snapshot_ekonomi['jml_tanggungan']);
         $this->assertTrue($pendaftaran->snapshot_ekonomi['punya_kipk']);
         $this->assertEquals(3.4, $pendaftaran->snapshot_ekonomi['ipk_terakhir']);
+    }
+
+    public function test_submitting_computes_the_economic_score_from_the_snapshot(): void
+    {
+        $pendaftaran = $this->drafSiapKirim();
+        $this->assertNull($pendaftaran->skor_ekonomi);
+
+        $this->actingAs($this->user)->post(route('mahasiswa.pendaftaran.kirim', $pendaftaran));
+
+        // Per capita 2.500.000 / 4 = 625.000 scores 80; the KIP-K proof awaiting
+        // verification counts provisionally (100); a non-3T region scores 0.
+        // SE = 0,50 × 80 + 0,25 × 100 + 0,25 × 0 = 65.
+        $this->assertSame('65.00', $pendaftaran->refresh()->skor_ekonomi);
+        $this->assertSame(1, $pendaftaran->peringkat);
+    }
+
+    public function test_economic_score_ignores_profile_changes_after_submitting(): void
+    {
+        $pendaftaran = $this->drafSiapKirim();
+        $this->actingAs($this->user)->post(route('mahasiswa.pendaftaran.kirim', $pendaftaran));
+
+        $this->profil->update(['penghasilan_ortu' => 20_000_000, 'punya_kipk' => false]);
+        app(ScoringService::class)->hitungUlang($this->program->refresh());
+
+        $this->assertSame('65.00', $pendaftaran->refresh()->skor_ekonomi);
+        $this->assertEquals(2_500_000, $pendaftaran->snapshot_ekonomi['penghasilan_ortu']);
     }
 
     public function test_later_profile_changes_do_not_alter_the_snapshot(): void
