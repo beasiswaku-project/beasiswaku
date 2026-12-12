@@ -6,6 +6,7 @@ use App\Enums\StatusPendaftaran;
 use App\Enums\StatusVerifikasi;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StatusPendaftaranRequest;
+use App\Models\LogAktivitas;
 use App\Models\Pendaftaran;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
@@ -47,7 +48,7 @@ class PendaftaranController extends Controller
     {
         abort_if($pendaftaran->isDraft(), 404);
 
-        $pendaftaran->load(['mahasiswa.user', 'program.penyedia', 'dokumen']);
+        $pendaftaran->load(['mahasiswa.user', 'program.penyedia', 'program.persyaratan', 'dokumen', 'jadwalWawancara']);
 
         return view('admin.pendaftaran.show', [
             'pendaftaran' => $pendaftaran,
@@ -85,8 +86,14 @@ class PendaftaranController extends Controller
      */
     public function status(StatusPendaftaranRequest $request, Pendaftaran $pendaftaran): RedirectResponse
     {
+        $statusLama = $pendaftaran->status;
+
         $pendaftaran->status = $request->enum('status', StatusPendaftaran::class);
         $pendaftaran->save();
+
+        if ($statusLama !== $pendaftaran->status) {
+            LogAktivitas::catat($request->user(), 'pendaftaran.ubah_status', $pendaftaran, ['status' => $statusLama->value], ['status' => $pendaftaran->status->value]);
+        }
 
         return back()->with('success', "Status pendaftaran diubah menjadi {$pendaftaran->status->label()}.");
     }

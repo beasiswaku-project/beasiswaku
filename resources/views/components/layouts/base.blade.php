@@ -12,7 +12,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body {{ $attributes->merge(['class' => 'min-h-screen font-sans text-gray-900 antialiased']) }}>
+    <body {{ $attributes->merge(['class' => 'min-h-screen font-sans text-slate-900 antialiased']) }}>
         {{ $slot }}
     </body>
 </html>

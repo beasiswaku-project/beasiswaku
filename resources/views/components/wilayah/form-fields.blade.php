@@ -37,5 +37,5 @@
         step="1"
         inputmode="numeric"
     />
-    <p class="mt-1.5 text-sm text-gray-500">Kosongkan untuk memakai nilai awal: 100 untuk wilayah 3T, 0 untuk lainnya.</p>
+    <p class="mt-1.5 text-sm text-slate-500">Kosongkan untuk memakai nilai awal: 100 untuk wilayah 3T, 0 untuk lainnya.</p>
 </div>

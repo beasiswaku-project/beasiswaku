@@ -5,26 +5,26 @@
 @endphp
 
 <x-layouts.app title="Penyedia beasiswa" :breadcrumbs="['Admin', 'Beasiswa', 'Penyedia']">
-    <h1 class="text-3xl font-semibold tracking-tight">Beasiswa</h1>
-    <p class="mt-2 text-gray-500">Kelola penyedia dan program beasiswa dalam satu katalog.</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Beasiswa</h1>
+    <p class="mt-2 text-slate-500">Kelola penyedia dan program beasiswa dalam satu katalog.</p>
 
     <x-beasiswa.tabs class="mt-8" />
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
-        <div class="flex flex-col gap-4 border-b border-gray-200 p-5 lg:flex-row lg:items-center lg:justify-between">
+    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+        <div class="flex flex-col gap-4 border-b border-blue-100 p-5 lg:flex-row lg:items-center lg:justify-between">
             <form method="GET" action="{{ route('admin.penyedia.index') }}" role="search" class="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center lg:w-auto">
                 <div class="relative w-full sm:max-w-xs">
                     <label for="q" class="sr-only">Cari penyedia</label>
-                    <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-gray-400" />
+                    <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
                     <input
                         id="q"
                         name="q"
                         type="search"
                         value="{{ $search }}"
                         placeholder="Cari nama atau kontak"
-                        class="block w-full rounded-lg border border-gray-200 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-gray-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                        class="block w-full rounded-xl border border-blue-100 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                     >
                 </div>
 
@@ -32,7 +32,7 @@
                 <select
                     id="filter-jenis"
                     name="jenis"
-                    class="block w-full rounded-lg border border-gray-200 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto"
+                    class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto"
                 >
                     <option value="">Semua jenis</option>
                     @foreach ($daftarJenis as $item)
@@ -43,14 +43,14 @@
                 <div class="flex items-center gap-3">
                     <x-button variant="secondary">Terapkan</x-button>
                     @if ($isFiltered)
-                        <a href="{{ route('admin.penyedia.index') }}" class="text-sm font-medium text-gray-500 hover:text-gray-900">Reset</a>
+                        <a href="{{ route('admin.penyedia.index') }}" class="text-sm font-medium text-slate-500 hover:text-slate-900">Reset</a>
                     @endif
                 </div>
             </form>
 
             <button
                 type="button"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="penyedia-dialog"
                 data-dialog-title="Tambah penyedia"
                 data-action="{{ route('admin.penyedia.store') }}"
@@ -63,7 +63,7 @@
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-sm">
-                <thead class="bg-gray-50 text-gray-900">
+                <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Nama penyedia</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Jenis</th>
@@ -72,20 +72,20 @@
                         <th scope="col" class="px-5 py-3.5 text-right font-semibold">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-100">
+                <tbody class="divide-y divide-blue-50">
                     @forelse ($penyedia as $item)
-                        <tr class="hover:bg-gray-50">
+                        <tr class="hover:bg-blue-50">
                             <td class="px-5 py-4 font-medium">
                                 <a href="{{ route('admin.penyedia.show', $item) }}" class="hover:text-blue-600">{{ $item->nama_penyedia }}</a>
                             </td>
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->jenis->label() }}</td>
-                            <td class="px-5 py-4 text-gray-500">{{ $item->kontak ?? '–' }}</td>
+                            <td class="px-5 py-4 text-slate-500">{{ $item->kontak ?? '–' }}</td>
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->programs_count }} program</td>
                             <td class="px-5 py-4">
                                 <div class="flex items-center justify-end gap-1">
                                     <button
                                         type="button"
-                                        class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                                        class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
                                         aria-label="Ubah {{ $item->nama_penyedia }}"
                                         title="Ubah"
                                         data-dialog-target="penyedia-dialog"
@@ -103,7 +103,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-gray-500">
+                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">
                                 @if ($isFiltered)
                                     Tidak ada penyedia yang cocok dengan filter ini.
                                 @else
@@ -117,7 +117,7 @@
         </div>
 
         @if ($penyedia->hasPages())
-            <div class="border-t border-gray-200 px-5 py-4">
+            <div class="border-t border-blue-100 px-5 py-4">
                 {{ $penyedia->links() }}
             </div>
         @endif

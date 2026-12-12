@@ -1,13 +1,13 @@
 @php($isDapatDiubah = $pendaftaran->isDraft() && ($esai === null || $esai->isDraft()))
 
 <x-layouts.app title="Esai motivasi" :breadcrumbs="['Mahasiswa', 'Pendaftaran', $pendaftaran->program->judul, 'Esai']">
-    <a href="{{ route('mahasiswa.pendaftaran.show', $pendaftaran) }}" class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+    <a href="{{ route('mahasiswa.pendaftaran.show', $pendaftaran) }}" class="inline-flex items-center gap-1 text-sm font-medium text-slate-500 hover:text-slate-900">
         <x-icon name="chevron-left" class="size-4" />
         Kembali ke pendaftaran
     </a>
 
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight">Esai motivasi</h1>
-    <p class="mt-2 text-gray-500">Ceritakan kondisimu dan alasan kamu membutuhkan {{ $pendaftaran->program->judul }}. Minimal {{ \App\Models\Esai::PANJANG_MINIMUM }} karakter.</p>
+    <h1 class="mt-4 font-display text-3xl font-bold tracking-tight text-ink">Esai motivasi</h1>
+    <p class="mt-2 text-slate-500">Ceritakan kondisimu dan alasan kamu membutuhkan {{ $pendaftaran->program->judul }}. Minimal {{ \App\Models\Esai::PANJANG_MINIMUM }} karakter.</p>
 
     <x-flash class="mt-6" />
 
@@ -15,7 +15,7 @@
         <form
             method="POST"
             action="{{ $esai ? route('mahasiswa.esai.update', $esai) : route('mahasiswa.pendaftaran.esai.store', $pendaftaran) }}"
-            class="mt-6 space-y-5 rounded-xl border border-gray-200 bg-white p-6"
+            class="mt-6 space-y-5 rounded-3xl border border-blue-100 bg-white shadow-glow p-6"
             novalidate
         >
             @csrf
@@ -27,7 +27,7 @@
             <x-form.textarea name="isi" label="Isi esai" :value="$esai?->isi" rows="14" maxlength="10000" required />
 
             <div class="flex flex-wrap items-center justify-between gap-3">
-                <p class="text-sm text-gray-500">Esai terkunci setelah pendaftaran dikirim.</p>
+                <p class="text-sm text-slate-500">Esai terkunci setelah pendaftaran dikirim.</p>
                 <x-button>Simpan draf</x-button>
             </div>
         </form>
@@ -42,6 +42,6 @@
     @elseif ($esai)
         <x-esai.baca :esai="$esai" class="mt-6" />
     @else
-        <p class="mt-6 rounded-xl border border-gray-200 bg-white px-5 py-12 text-center text-gray-500">Pendaftaran ini dikirim tanpa esai.</p>
+        <p class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500">Pendaftaran ini dikirim tanpa esai.</p>
     @endif
 </x-layouts.app>

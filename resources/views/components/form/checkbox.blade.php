@@ -16,12 +16,12 @@
             value="1"
             @checked(old($name, $checked))
             @if ($description) aria-describedby="{{ $id }}-description" @endif
-            {{ $attributes->except(['class', 'id'])->class('mt-0.5 size-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500') }}
+            {{ $attributes->except(['class', 'id'])->class('mt-0.5 size-4 rounded border-slate-300 text-blue-500 focus:ring-blue-500') }}
         >
         <div>
-            <label for="{{ $id }}" class="block text-sm font-medium text-gray-900">{{ $label }}</label>
+            <label for="{{ $id }}" class="block text-sm font-medium text-slate-900">{{ $label }}</label>
             @if ($description)
-                <p id="{{ $id }}-description" class="mt-0.5 text-sm text-gray-500">{{ $description }}</p>
+                <p id="{{ $id }}-description" class="mt-0.5 text-sm text-slate-500">{{ $description }}</p>
             @endif
         </div>
     </div>

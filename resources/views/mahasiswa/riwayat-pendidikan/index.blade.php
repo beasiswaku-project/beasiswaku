@@ -5,32 +5,32 @@
 @endphp
 
 <x-layouts.app title="Riwayat IPK" :breadcrumbs="['Mahasiswa', 'Profil', 'Riwayat IPK']">
-    <h1 class="text-3xl font-semibold tracking-tight">Profil saya</h1>
-    <p class="mt-2 text-gray-500">IPK terakhir dipakai untuk mencocokkan syarat beasiswa dan disimpan saat kamu mendaftar.</p>
+    <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Profil saya</h1>
+    <p class="mt-2 text-slate-500">IPK terakhir dipakai untuk mencocokkan syarat beasiswa dan disimpan saat kamu mendaftar.</p>
 
     <x-profil.tabs class="mt-8" />
 
     <x-flash class="mt-6" />
 
     @if (! $profil)
-        <div class="mt-6 rounded-xl border border-gray-200 bg-white p-6">
-            <p class="text-gray-700">Isi data diri terlebih dahulu sebelum mencatat riwayat IPK.</p>
+        <div class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-6">
+            <p class="text-slate-700">Isi data diri terlebih dahulu sebelum mencatat riwayat IPK.</p>
             <a href="{{ route('mahasiswa.profil.show') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
                 Isi data diri
                 <x-icon name="arrow-right" class="size-4" />
             </a>
         </div>
     @else
-        <section class="mt-6 overflow-hidden rounded-xl border border-gray-200 bg-white">
-            <div class="flex flex-col gap-4 border-b border-gray-200 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+            <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <p class="text-sm text-gray-500">IPK terakhir</p>
+                    <p class="text-sm text-slate-500">IPK terakhir</p>
                     <p class="text-2xl font-semibold tabular-nums">{{ $ipkTerakhir === null ? '–' : number_format($ipkTerakhir, 2, ',', '.') }}</p>
                 </div>
 
                 <button
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-blue-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                     data-dialog-target="riwayat-dialog"
                     data-dialog-title="Tambah IPK"
                     data-action="{{ route('mahasiswa.riwayat-pendidikan.store') }}"
@@ -43,7 +43,7 @@
 
             <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm">
-                    <thead class="bg-gray-50 text-gray-900">
+                    <thead class="bg-blue-50/70 text-ink">
                         <tr>
                             <th scope="col" class="px-5 py-3.5 font-semibold">Jenjang</th>
                             <th scope="col" class="px-5 py-3.5 font-semibold">Semester</th>
@@ -51,9 +51,9 @@
                             <th scope="col" class="px-5 py-3.5 text-right font-semibold">Aksi</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-100">
+                    <tbody class="divide-y divide-blue-50">
                         @forelse ($profil->riwayatPendidikan as $riwayat)
-                            <tr class="hover:bg-gray-50">
+                            <tr class="hover:bg-blue-50">
                                 <td class="px-5 py-4 whitespace-nowrap">{{ $riwayat->jenjang->nama_jenjang }}</td>
                                 <td class="px-5 py-4 whitespace-nowrap">Semester {{ $riwayat->semester }}</td>
                                 <td class="px-5 py-4 font-medium tabular-nums">{{ number_format((float) $riwayat->ipk, 2, ',', '.') }}</td>
@@ -61,7 +61,7 @@
                                     <div class="flex items-center justify-end gap-1">
                                         <button
                                             type="button"
-                                            class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
+                                            class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
                                             aria-label="Ubah IPK semester {{ $riwayat->semester }}"
                                             title="Ubah"
                                             data-dialog-target="riwayat-dialog"
@@ -89,7 +89,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="4" class="px-5 py-12 text-center text-gray-500">Belum ada riwayat IPK. Tambahkan IPK semester terakhirmu.</td>
+                                <td colspan="4" class="px-5 py-12 text-center text-slate-500">Belum ada riwayat IPK. Tambahkan IPK semester terakhirmu.</td>
                             </tr>
                         @endforelse
                     </tbody>

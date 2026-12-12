@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Enums\KomponenPenilaian;
 use App\Enums\StatusEsai;
 use App\Enums\StatusPendaftaran;
+use App\Enums\StatusVerifikasi;
 use Database\Factories\PendaftaranFactory;
 use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -111,6 +113,24 @@ class Pendaftaran extends Model
     }
 
     /**
+     * Component scores given by admins; soft-deleted scores are left out.
+     *
+     * @return HasMany<Penilaian, $this>
+     */
+    public function penilaian(): HasMany
+    {
+        return $this->hasMany(Penilaian::class);
+    }
+
+    /**
+     * The current score of a component, or null when it has not been scored.
+     */
+    public function nilaiKomponen(KomponenPenilaian $komponen): ?float
+    {
+        return $this->penilaian->firstWhere('komponen', $komponen)?->nilai;
+    }
+
+    /**
      * Mandatory documents that have not been uploaded yet.
      *
      * @return list<string>
@@ -118,6 +138,40 @@ class Pendaftaran extends Model
     public function dokumenWajibBelumDiunggah(): array
     {
         return array_values(array_diff($this->dokumenWajib(), $this->dokumen->pluck('jenis_dokumen')->all()));
+    }
+
+    /**
+     * Whether every mandatory document has been uploaded and accepted, which is
+     * required before an interview can be scheduled (KF-21).
+     */
+    public function isDokumenWajibValid(): bool
+    {
+        $valid = $this->dokumen
+            ->filter(fn (Dokumen $dokumen): bool => $dokumen->status_verifikasi === StatusVerifikasi::Valid)
+            ->pluck('jenis_dokumen')
+            ->all();
+
+        return array_diff($this->dokumenWajib(), $valid) === [];
+    }
+
+    /**
+     * The recipient record once the applicant has been chosen.
+     *
+     * @return HasOne<Penerima, $this>
+     */
+    public function penerima(): HasOne
+    {
+        return $this->hasOne(Penerima::class);
+    }
+
+    /**
+     * Interview appointments, the newest first.
+     *
+     * @return HasMany<JadwalWawancara, $this>
+     */
+    public function jadwalWawancara(): HasMany
+    {
+        return $this->hasMany(JadwalWawancara::class)->orderByDesc('tanggal');
     }
 
     /**
