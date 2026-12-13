@@ -22,9 +22,9 @@
             <svg class="absolute top-10 right-[12%] left-[12%] hidden h-6 md:block" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                     <linearGradient id="langkah-garis" x1="0" x2="1">
-                        <stop offset="0" stop-color="#38bdf8" />
-                        <stop offset="0.5" stop-color="#6366f1" />
-                        <stop offset="1" stop-color="#22d3ee" />
+                        <stop offset="0" stop-color="#e3a457" />
+                        <stop offset="0.5" stop-color="#bd5b3a" />
+                        <stop offset="1" stop-color="#c2a77b" />
                     </linearGradient>
                 </defs>
                 <path d="M0 12c50-16 100 16 150 0s100-16 150 0 100 16 150 0 100-16 150 0" fill="none" stroke="url(#langkah-garis)" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round" />
@@ -32,7 +32,7 @@
 
             @foreach ($langkah as $item)
                 <li class="relative flex flex-col items-center text-center" data-reveal style="--reveal-delay: {{ $loop->index * 150 }}ms">
-                    <span class="relative grid size-20 place-items-center rounded-full bg-linear-to-br text-white shadow-glow ring-8 ring-white/70 transition duration-300 hover:scale-110 hover:rotate-12 {{ $item['gradien'] }}">
+                    <span class="relative grid size-20 place-items-center rounded-full bg-linear-to-br text-white ring-8 ring-white/70 shadow-[0_8px_0_var(--color-clay-700),0_18px_30px_-8px_rgb(161_74_45/0.5)] transition duration-300 hover:-translate-y-1 hover:rotate-12 {{ $item['gradien'] }}">
                         <x-icon :name="$item['icon']" class="size-9" />
                         <span class="absolute -top-2 -right-2 grid size-8 place-items-center rounded-full bg-white text-sm font-bold text-blue-600 shadow-md">{{ $loop->iteration }}</span>
                     </span>
