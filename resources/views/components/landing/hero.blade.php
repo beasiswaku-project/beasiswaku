@@ -18,8 +18,8 @@
                     <svg class="absolute -bottom-2 left-0 z-0 h-5 w-full" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true">
                         <defs>
                             <linearGradient id="hero-garis" x1="0" x2="1">
-                                <stop offset="0" stop-color="#93c5fd" />
-                                <stop offset="1" stop-color="#c4b5fd" />
+                                <stop offset="0" stop-color="#eca88b" />
+                                <stop offset="1" stop-color="#e6a395" />
                             </linearGradient>
                         </defs>
                         <path d="M3 14C50 4 150 4 197 12" fill="none" stroke="url(#hero-garis)" stroke-width="10" stroke-linecap="round" />
@@ -61,24 +61,29 @@
             </div>
         </div>
 
-        <div class="relative mx-auto w-full max-w-md">
-            <div class="absolute inset-6 animate-spin-slow rounded-[3rem] border-2 border-dashed border-blue-300/60" aria-hidden="true"></div>
-            <div class="absolute inset-0 m-auto size-80 rounded-full bg-linear-to-br from-sky-200 via-blue-200 to-indigo-300 opacity-80 blur-sm sm:size-96" aria-hidden="true"></div>
-            <div class="absolute inset-0 m-auto size-64 rounded-full bg-white/50 blur-2xl sm:size-72" aria-hidden="true"></div>
+        <div class="relative mx-auto aspect-square w-full max-w-md sm:max-w-lg lg:max-w-none">
+            {{-- WebGL hero (resources/js/three/scenes/hero.js). Mounted only when WebGL and motion are available. --}}
+            <div class="scene-3d" data-scene="hero" data-scene-distance="11"></div>
 
-            <div class="relative animate-float">
-                <x-landing.maskot class="mx-auto w-64 drop-shadow-xl sm:w-80" />
+            {{-- Static fallback: a CSS-only orb with a tilted orbit, faded out once the 3D scene is ready. --}}
+            <div class="pointer-events-none absolute inset-0 [perspective:900px]" data-scene-fallback aria-hidden="true">
+                <div class="absolute inset-0 m-auto size-72 rounded-full bg-radial-[at_30%_30%] from-clay-200 via-clay-500 to-clay-800 shadow-2xl shadow-clay-900/30 sm:size-80"></div>
+                <div class="orbit-ring size-[26rem] max-w-full"></div>
+                <div class="orbit-ring size-[20rem] [animation-direction:reverse] [animation-duration:30s]"></div>
             </div>
 
-            <p class="glass absolute top-2 -left-2 animate-wiggle rounded-3xl rounded-bl-none px-4 py-2 text-sm font-bold text-ink shadow-glow sm:left-0">
+            <div class="pointer-events-none absolute bottom-0 left-0 w-32 animate-float sm:w-40">
+                <x-landing.maskot class="w-full drop-shadow-xl" />
+            </div>
+
+            <p class="glass absolute top-4 left-0 animate-wiggle rounded-3xl rounded-bl-none px-4 py-2 text-sm font-bold text-ink shadow-glow">
                 Halo, aku Uli!<br><span class="text-blue-600">Yuk cari beasiswa!</span>
             </p>
 
-            <x-landing.sticker name="star" class="absolute top-6 right-2 size-12 animate-wiggle" />
-            <x-landing.sticker name="coin" class="absolute right-0 bottom-20 size-14 animate-float-slow" />
-            <x-landing.sticker name="book" class="absolute bottom-6 left-0 size-14 animate-float [animation-delay:-2s]" />
-            <x-landing.sticker name="heart" class="absolute top-1/2 -left-4 size-10 animate-float-slow [animation-delay:-4s]" />
-            <x-landing.sticker name="plane" class="absolute -top-6 right-1/3 size-12 animate-float [animation-delay:-3s]" />
+            <div class="card-3d absolute right-0 bottom-10 hidden rounded-3xl px-4 py-3 sm:block" data-tilt data-tilt-max="14">
+                <p class="text-xs font-semibold text-slate-500" data-depth style="--depth: 18">Kecocokan profil</p>
+                <p class="font-display text-3xl font-bold text-blue-600" data-depth style="--depth: 34">92%</p>
+            </div>
         </div>
     </div>
 </section>
