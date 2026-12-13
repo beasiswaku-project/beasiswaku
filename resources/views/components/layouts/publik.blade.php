@@ -14,6 +14,10 @@
 @endphp
 
 <x-layouts.base :title="$title" class="overflow-x-hidden bg-linear-to-b from-blue-50 via-white to-indigo-50/60 [&_:is(h1,h2)]:font-display">
+    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="grid-floor opacity-50"></div>
+    </div>
+
     <header class="sticky top-0 z-40 px-4 pt-4">
         <div class="glass mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-[2rem] py-2 pr-2 pl-3 shadow-glow sm:rounded-full">
             <a href="{{ route('home') }}" aria-label="{{ config('app.name') }} beranda">

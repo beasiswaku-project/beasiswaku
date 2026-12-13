@@ -11,7 +11,7 @@
             </a>
             <a
                 href="{{ route('admin.progress-sprint') }}"
-                class="inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="btn-3d inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
             >
                 <x-icon name="clipboard-check" class="size-4" />
                 Progress Sprint 1
@@ -27,7 +27,7 @@
     </dl>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-2">
-        <section class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="status-title">
+        <section class="card-3d rounded-3xl p-5" aria-labelledby="status-title">
             <h2 id="status-title" class="font-semibold">Pendaftar per status</h2>
 
             <div class="mt-4 space-y-4">
@@ -37,7 +37,7 @@
             </div>
         </section>
 
-        <section class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="deadline-title">
+        <section class="overflow-hidden card-3d rounded-3xl" aria-labelledby="deadline-title">
             <h2 id="deadline-title" class="border-b border-blue-100 p-5 font-semibold">Deadline terdekat</h2>
 
             <ul class="divide-y divide-blue-50">
