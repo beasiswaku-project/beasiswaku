@@ -1,16 +1,14 @@
 <x-layouts.guest title="Masuk">
-    <section class="hidden flex-col justify-center bg-blue-50 px-12 py-16 md:flex">
-        <a href="{{ route('home') }}" class="self-start" aria-label="Kembali ke beranda {{ config('app.name') }}"><x-landing.logo /></a>
-
-        <h1 class="mt-14 text-4xl leading-tight font-semibold tracking-tight">Akses pendidikan yang lebih setara</h1>
-        <p class="mt-4 max-w-md text-lg text-slate-500">Temukan beasiswa yang sesuai dengan kebutuhan dan potensimu.</p>
-
-        <ul class="mt-12 space-y-4 text-sm text-slate-800">
-            <li>Rekomendasi personal</li>
-            <li>Verifikasi transparan</li>
-            <li>Dukungan sampai lulus</li>
+    <x-auth-panel title="Akses pendidikan yang lebih setara" subtitle="Temukan beasiswa yang sesuai dengan kebutuhan dan potensimu." seed="3">
+        <ul class="mt-12 space-y-3 text-sm font-semibold text-ink">
+            @foreach (['sparkles' => 'Rekomendasi personal', 'clipboard-check' => 'Verifikasi transparan', 'graduation-cap' => 'Dukungan sampai lulus'] as $icon => $poin)
+                <li class="card-3d flex w-fit items-center gap-3 rounded-2xl py-2 pr-5 pl-2" data-tilt data-tilt-max="10">
+                    <span class="grid size-9 place-items-center rounded-xl bg-linear-to-br from-blue-400 to-indigo-500 text-white" data-depth style="--depth: 24"><x-icon :name="$icon" class="size-5" /></span>
+                    {{ $poin }}
+                </li>
+            @endforeach
         </ul>
-    </section>
+    </x-auth-panel>
 
     <section class="flex flex-col justify-center px-6 py-12 sm:px-16">
         <div class="mx-auto w-full max-w-md">

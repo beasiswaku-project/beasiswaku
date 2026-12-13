@@ -35,28 +35,20 @@
         </p>
     </section>
 
-    <section class="hidden flex-col bg-blue-50 px-12 py-12 md:flex">
-        <h2 class="text-2xl leading-snug font-semibold tracking-tight">Satu akun untuk semua kebutuhanmu</h2>
-
-        <ul class="mt-10 space-y-5">
+    <x-auth-panel title="Satu akun untuk semua kebutuhanmu" seed="5" :with-logo="false" class="justify-start!">
+        <ul class="mt-10 space-y-4">
             @foreach ([
                 'user' => 'Lengkapi profil',
                 'search' => 'Temukan beasiswa',
                 'clipboard-check' => 'Pantau proses seleksi',
             ] as $icon => $feature)
-                <li class="flex items-center gap-4 font-medium">
-                    <span class="flex size-12 items-center justify-center rounded-xl border border-blue-100 bg-white text-blue-500">
+                <li class="card-3d flex items-center gap-4 rounded-2xl p-2 pr-5 font-medium" data-tilt data-tilt-max="10">
+                    <span class="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-blue-400 to-indigo-500 text-white shadow-glow" data-depth style="--depth: 26">
                         <x-icon :name="$icon" />
                     </span>
-                    {{ $feature }}
+                    <span data-depth style="--depth: 12">{{ $feature }}</span>
                 </li>
             @endforeach
         </ul>
-
-        <div class="mt-auto flex items-center justify-center gap-6 rounded-xl border border-blue-100 bg-white/60 py-10 text-blue-500">
-            <x-icon name="graduation-cap" class="size-14" />
-            <x-icon name="arrow-right" class="size-5" />
-            <x-icon name="clipboard-check" class="size-14" />
-        </div>
-    </section>
+    </x-auth-panel>
 </x-layouts.guest>
