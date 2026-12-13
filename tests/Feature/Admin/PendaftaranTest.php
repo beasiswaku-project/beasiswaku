@@ -104,6 +104,71 @@ class PendaftaranTest extends TestCase
         $this->assertSame(StatusPendaftaran::Draft, $draf->refresh()->status);
     }
 
+    public function test_admin_cannot_skip_registration_stages(): void
+    {
+        $pendaftaran = Pendaftaran::factory()->dikirim()->create();
+
+        $this->actingAs($this->admin)
+            ->patch(route('admin.pendaftaran.status', $pendaftaran), ['status' => 'lolos'])
+            ->assertSessionHasErrors(['status' => 'Status tidak dapat diubah dari Dikirim ke Lolos.']);
+
+        $this->assertSame(StatusPendaftaran::Dikirim, $pendaftaran->refresh()->status);
+    }
+
+    public function test_admin_can_step_back_one_stage_to_correct_a_mistake(): void
+    {
+        $pendaftaran = Pendaftaran::factory()->dikirim()->create(['status' => StatusPendaftaran::Seleksi]);
+
+        $this->actingAs($this->admin)
+            ->patch(route('admin.pendaftaran.status', $pendaftaran), ['status' => 'verifikasi'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(StatusPendaftaran::Verifikasi, $pendaftaran->refresh()->status);
+    }
+
+    public function test_admin_cannot_set_accepted_from_the_status_form(): void
+    {
+        $pendaftaran = Pendaftaran::factory()->dikirim()->create(['status' => StatusPendaftaran::Lolos]);
+
+        $this->actingAs($this->admin)
+            ->patch(route('admin.pendaftaran.status', $pendaftaran), ['status' => 'diterima'])
+            ->assertSessionHasErrors('status');
+
+        $this->assertSame(StatusPendaftaran::Lolos, $pendaftaran->refresh()->status);
+    }
+
+    public function test_accepted_registration_status_cannot_be_changed_from_the_status_form(): void
+    {
+        $pendaftaran = Pendaftaran::factory()->dikirim()->create(['status' => StatusPendaftaran::Diterima]);
+
+        $this->actingAs($this->admin)
+            ->patch(route('admin.pendaftaran.status', $pendaftaran), ['status' => 'seleksi'])
+            ->assertSessionHasErrors(['status' => 'Pendaftaran yang sudah diterima diubah melalui halaman penerima.']);
+
+        $this->assertSame(StatusPendaftaran::Diterima, $pendaftaran->refresh()->status);
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.pendaftaran.show', $pendaftaran))
+            ->assertOk()
+            ->assertSeeText('Perubahan dilakukan melalui halaman penerima.')
+            ->assertDontSee(route('admin.pendaftaran.status', $pendaftaran));
+    }
+
+    public function test_status_form_only_offers_allowed_statuses(): void
+    {
+        $pendaftaran = Pendaftaran::factory()->dikirim()->create();
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.pendaftaran.show', $pendaftaran))
+            ->assertOk()
+            ->assertSee('<option value="dikirim"', false)
+            ->assertSee('<option value="verifikasi"', false)
+            ->assertSee('<option value="tidak_lolos"', false)
+            ->assertDontSee('<option value="seleksi"', false)
+            ->assertDontSee('<option value="lolos"', false)
+            ->assertDontSee('<option value="diterima"', false);
+    }
+
     public function test_student_cannot_change_registration_status(): void
     {
         $pendaftaran = Pendaftaran::factory()->dikirim()->create();

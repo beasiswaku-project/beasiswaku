@@ -59,6 +59,17 @@ class DokumenTest extends TestCase
         $this->assertSame('Foto buram.', $this->dokumen->catatan_admin);
     }
 
+    public function test_admin_cannot_verify_a_document_of_a_draft_registration(): void
+    {
+        $dokumen = Dokumen::factory()->for(Pendaftaran::factory())->create(['jenis_dokumen' => 'SKTM']);
+
+        $this->actingAs($this->admin)
+            ->patch(route('admin.dokumen.verifikasi', $dokumen), ['status_verifikasi' => 'valid'])
+            ->assertSessionHasErrors('status_verifikasi');
+
+        $this->assertSame(StatusVerifikasi::Menunggu, $dokumen->refresh()->status_verifikasi);
+    }
+
     public function test_student_cannot_verify_documents(): void
     {
         $this->actingAs($this->dokumen->pendaftaran->mahasiswa->user)

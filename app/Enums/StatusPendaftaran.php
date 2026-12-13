@@ -50,4 +50,29 @@ enum StatusPendaftaran: string
     {
         return array_values(array_filter(self::cases(), fn (self $status): bool => $status !== self::Draft));
     }
+
+    /**
+     * Statuses an admin may move a registration to from this one. The flow
+     * goes forward one stage at a time, may step back one stage to correct a
+     * mistake, and can end in rejection. Drafts belong to the student, and an
+     * accepted registration is changed through the recipient page instead.
+     *
+     * @return list<self>
+     */
+    public function transisiAdmin(): array
+    {
+        return match ($this) {
+            self::Draft, self::Diterima => [],
+            self::Dikirim => [self::Verifikasi, self::TidakLolos],
+            self::Verifikasi => [self::Dikirim, self::Seleksi, self::TidakLolos],
+            self::Seleksi => [self::Verifikasi, self::Lolos, self::TidakLolos],
+            self::Lolos => [self::Seleksi, self::TidakLolos],
+            self::TidakLolos => [self::Verifikasi, self::Seleksi],
+        };
+    }
+
+    public function isDapatDiubahKe(self $tujuan): bool
+    {
+        return in_array($tujuan, $this->transisiAdmin(), true);
+    }
 }

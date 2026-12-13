@@ -3,13 +3,16 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\StatusVerifikasi;
+use App\Models\Dokumen;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Validator;
 
 /**
  * Validates an admin's verification of a document. A rejection needs a note
- * so the student knows what to fix.
+ * so the student knows what to fix, and documents of a draft registration
+ * still belong to the student until it is submitted.
  */
 class VerifikasiDokumenRequest extends FormRequest
 {
@@ -30,6 +33,23 @@ class VerifikasiDokumenRequest extends FormRequest
         return [
             'status_verifikasi' => ['required', Rule::enum(StatusVerifikasi::class)],
             'catatan_admin' => ['nullable', 'required_if:status_verifikasi,'.StatusVerifikasi::TidakValid->value, 'string', 'max:1000'],
+        ];
+    }
+
+    /**
+     * @return array<int, callable(Validator): void>
+     */
+    public function after(): array
+    {
+        return [
+            function (Validator $validator): void {
+                /** @var Dokumen $dokumen */
+                $dokumen = $this->route('dokumen');
+
+                if ($dokumen->pendaftaran->isDraft()) {
+                    $validator->errors()->add('status_verifikasi', 'Dokumen pada pendaftaran draf belum dapat diverifikasi.');
+                }
+            },
         ];
     }
 

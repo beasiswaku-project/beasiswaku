@@ -32,17 +32,21 @@
     <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="status-title">
         <h2 id="status-title" class="font-semibold">Status pendaftaran</h2>
 
-        <form method="POST" action="{{ route('admin.pendaftaran.status', $pendaftaran) }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
-            @csrf
-            @method('PATCH')
+        @if ($pendaftaran->status->transisiAdmin() === [])
+            <p class="mt-2 text-sm text-slate-500">Pendaftaran sudah diterima. Perubahan dilakukan melalui halaman penerima.</p>
+        @else
+            <form method="POST" action="{{ route('admin.pendaftaran.status', $pendaftaran) }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+                @csrf
+                @method('PATCH')
 
-            <x-form.select name="status" label="Ubah status" class="sm:w-60">
-                @foreach ($daftarStatus as $status)
-                    <option value="{{ $status->value }}" @selected(old('status', $pendaftaran->status->value) === $status->value)>{{ $status->label() }}</option>
-                @endforeach
-            </x-form.select>
+                <x-form.select name="status" label="Ubah status" class="sm:w-60">
+                    @foreach ($daftarStatus as $status)
+                        <option value="{{ $status->value }}" @selected(old('status', $pendaftaran->status->value) === $status->value)>{{ $status->label() }}</option>
+                    @endforeach
+                </x-form.select>
 
-            <x-button variant="secondary">Simpan status</x-button>
-        </form>
+                <x-button variant="secondary">Simpan status</x-button>
+            </form>
+        @endif
     </section>
 </x-layouts.app>
