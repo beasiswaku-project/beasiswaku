@@ -52,7 +52,10 @@ class PendaftaranController extends Controller
 
         return view('admin.pendaftaran.show', [
             'pendaftaran' => $pendaftaran,
-            'daftarStatus' => StatusPendaftaran::untukAdmin(),
+            'daftarStatus' => array_values(array_filter(
+                StatusPendaftaran::untukAdmin(),
+                fn (StatusPendaftaran $status): bool => $status === $pendaftaran->status || $pendaftaran->status->isDapatDiubahKe($status),
+            )),
             'daftarStatusVerifikasi' => StatusVerifikasi::cases(),
         ]);
     }

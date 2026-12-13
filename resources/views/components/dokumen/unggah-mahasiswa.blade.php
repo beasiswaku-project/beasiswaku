@@ -38,7 +38,7 @@
                             <x-button variant="secondary" class="py-1.5">Ganti</x-button>
                         </form>
 
-                        @if ($dokumen->isDapatDihapus())
+                        @if ($pendaftaran->isDraft() && $dokumen->isDapatDihapus())
                             <form method="POST" action="{{ route('mahasiswa.dokumen.destroy', $dokumen) }}" data-confirm="Hapus dokumen &quot;{{ $dokumen->jenis_dokumen }}&quot;?">
                                 @csrf
                                 @method('DELETE')

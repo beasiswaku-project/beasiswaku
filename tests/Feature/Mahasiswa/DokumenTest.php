@@ -15,6 +15,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 use Tests\TestCase;
 
 class DokumenTest extends TestCase
@@ -164,6 +165,69 @@ class DokumenTest extends TestCase
 
         $this->assertModelMissing($dokumen);
         Storage::assertMissing($path);
+    }
+
+    public function test_documents_cannot_be_deleted_after_the_registration_is_submitted(): void
+    {
+        $path = $this->pdf()->store(Dokumen::FOLDER);
+        $dokumen = Dokumen::factory()->for($this->pendaftaran)->create(['jenis_dokumen' => 'SKTM', 'file_path' => $path]);
+        $this->pendaftaran->forceFill(['status' => StatusPendaftaran::Dikirim, 'tgl_kirim' => now()])->save();
+
+        $this->actingAs($this->user)
+            ->delete(route('mahasiswa.dokumen.destroy', $dokumen))
+            ->assertSessionHas('error');
+
+        $this->assertModelExists($dokumen);
+        Storage::assertExists($path);
+    }
+
+    public function test_draft_registration_shows_the_delete_button(): void
+    {
+        Dokumen::factory()->for($this->pendaftaran)->create(['jenis_dokumen' => 'SKTM']);
+
+        $this->actingAs($this->user)
+            ->get(route('mahasiswa.pendaftaran.show', $this->pendaftaran))
+            ->assertOk()
+            ->assertSee('aria-label="Hapus SKTM"', false);
+    }
+
+    public function test_submitted_registration_hides_the_delete_button_but_keeps_replace(): void
+    {
+        $dokumen = Dokumen::factory()->for($this->pendaftaran)->create(['jenis_dokumen' => 'SKTM']);
+        $this->pendaftaran->forceFill(['status' => StatusPendaftaran::Dikirim, 'tgl_kirim' => now()])->save();
+
+        $this->actingAs($this->user)
+            ->get(route('mahasiswa.pendaftaran.show', $this->pendaftaran))
+            ->assertOk()
+            ->assertSee('id="ganti-'.$dokumen->id.'"', false)
+            ->assertDontSee('aria-label="Hapus SKTM"', false);
+    }
+
+    public function test_uploaded_file_is_removed_when_the_document_cannot_be_saved(): void
+    {
+        Dokumen::creating(fn (): bool => false);
+
+        $this->actingAs($this->user)
+            ->post(route('mahasiswa.pendaftaran.dokumen.store', $this->pendaftaran), ['jenis_dokumen' => 'SKTM', 'file' => $this->pdf()])
+            ->assertServerError();
+
+        $this->assertDatabaseCount('dokumen', 0);
+        $this->assertSame([], Storage::allFiles(Dokumen::FOLDER));
+    }
+
+    public function test_replacement_file_is_removed_and_the_old_file_kept_when_saving_throws(): void
+    {
+        $lama = $this->pdf()->store(Dokumen::FOLDER);
+        $dokumen = Dokumen::factory()->for($this->pendaftaran)->ditolak()->create(['file_path' => $lama]);
+        Dokumen::updating(fn () => throw new RuntimeException('Database tidak tersedia.'));
+
+        $this->actingAs($this->user)
+            ->put(route('mahasiswa.dokumen.update', $dokumen), ['file' => $this->pdf()])
+            ->assertServerError();
+
+        $this->assertSame($lama, $dokumen->refresh()->file_path);
+        $this->assertSame(StatusVerifikasi::TidakValid, $dokumen->status_verifikasi);
+        $this->assertSame([$lama], Storage::allFiles(Dokumen::FOLDER));
     }
 
     public function test_cancelling_a_registration_removes_its_files(): void

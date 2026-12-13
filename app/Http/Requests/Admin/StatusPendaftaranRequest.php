@@ -11,7 +11,8 @@ use Illuminate\Validation\Validator;
 
 /**
  * Validates an admin changing a submitted registration's status. Drafts belong
- * to the student until they are submitted, so their status cannot be changed.
+ * to the student until they are submitted, so their status cannot be changed,
+ * and every other change must follow StatusPendaftaran::transisiAdmin().
  */
 class StatusPendaftaranRequest extends FormRequest
 {
@@ -37,8 +38,22 @@ class StatusPendaftaranRequest extends FormRequest
                 /** @var Pendaftaran $pendaftaran */
                 $pendaftaran = $this->route('pendaftaran');
 
-                if ($pendaftaran->isDraft()) {
-                    $validator->errors()->add('status', 'Status draf tidak dapat diubah sebelum mahasiswa mengirim pendaftaran.');
+                if ($validator->errors()->isNotEmpty()) {
+                    return;
+                }
+
+                $tujuan = StatusPendaftaran::from($this->input('status'));
+
+                $kendala = match (true) {
+                    $pendaftaran->isDraft() => 'Status draf tidak dapat diubah sebelum mahasiswa mengirim pendaftaran.',
+                    $pendaftaran->status === StatusPendaftaran::Diterima => 'Pendaftaran yang sudah diterima diubah melalui halaman penerima.',
+                    $pendaftaran->status === $tujuan => null,
+                    ! $pendaftaran->status->isDapatDiubahKe($tujuan) => "Status tidak dapat diubah dari {$pendaftaran->status->label()} ke {$tujuan->label()}.",
+                    default => null,
+                };
+
+                if ($kendala) {
+                    $validator->errors()->add('status', $kendala);
                 }
             },
         ];

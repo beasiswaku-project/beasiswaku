@@ -37,6 +37,10 @@
         @endforelse
     </ul>
 
+    @error('status_verifikasi')
+        <p class="border-t border-blue-100 px-5 py-3 text-sm text-red-600">{{ $message }}</p>
+    @enderror
+
     @error('catatan_admin')
         <p class="border-t border-blue-100 px-5 py-3 text-sm text-red-600">{{ $message }}</p>
     @enderror
