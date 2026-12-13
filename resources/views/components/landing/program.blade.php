@@ -27,15 +27,15 @@
         @else
             <div class="mt-14 grid gap-8 md:grid-cols-3">
                 @foreach ($program as $item)
-                    <article class="glass group flex flex-col overflow-hidden rounded-[2rem] shadow-glow transition duration-300 hover:-translate-y-2" data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms">
-                        <div class="relative h-28 bg-linear-to-br {{ $gradienKartu[$loop->index % 3] }}">
+                    <article class="card-3d group flex flex-col rounded-[2rem]" data-tilt data-tilt-max="6" data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms">
+                        <div class="relative h-28 rounded-t-[2rem] bg-linear-to-br {{ $gradienKartu[$loop->index % 3] }}">
                             <div class="absolute inset-x-0 bottom-0 h-12 bg-linear-to-t from-white/70 to-transparent" aria-hidden="true"></div>
                             <span class="absolute top-4 left-4 rounded-full border border-white/50 bg-white/30 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{{ $item->kategori->nama_kategori }}</span>
-                            <x-landing.sticker name="{{ ['book', 'star', 'coin'][$loop->index % 3] }}" class="absolute -bottom-6 right-5 size-14 drop-shadow transition duration-300 group-hover:-translate-y-2 group-hover:rotate-12" />
+                            <x-landing.sticker name="{{ ['book', 'star', 'coin'][$loop->index % 3] }}" class="absolute -bottom-6 right-5 size-14 drop-shadow transition duration-300 group-hover:rotate-12" data-depth style="--depth: 60" />
                         </div>
 
                         <div class="flex flex-1 flex-col p-6">
-                            <h3 class="text-xl text-ink">{{ $item->judul }}</h3>
+                            <h3 class="text-xl text-ink" data-depth style="--depth: 24">{{ $item->judul }}</h3>
                             <p class="mt-1 text-slate-500">{{ $item->penyedia->nama_penyedia }}</p>
 
                             <dl class="mt-5 flex flex-wrap gap-2 text-sm font-medium text-blue-700">
@@ -55,7 +55,7 @@
                                     <p class="text-sm font-semibold text-slate-500">Tanpa batas waktu</p>
                                 @endif
 
-                                <a href="{{ route('beasiswa.show', $item) }}" class="grid size-11 place-items-center rounded-full bg-linear-to-br from-blue-500 to-indigo-500 text-white shadow-glow transition group-hover:rotate-[-20deg]" aria-label="Lihat {{ $item->judul }}">
+                                <a href="{{ route('beasiswa.show', $item) }}" class="grid size-11 place-items-center rounded-full bg-linear-to-br from-blue-500 to-indigo-500 text-white shadow-glow transition group-hover:rotate-[-20deg]" data-depth style="--depth: 40" aria-label="Lihat {{ $item->judul }}">
                                     <x-icon name="arrow-right" class="size-5" />
                                 </a>
                             </div>
