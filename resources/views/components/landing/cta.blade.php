@@ -3,9 +3,8 @@
         <div class="pointer-events-none absolute -top-20 left-1/4 size-72 animate-blob bg-white/70 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -right-16 -bottom-20 size-72 animate-blob bg-indigo-300/50 blur-3xl [animation-delay:-6s]" aria-hidden="true"></div>
 
-        <x-landing.sticker name="sparkle" class="absolute top-8 left-8 size-10 animate-spin-slow" />
-        <x-landing.sticker name="heart" class="absolute right-10 bottom-10 size-12 animate-wiggle" />
-        <x-landing.sticker name="coin" class="absolute top-10 right-16 hidden size-12 animate-float sm:block" />
+        {{-- Floating study objects in WebGL; purely decorative and skipped with reduced motion. --}}
+        <div class="scene-3d opacity-60" data-scene="ambient" data-scene-seed="21" data-scene-distance="13"></div>
 
         <div class="relative">
             <x-landing.maskot class="mx-auto w-28 animate-float" />

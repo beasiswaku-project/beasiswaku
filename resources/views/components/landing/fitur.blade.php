@@ -17,13 +17,13 @@
 
         <div class="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($fitur as $item)
-                <article class="glass group relative overflow-hidden rounded-[2rem] p-6 shadow-glow transition duration-300 hover:-translate-y-2" data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms">
-                    <div class="pointer-events-none absolute -top-16 -right-16 size-40 rounded-full bg-linear-to-br to-transparent opacity-80 transition duration-500 group-hover:scale-150 {{ $item['cahaya'] }}" aria-hidden="true"></div>
-                    <span class="relative grid size-14 place-items-center rounded-2xl bg-linear-to-br text-white shadow-glow transition duration-300 group-hover:scale-110 group-hover:-rotate-12 {{ $item['gradien'] }}">
+                <article class="card-3d group relative rounded-[2rem] p-6" data-tilt data-reveal style="--reveal-delay: {{ $loop->index * 120 }}ms">
+                    <div class="pointer-events-none absolute inset-0 overflow-hidden rounded-[2rem]" aria-hidden="true"><div class="absolute -top-16 -right-16 size-40 rounded-full bg-linear-to-br to-transparent opacity-80 transition duration-500 group-hover:scale-150 {{ $item['cahaya'] }}"></div></div>
+                    <span class="relative grid size-14 place-items-center rounded-2xl bg-linear-to-br text-white shadow-glow transition duration-300 group-hover:-rotate-12 {{ $item['gradien'] }}" data-depth style="--depth: 46">
                         <x-icon :name="$item['icon']" class="size-7" />
                     </span>
-                    <h3 class="relative mt-6 text-xl text-ink">{{ $item['judul'] }}</h3>
-                    <p class="relative mt-3 text-slate-600">{{ $item['teks'] }}</p>
+                    <h3 class="relative mt-6 text-xl text-ink" data-depth style="--depth: 28">{{ $item['judul'] }}</h3>
+                    <p class="relative mt-3 text-slate-600" data-depth style="--depth: 14">{{ $item['teks'] }}</p>
                 </article>
             @endforeach
         </div>

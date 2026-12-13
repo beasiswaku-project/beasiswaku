@@ -48,8 +48,8 @@
                             href="{{ route($item['route']) }}"
                             @class([
                                 'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold transition',
-                                'bg-linear-to-r from-blue-500 to-indigo-500 text-white shadow-glow' => $isActive,
-                                'text-slate-600 hover:bg-blue-50 hover:text-blue-600' => ! $isActive,
+                                'bg-linear-to-r from-blue-500 to-indigo-500 text-white shadow-[0_4px_0_var(--color-clay-700),0_12px_20px_-8px_rgb(161_74_45/0.5)]' => $isActive,
+                                'text-slate-600 hover:-translate-y-0.5 hover:bg-white hover:text-blue-600 hover:shadow-[0_3px_0_var(--color-clay-100)]' => ! $isActive,
                             ])
                             @if ($isActive) aria-current="page" @endif
                         >
@@ -67,7 +67,7 @@
         </ul>
     </nav>
 
-    <div class="m-3 flex items-center gap-3 rounded-2xl bg-blue-50/80 px-3 py-3">
+    <div class="card-3d m-3 flex items-center gap-3 rounded-2xl px-3 py-3">
         <span class="flex size-10 items-center justify-center rounded-full bg-linear-to-br from-blue-400 to-indigo-500 text-sm font-semibold text-white shadow-glow">{{ $user->initials }}</span>
         <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-semibold text-ink">{{ $user->nama }}</p>

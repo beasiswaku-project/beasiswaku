@@ -1,16 +1,30 @@
 <x-layouts.app title="Dashboard" :breadcrumbs="['Mahasiswa', 'Dashboard']">
-    <h1 class="font-display text-3xl font-bold tracking-tight text-ink">Halo, {{ auth()->user()->nama }}</h1>
-    <p class="mt-2 text-slate-500">
-        @if ($profil?->isLengkap())
-            Berikut ringkasan beasiswa dan langkah berikutnya untukmu.
-        @else
-            Lengkapi profilmu untuk mendapatkan rekomendasi beasiswa yang sesuai.
-        @endif
-    </p>
+    {{-- Welcome banner with a small WebGL scene of floating study objects on the right. --}}
+    <section class="relative overflow-hidden rounded-[2rem] bg-linear-to-br from-blue-500 via-indigo-500 to-blue-700 px-6 py-8 text-white shadow-glow sm:px-8">
+        <div class="absolute inset-y-0 right-0 hidden w-1/2 md:block">
+            <div class="scene-3d" data-scene="ambient" data-scene-seed="42" data-scene-distance="11"></div>
+        </div>
+        <div class="pointer-events-none absolute -bottom-24 -left-10 size-72 animate-blob bg-sky-300/40 blur-3xl" aria-hidden="true"></div>
+
+        <div class="relative max-w-xl">
+            <h1 class="font-display text-3xl font-bold tracking-tight">Halo, {{ auth()->user()->nama }}</h1>
+            <p class="mt-2 text-blue-50">
+                @if ($profil?->isLengkap())
+                    Berikut ringkasan beasiswa dan langkah berikutnya untukmu.
+                @else
+                    Lengkapi profilmu untuk mendapatkan rekomendasi beasiswa yang sesuai.
+                @endif
+            </p>
+            <a href="{{ route($profil?->isLengkap() ? 'mahasiswa.pencocokan' : 'mahasiswa.profil.show') }}" class="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-blue-700 shadow-[0_4px_0_var(--color-clay-200)] transition hover:-translate-y-0.5">
+                {{ $profil?->isLengkap() ? 'Lihat beasiswa yang cocok' : 'Lengkapi profil' }}
+                <x-icon name="arrow-right" class="size-4" />
+            </a>
+        </div>
+    </section>
 
     <div class="mt-8 grid gap-6 lg:grid-cols-3">
         <div class="space-y-6 lg:col-span-2">
-            <section class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="rekomendasi-title">
+            <section class="card-3d rounded-3xl p-5" aria-labelledby="rekomendasi-title">
                 <div class="flex items-center justify-between gap-4">
                     <h2 id="rekomendasi-title" class="font-semibold">Beasiswa yang cocok</h2>
                     <a href="{{ route('mahasiswa.pencocokan') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">Lihat semua</a>
@@ -35,7 +49,7 @@
                 </ul>
             </section>
 
-            <section class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="pendaftaran-title">
+            <section class="overflow-hidden card-3d rounded-3xl" aria-labelledby="pendaftaran-title">
                 <div class="flex items-center justify-between gap-4 border-b border-blue-100 p-5">
                     <h2 id="pendaftaran-title" class="font-semibold">Status pendaftaran</h2>
                     <a href="{{ route('mahasiswa.pendaftaran.index') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">Semua pendaftaran</a>
@@ -57,7 +71,7 @@
             </section>
 
             @if ($profil?->penerima->isNotEmpty())
-                <section class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="laporan-title">
+                <section class="overflow-hidden card-3d rounded-3xl" aria-labelledby="laporan-title">
                     <div class="flex items-center justify-between gap-4 border-b border-blue-100 p-5">
                         <h2 id="laporan-title" class="font-semibold">Laporan studi</h2>
                         <a href="{{ route('mahasiswa.laporan-studi.index') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">Kelola laporan</a>
@@ -86,13 +100,13 @@
         <div class="space-y-6">
             <x-profil.kelengkapan :profil="$profil" />
 
-            <section class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="skor-title">
+            <section class="card-3d rounded-3xl p-5" aria-labelledby="skor-title">
                 <h2 id="skor-title" class="font-semibold">Pratinjau skor ekonomi</h2>
-                <p class="mt-3 text-3xl font-semibold tabular-nums">{{ $skorEkonomi === null ? '–' : number_format($skorEkonomi, 2, ',', '.') }}<span class="text-base font-normal text-slate-500"> / 100</span></p>
+                <p class="mt-3 font-display text-4xl font-bold text-blue-600 tabular-nums [text-shadow:0_3px_0_var(--color-clay-100)]">{{ $skorEkonomi === null ? '–' : number_format($skorEkonomi, 2, ',', '.') }}<span class="text-base font-normal text-slate-500"> / 100</span></p>
                 <p class="mt-2 text-sm text-slate-500">Gambaran dari profil saat ini. Skor resmi dihitung dari data saat pendaftaran dikirim dan bukti KIP-K/DTSEN yang terverifikasi.</p>
             </section>
 
-            <section class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="deadline-title">
+            <section class="card-3d rounded-3xl p-5" aria-labelledby="deadline-title">
                 <h2 id="deadline-title" class="font-semibold">Deadline terdekat</h2>
                 <ul class="mt-3 space-y-3 text-sm">
                     @forelse ($deadlineTerdekat as $program)
@@ -106,7 +120,7 @@
                 </ul>
             </section>
 
-            <section class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="pengumuman-title">
+            <section class="card-3d rounded-3xl p-5" aria-labelledby="pengumuman-title">
                 <div class="flex items-center justify-between gap-4">
                     <h2 id="pengumuman-title" class="font-semibold">Pengumuman terbaru</h2>
                     <a href="{{ route('pengumuman.index') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">Semua</a>

@@ -12,14 +12,20 @@
         <div class="pointer-events-none absolute -bottom-24 -left-16 size-72 animate-blob bg-violet-400/50 blur-3xl [animation-delay:-6s]" aria-hidden="true"></div>
 
         <div class="relative grid items-center gap-12 lg:grid-cols-[auto_1fr]">
-            <div class="mx-auto grid size-48 rotate-[-8deg] animate-float place-items-center rounded-[2.5rem] border border-white/40 bg-white/20 shadow-2xl shadow-indigo-900/30 backdrop-blur-md">
-                <div class="text-center text-white">
-                    <p class="text-sm font-semibold tracking-widest text-blue-100">SDG</p>
-                    <p class="font-display text-7xl leading-none font-bold">10</p>
-                    <p class="mt-2 flex flex-col items-center gap-1.5" aria-hidden="true">
-                        <span class="h-2 w-10 rounded-full bg-white/80"></span>
-                        <span class="h-2 w-10 rounded-full bg-white/80"></span>
-                    </p>
+            {{-- SDG 10 as a slowly turning cube; hover pauses it so each face can be read. --}}
+            <div class="mx-auto size-48 [perspective:900px]">
+                <p class="sr-only">SDG 10, Mengurangi Kesenjangan</p>
+                <div class="cube size-full" aria-hidden="true">
+                    @foreach ([['SDG', '10'], ['Akses', 'Setara'], ['3T', 'Prioritas'], ['Skor', 'Adil'], ['', ''], ['', '']] as [$atas, $bawah])
+                        <div class="rounded-[2rem] border border-white/40 text-center text-white bg-linear-to-br from-white/30 to-white/10 shadow-2xl shadow-clay-950/30">
+                            @if ($atas)
+                                <div>
+                                    <p class="text-sm font-semibold tracking-widest text-blue-100 uppercase">{{ $atas }}</p>
+                                    <p @class(['font-display leading-none font-bold', 'text-7xl' => $loop->first, 'mt-1 text-4xl' => ! $loop->first])>{{ $bawah }}</p>
+                                </div>
+                            @endif
+                        </div>
+                    @endforeach
                 </div>
             </div>
 
