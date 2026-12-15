@@ -31,4 +31,23 @@ enum StatusJadwal: string
             self::Dibatalkan => 'bg-gray-100 text-gray-600',
         };
     }
+
+    /**
+     * Statuses an admin can pick when editing an appointment. Cancelling has
+     * its own action, so it is not part of the edit form.
+     *
+     * @return list<self>
+     */
+    public static function dapatDipilihAdmin(): array
+    {
+        return [self::Dijadwalkan, self::Selesai];
+    }
+
+    /**
+     * A cancelled appointment is kept as history and can no longer be changed.
+     */
+    public function isDapatDiubah(): bool
+    {
+        return $this !== self::Dibatalkan;
+    }
 }
