@@ -43,4 +43,13 @@ enum StatusTahap: string
             self::Selesai => 2,
         };
     }
+
+    /**
+     * A stage can keep its status or move forward, but never go back, so the
+     * selection history stays traceable.
+     */
+    public function isDapatDiubahKe(self $tujuan): bool
+    {
+        return $tujuan->tingkat() >= $this->tingkat();
+    }
 }
