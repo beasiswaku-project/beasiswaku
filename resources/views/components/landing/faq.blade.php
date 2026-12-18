@@ -8,25 +8,25 @@
     ];
 @endphp
 
-<section id="faq" class="scroll-mt-28 px-4 py-24">
+<section id="faq" class="scroll-mt-16 px-4 py-20 sm:px-6">
     <div class="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.4fr]">
         <div class="text-center lg:text-left" data-reveal>
-            <p class="inline-block rounded-full bg-blue-100/80 px-4 py-1 text-sm font-semibold text-blue-700">FAQ</p>
-            <h2 class="mt-5 text-4xl tracking-tight text-ink sm:text-5xl">Masih <span class="text-gradient">penasaran?</span></h2>
+            <p class="text-sm font-semibold text-blue-600">FAQ</p>
+            <h2 class="mt-2 text-3xl tracking-tight text-ink sm:text-4xl">Masih <span class="text-blue-600">penasaran?</span></h2>
             <p class="mt-4 text-lg text-slate-600">Uli sudah merangkum pertanyaan yang paling sering ditanyakan.</p>
-            <x-landing.maskot class="mx-auto mt-8 hidden w-44 animate-float-slow lg:mx-0 lg:block" />
+            <x-landing.maskot class="mx-auto mt-8 hidden w-36 animate-float-slow lg:mx-0 lg:block" />
         </div>
 
-        <div class="flex flex-col gap-4">
+        <div class="flex flex-col gap-3">
             @foreach ($pertanyaan as $item)
-                <details class="glass group rounded-[1.75rem] shadow-glow transition open:bg-linear-to-br open:from-white open:to-blue-50" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms" @if ($loop->first) open @endif>
-                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 text-lg font-semibold text-ink [&::-webkit-details-marker]:hidden">
+                <details class="card group rounded-2xl" data-reveal style="--reveal-delay: {{ $loop->index * 80 }}ms" @if ($loop->first) open @endif>
+                    <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
                         {{ $item['tanya'] }}
-                        <span class="grid size-9 shrink-0 place-items-center rounded-full bg-linear-to-br from-sky-400 to-blue-500 text-white shadow-glow transition duration-300 group-open:rotate-45 group-open:from-indigo-400 group-open:to-violet-500">
-                            <x-icon name="plus" class="size-5" />
+                        <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-700 transition group-open:rotate-45">
+                            <x-icon name="plus" class="size-4" />
                         </span>
                     </summary>
-                    <p class="px-6 pb-6 text-slate-600">{{ $item['jawab'] }}</p>
+                    <p class="px-5 pb-5 text-slate-600">{{ $item['jawab'] }}</p>
                 </details>
             @endforeach
         </div>

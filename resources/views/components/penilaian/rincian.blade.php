@@ -3,7 +3,7 @@
 @php($angka = fn (?float $nilai): string => $nilai === null ? '–' : number_format($nilai, 2, ',', '.'))
 
 {{-- Every component of the final score with its weight, so the result can be traced (KF-22). --}}
-<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="rincian-title">
+<section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="rincian-title">
     <div class="flex flex-col gap-2 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 id="rincian-title" class="font-semibold">Rincian nilai</h2>
@@ -28,8 +28,8 @@
         </dl>
     </div>
 
-    <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm">
+    <div class="relative overflow-x-auto">
+        <table class="w-full min-w-2xl text-left text-sm">
             <thead class="bg-blue-50/70 text-ink">
                 <tr>
                     <th scope="col" class="px-5 py-3.5 font-semibold">Komponen</th>

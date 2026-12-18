@@ -15,7 +15,7 @@
 
         <div class="flex flex-wrap items-center gap-2">
             @unless ($pendaftaran->isDraft())
-                <a href="{{ route('mahasiswa.pendaftaran.hasil', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
+                <a href="{{ route('mahasiswa.pendaftaran.hasil', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                     Hasil seleksi
                     <x-icon name="arrow-right" class="size-4" />
                 </a>
@@ -29,7 +29,7 @@
                 >
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+                    <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
                         Batalkan pendaftaran
                     </button>
                 </form>
@@ -41,7 +41,7 @@
 
     <x-dokumen.unggah-mahasiswa :pendaftaran="$pendaftaran" class="mt-6" />
 
-    <section class="mt-6 flex flex-col gap-4 rounded-3xl border border-blue-100 bg-white shadow-glow p-5 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="esai-title">
+    <section class="mt-6 flex flex-col gap-4 card rounded-2xl p-5 sm:flex-row sm:items-center sm:justify-between" aria-labelledby="esai-title">
         <div>
             <h2 id="esai-title" class="font-semibold">Esai motivasi</h2>
             <p class="mt-1 text-sm text-slate-500">
@@ -53,14 +53,14 @@
             </p>
         </div>
 
-        <a href="{{ route('mahasiswa.pendaftaran.esai.index', $pendaftaran) }}" class="inline-flex shrink-0 items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
+        <a href="{{ route('mahasiswa.pendaftaran.esai.index', $pendaftaran) }}" class="inline-flex shrink-0 items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
             {{ $pendaftaran->isDraft() ? ($pendaftaran->esai ? 'Ubah esai' : 'Tulis esai') : 'Lihat esai' }}
             <x-icon name="arrow-right" class="size-4" />
         </a>
     </section>
 
     @if ($pendaftaran->isDraft())
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-6" aria-labelledby="kirim-title">
+        <section class="mt-6 card rounded-2xl p-6" aria-labelledby="kirim-title">
             <h2 id="kirim-title" class="font-semibold">Kirim pendaftaran</h2>
             <p class="mt-1 text-sm text-slate-500">Setelah dikirim, data ekonomi dan IPK-mu disimpan untuk seleksi dan pendaftaran tidak dapat diubah lagi.</p>
 

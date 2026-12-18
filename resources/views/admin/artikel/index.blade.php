@@ -12,7 +12,7 @@
 
         <button
             type="button"
-            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
             data-dialog-target="artikel-dialog"
             data-dialog-title="Tulis artikel"
             data-action="{{ route('admin.artikel.store') }}"
@@ -27,9 +27,9 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
         <div class="border-b border-blue-100 p-5">
-            <form method="GET" action="{{ route('admin.artikel.index') }}" role="search" class="relative w-full sm:max-w-xs">
+            <form method="GET" action="{{ route('admin.artikel.index') }}" role="search" class="relative w-full sm:w-56">
                 <label for="q" class="sr-only">Cari artikel</label>
                 <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
                 <input id="q" name="q" type="search" value="{{ $search }}" placeholder="Cari judul atau isi" class="block w-full rounded-xl border border-blue-100 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none">

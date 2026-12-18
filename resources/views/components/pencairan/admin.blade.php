@@ -6,7 +6,7 @@
 @endphp
 
 {{-- Disbursement records on the recipient detail page (PBI-17). --}}
-<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="pencairan-title">
+<section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="pencairan-title">
     <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 id="pencairan-title" class="font-semibold">Pencairan dana</h2>
@@ -16,7 +16,7 @@
         @if ($penerima->isAktif())
             <button
                 type="button"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="pencairan-dialog"
                 data-dialog-title="Catat pencairan"
                 data-action="{{ route('admin.penerima.pencairan.store', $penerima) }}"

@@ -12,7 +12,7 @@
 
         <button
             type="button"
-            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
             data-dialog-target="pengumuman-dialog"
             data-dialog-title="Tulis pengumuman"
             data-action="{{ route('admin.pengumuman.store') }}"
@@ -27,7 +27,7 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
         <ul class="divide-y divide-blue-50">
             @forelse ($pengumuman as $item)
                 <li class="flex items-start justify-between gap-4 px-5 py-4 text-sm">

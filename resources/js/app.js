@@ -97,7 +97,5 @@ function resetValidationState(form) {
 
 import './landing';
 import { setupScenes } from './three/mount';
-import { setupTilt } from './three/tilt';
 
-setupTilt();
 setupScenes();

@@ -7,7 +7,7 @@
     <x-beasiswa.katalog-tabs class="mt-8" />
 
     <form method="GET" action="{{ route('beasiswa.index') }}" role="search" class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <div class="relative w-full sm:max-w-xs">
+        <div class="relative w-full sm:w-56">
             <label for="q" class="sr-only">Cari beasiswa</label>
             <x-icon name="search" class="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -45,7 +45,7 @@
     </form>
 
     @if ($program->isEmpty())
-        <p class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500">
+        <p class="mt-6 card rounded-2xl px-5 py-12 text-center text-slate-500">
             {{ $isFiltered ? 'Tidak ada beasiswa yang cocok dengan filter ini.' : 'Belum ada beasiswa yang sedang dibuka.' }}
         </p>
     @else

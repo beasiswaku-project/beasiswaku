@@ -20,7 +20,7 @@ import { palette, pickColour } from './palette';
 import { between } from './random';
 
 /**
- * Glossy clay material with a clear coat, the "ceramic" look used by most
+ * Glossy material with a clear coat, the "ceramic" look used by most
  * hero objects.
  *
  * @param {number} colour
@@ -46,7 +46,7 @@ export function ceramic(colour, overrides = {}) {
  * @param {{radius?: number, colour?: number, amplitude?: number}} [options]
  * @returns {{mesh: Mesh, uniforms: {time: {value: number}, amplitude: {value: number}}}}
  */
-export function createBlobOrb({ radius = 1.6, colour = palette.clay, amplitude = 0.08 } = {}) {
+export function createBlobOrb({ radius = 1.6, colour = palette.blue, amplitude = 0.08 } = {}) {
     const uniforms = { time: { value: 0 }, amplitude: { value: amplitude } };
     const material = ceramic(colour, { roughness: 0.3 });
 
@@ -82,7 +82,7 @@ export function createBlobOrb({ radius = 1.6, colour = palette.clay, amplitude =
 export function createMortarboard() {
     const group = new Group();
     const dark = ceramic(palette.ink, { roughness: 0.5, clearcoat: 0.4 });
-    const gold = ceramic(palette.gold, { metalness: 0.6, roughness: 0.3 });
+    const accent = ceramic(palette.ice, { metalness: 0.6, roughness: 0.3 });
 
     const cap = new Mesh(new CylinderGeometry(0.55, 0.62, 0.45, 48, 1, true), dark);
     cap.position.y = -0.22;
@@ -92,23 +92,23 @@ export function createMortarboard() {
     board.rotation.y = Math.PI / 4;
     group.add(board);
 
-    const button = new Mesh(new CylinderGeometry(0.09, 0.09, 0.06, 24), gold);
+    const button = new Mesh(new CylinderGeometry(0.09, 0.09, 0.06, 24), accent);
     button.position.y = 0.07;
     group.add(button);
 
     const tassel = new Group();
     tassel.position.set(0, 0.06, 0);
 
-    const cord = new Mesh(new CylinderGeometry(0.018, 0.018, 0.85, 8), gold);
+    const cord = new Mesh(new CylinderGeometry(0.018, 0.018, 0.85, 8), accent);
     cord.rotation.z = Math.PI / 2;
     cord.position.x = 0.42;
     tassel.add(cord);
 
-    const drop = new Mesh(new CylinderGeometry(0.018, 0.018, 0.55, 8), gold);
+    const drop = new Mesh(new CylinderGeometry(0.018, 0.018, 0.55, 8), accent);
     drop.position.set(0.84, -0.27, 0);
     tassel.add(drop);
 
-    const fringe = new Mesh(new CylinderGeometry(0.03, 0.09, 0.26, 16), gold);
+    const fringe = new Mesh(new CylinderGeometry(0.03, 0.09, 0.26, 16), accent);
     fringe.position.set(0.84, -0.62, 0);
     tassel.add(fringe);
 
@@ -118,7 +118,7 @@ export function createMortarboard() {
 }
 
 /**
- * A closed hardcover book: two covers, a spine and a cream page block.
+ * A closed hardcover book: two covers, a spine and a white page block.
  *
  * @param {number} colour Cover colour.
  * @returns {Group}
@@ -126,7 +126,7 @@ export function createMortarboard() {
 export function createBook(colour) {
     const group = new Group();
     const cover = ceramic(colour, { roughness: 0.45, clearcoat: 0.6 });
-    const pages = new MeshStandardMaterial({ color: palette.cream, roughness: 0.9 });
+    const pages = new MeshStandardMaterial({ color: palette.paper, roughness: 0.9 });
 
     const width = 1.1;
     const depth = 0.8;
@@ -153,19 +153,19 @@ export function createBook(colour) {
 }
 
 /**
- * A gold coin with a raised rim, a nod to the financial side of a scholarship.
+ * A pale coin with a raised rim, a nod to the financial side of a scholarship.
  *
  * @returns {Group}
  */
 export function createCoin() {
     const group = new Group();
-    const gold = ceramic(palette.gold, { metalness: 0.75, roughness: 0.25 });
+    const accent = ceramic(palette.ice, { metalness: 0.75, roughness: 0.25 });
 
-    const body = new Mesh(new CylinderGeometry(0.45, 0.45, 0.1, 48), gold);
+    const body = new Mesh(new CylinderGeometry(0.45, 0.45, 0.1, 48), accent);
     body.rotation.x = Math.PI / 2;
     group.add(body);
 
-    const rim = new Mesh(new TorusGeometry(0.45, 0.035, 12, 48), gold);
+    const rim = new Mesh(new TorusGeometry(0.45, 0.035, 12, 48), accent);
     group.add(rim);
 
     return group;
@@ -200,7 +200,7 @@ export function createBead(radius, colour) {
  * @param {{count?: number, inner?: number, outer?: number, size?: number, colours?: number[]}} [options]
  * @returns {Points}
  */
-export function createDust(random, { count = 260, inner = 2.5, outer = 6, size = 0.06, colours = [palette.clay, palette.amber, palette.clayLight] } = {}) {
+export function createDust(random, { count = 260, inner = 2.5, outer = 6, size = 0.06, colours = [palette.blue, palette.sky, palette.blueLight] } = {}) {
     const positions = new Float32Array(count * 3);
     const colourValues = new Float32Array(count * 3);
     const tint = new MeshStandardMaterial();
@@ -253,8 +253,8 @@ export function createContactShadow(size = 4) {
     canvas.width = canvas.height = 128;
     const context = canvas.getContext('2d');
     const gradient = context.createRadialGradient(64, 64, 0, 64, 64, 64);
-    gradient.addColorStop(0, 'rgba(107, 52, 35, 0.35)');
-    gradient.addColorStop(1, 'rgba(107, 52, 35, 0)');
+    gradient.addColorStop(0, 'rgba(49, 88, 159, 0.35)');
+    gradient.addColorStop(1, 'rgba(49, 88, 159, 0)');
     context.fillStyle = gradient;
     context.fillRect(0, 0, 128, 128);
 

@@ -10,6 +10,6 @@
     @if ($pendaftaran->esai)
         <x-esai.baca :esai="$pendaftaran->esai" class="mt-6" />
     @else
-        <p class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500">Pendaftar tidak menulis esai.</p>
+        <p class="mt-6 card rounded-2xl px-5 py-12 text-center text-slate-500">Pendaftar tidak menulis esai.</p>
     @endif
 </x-layouts.app>

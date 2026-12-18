@@ -6,7 +6,7 @@
 @endphp
 
 {{-- Interview appointments on the admin registration detail page (PBI-15). --}}
-<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="jadwal-title">
+<section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="jadwal-title">
     <div class="border-b border-blue-100 p-5">
         <h2 id="jadwal-title" class="font-semibold">Jadwal wawancara</h2>
         <p class="mt-1 text-sm text-slate-500">

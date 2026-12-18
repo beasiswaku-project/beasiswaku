@@ -3,7 +3,7 @@
 @php($persentase = $profil?->persentaseKelengkapan() ?? 0)
 
 {{-- Profile completeness indicator; registration requires a complete profile. --}}
-<section {{ $attributes->class('rounded-3xl border border-blue-100 bg-white shadow-glow p-5') }} aria-labelledby="kelengkapan-title">
+<section {{ $attributes->class('card rounded-2xl p-5') }} aria-labelledby="kelengkapan-title">
     <div class="flex items-center justify-between gap-4">
         <h2 id="kelengkapan-title" class="font-semibold">Kelengkapan profil</h2>
         <span class="text-sm font-semibold tabular-nums">{{ $persentase }}%</span>

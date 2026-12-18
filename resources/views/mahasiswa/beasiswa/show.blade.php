@@ -17,7 +17,7 @@
 
     <div class="mt-6">
         @if ($pendaftaranSaya)
-            <a href="{{ route('mahasiswa.pendaftaran.show', $pendaftaranSaya) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
+            <a href="{{ route('mahasiswa.pendaftaran.show', $pendaftaranSaya) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                 Lihat pendaftaranku
                 <x-icon name="arrow-right" class="size-4" />
             </a>
@@ -32,21 +32,21 @@
     </div>
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Periode pendaftaran</dt>
             <dd class="mt-1 font-semibold">{{ $program->tgl_buka?->translatedFormat('j M Y') ?? '–' }} – {{ $program->deadline?->translatedFormat('j M Y') ?? '–' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kuota</dt>
             <dd class="mt-1 font-semibold">{{ $program->kuota }} penerima</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kontak penyedia</dt>
             <dd class="mt-1 font-semibold">{{ $program->penyedia->kontak ?? '–' }}</dd>
         </div>
     </dl>
 
-    <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="persyaratan-title">
+    <section class="mt-6 card rounded-2xl p-5" aria-labelledby="persyaratan-title">
         <h2 id="persyaratan-title" class="font-semibold">Persyaratan</h2>
 
         @if ($program->persyaratan->isEmpty())

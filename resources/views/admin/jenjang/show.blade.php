@@ -13,7 +13,7 @@
         <div class="flex items-center gap-2">
             <button
                 type="button"
-                class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                 data-dialog-target="jenjang-dialog"
             >
                 <x-icon name="pencil" class="size-4" />
@@ -30,21 +30,21 @@
     <x-flash class="mt-6" />
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Profil mahasiswa</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $jenjang->mahasiswa_count }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Riwayat pendidikan</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $jenjang->riwayat_pendidikan_count }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Jumlah program</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $jenjang->programs_count }}</dd>
         </div>
     </dl>
 
-    <section class="mt-8 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-8 overflow-hidden card rounded-2xl">
         <h2 class="border-b border-blue-100 px-5 py-4 font-semibold">Program dengan sasaran jenjang ini</h2>
 
         <ul class="divide-y divide-blue-50">

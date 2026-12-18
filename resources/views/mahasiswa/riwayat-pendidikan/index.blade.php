@@ -13,7 +13,7 @@
     <x-flash class="mt-6" />
 
     @if (! $profil)
-        <div class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-6">
+        <div class="mt-6 card rounded-2xl p-6">
             <p class="text-slate-700">Isi data diri terlebih dahulu sebelum mencatat riwayat IPK.</p>
             <a href="{{ route('mahasiswa.profil.show') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
                 Isi data diri
@@ -21,7 +21,7 @@
             </a>
         </div>
     @else
-        <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+        <section class="mt-6 overflow-hidden card rounded-2xl">
             <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <p class="text-sm text-slate-500">IPK terakhir</p>
@@ -30,7 +30,7 @@
 
                 <button
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                     data-dialog-target="riwayat-dialog"
                     data-dialog-title="Tambah IPK"
                     data-action="{{ route('mahasiswa.riwayat-pendidikan.store') }}"
@@ -41,8 +41,8 @@
                 </button>
             </div>
 
-            <div class="overflow-x-auto">
-                <table class="w-full text-left text-sm">
+            <div class="relative overflow-x-auto">
+                <table class="w-full min-w-2xl text-left text-sm">
                     <thead class="bg-blue-50/70 text-ink">
                         <tr>
                             <th scope="col" class="px-5 py-3.5 font-semibold">Jenjang</th>

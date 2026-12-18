@@ -2,8 +2,8 @@
     <x-auth-panel title="Akses pendidikan yang lebih setara" subtitle="Temukan beasiswa yang sesuai dengan kebutuhan dan potensimu." seed="3">
         <ul class="mt-12 space-y-3 text-sm font-semibold text-ink">
             @foreach (['sparkles' => 'Rekomendasi personal', 'clipboard-check' => 'Verifikasi transparan', 'graduation-cap' => 'Dukungan sampai lulus'] as $icon => $poin)
-                <li class="card-3d flex w-fit items-center gap-3 rounded-2xl py-2 pr-5 pl-2" data-tilt data-tilt-max="10">
-                    <span class="grid size-9 place-items-center rounded-xl bg-linear-to-br from-blue-400 to-indigo-500 text-white" data-depth style="--depth: 24"><x-icon :name="$icon" class="size-5" /></span>
+                <li class="flex items-center gap-3">
+                    <span class="grid size-9 place-items-center rounded-xl bg-blue-100 text-blue-700"><x-icon :name="$icon" class="size-5" /></span>
                     {{ $poin }}
                 </li>
             @endforeach
@@ -29,7 +29,7 @@
                         Ingat saya
                     </label>
 
-                    <a href="{{ route('password.request') }}" class="text-sm font-medium text-blue-500 hover:text-blue-600">Lupa kata sandi?</a>
+                    <a href="{{ route('password.request') }}" class="text-sm font-medium text-blue-600 hover:text-blue-700">Lupa kata sandi?</a>
                 </div>
 
                 <x-button class="w-full">Masuk</x-button>
@@ -37,7 +37,7 @@
 
             <p class="mt-8 text-center text-sm text-slate-600">
                 Belum punya akun?
-                <a href="{{ route('register') }}" class="font-medium text-blue-500 hover:text-blue-600">Daftar sekarang</a>
+                <a href="{{ route('register') }}" class="font-medium text-blue-600 hover:text-blue-700">Daftar sekarang</a>
             </p>
 
             <p class="mt-8 text-center text-xs text-slate-500">Mahasiswa atau administrator</p>

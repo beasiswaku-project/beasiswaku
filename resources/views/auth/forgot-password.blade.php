@@ -18,7 +18,7 @@
 
             <p class="mt-8 text-center text-sm text-slate-600">
                 Ingat kata sandimu?
-                <a href="{{ route('login') }}" class="font-medium text-blue-500 hover:text-blue-600">Kembali masuk</a>
+                <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:text-blue-700">Kembali masuk</a>
             </p>
         </div>
     </section>

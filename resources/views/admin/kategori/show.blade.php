@@ -13,7 +13,7 @@
         <div class="flex items-center gap-2">
             <button
                 type="button"
-                class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                 data-dialog-target="kategori-dialog"
             >
                 <x-icon name="pencil" class="size-4" />
@@ -27,21 +27,21 @@
     <x-flash class="mt-6" />
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Jumlah program</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $kategori->programs->count() }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Dibuat</dt>
             <dd class="mt-1 text-lg font-semibold">{{ $kategori->created_at?->translatedFormat('j F Y') }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Diperbarui</dt>
             <dd class="mt-1 text-lg font-semibold">{{ $kategori->updated_at?->translatedFormat('j F Y, H:i') }}</dd>
         </div>
     </dl>
 
-    <section class="mt-8 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-8 overflow-hidden card rounded-2xl">
         <h2 class="border-b border-blue-100 px-5 py-4 font-semibold">Program dalam kategori ini</h2>
 
         <ul class="divide-y divide-blue-50">

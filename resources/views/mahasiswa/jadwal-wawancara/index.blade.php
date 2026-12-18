@@ -4,7 +4,7 @@
 
     <x-pendaftaran.tabs class="mt-8" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
         <ul class="divide-y divide-blue-50">
             @forelse ($jadwal as $item)
                 <li class="flex flex-col gap-2 px-5 py-4 text-sm sm:flex-row sm:items-center sm:justify-between">

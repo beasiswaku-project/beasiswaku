@@ -31,7 +31,7 @@
 
         <p class="mt-6 text-center text-sm text-slate-600">
             Sudah punya akun?
-            <a href="{{ route('login') }}" class="font-medium text-blue-500 hover:text-blue-600">Masuk</a>
+            <a href="{{ route('login') }}" class="font-medium text-blue-600 hover:text-blue-700">Masuk</a>
         </p>
     </section>
 
@@ -42,11 +42,11 @@
                 'search' => 'Temukan beasiswa',
                 'clipboard-check' => 'Pantau proses seleksi',
             ] as $icon => $feature)
-                <li class="card-3d flex items-center gap-4 rounded-2xl p-2 pr-5 font-medium" data-tilt data-tilt-max="10">
-                    <span class="flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-blue-400 to-indigo-500 text-white shadow-glow" data-depth style="--depth: 26">
+                <li class="flex items-center gap-3">
+                    <span class="flex size-9 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
                         <x-icon :name="$icon" />
                     </span>
-                    <span data-depth style="--depth: 12">{{ $feature }}</span>
+                    <span>{{ $feature }}</span>
                 </li>
             @endforeach
         </ul>

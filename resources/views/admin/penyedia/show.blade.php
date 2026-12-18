@@ -13,7 +13,7 @@
         <div class="flex items-center gap-2">
             <button
                 type="button"
-                class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                 data-dialog-target="penyedia-dialog"
             >
                 <x-icon name="pencil" class="size-4" />
@@ -27,15 +27,15 @@
     <x-flash class="mt-6" />
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kontak</dt>
             <dd class="mt-1 font-semibold">{{ $penyedia->kontak ?? '–' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Alamat</dt>
             <dd class="mt-1 font-semibold">{{ $penyedia->alamat ?? '–' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Program beasiswa</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $penyedia->programs_count }}</dd>
         </div>

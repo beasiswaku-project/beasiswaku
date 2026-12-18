@@ -8,7 +8,7 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
         <div class="border-b border-blue-100 p-5">
             <form method="GET" action="{{ route('admin.testimoni.index') }}" class="flex flex-col gap-3 sm:flex-row sm:items-center">
                 <label for="filter-status" class="sr-only">Filter status</label>

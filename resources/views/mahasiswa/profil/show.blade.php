@@ -10,7 +10,7 @@
         <form
             method="POST"
             action="{{ $profil ? route('mahasiswa.profil.update') : route('mahasiswa.profil.store') }}"
-            class="space-y-8 rounded-3xl border border-blue-100 bg-white shadow-glow p-6 lg:col-span-2"
+            class="space-y-8 card rounded-2xl p-6 lg:col-span-2"
             novalidate
         >
             @csrf

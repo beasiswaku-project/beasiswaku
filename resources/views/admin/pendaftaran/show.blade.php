@@ -14,10 +14,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('admin.profil.show', $pendaftaran->mahasiswa) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Profil</a>
-            <a href="{{ route('admin.pendaftaran.prestasi', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Prestasi</a>
-            <a href="{{ route('admin.pendaftaran.esai', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Esai</a>
-            <a href="{{ route('admin.pendaftaran.penilaian.index', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600">Penilaian</a>
+            <a href="{{ route('admin.profil.show', $pendaftaran->mahasiswa) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Profil</a>
+            <a href="{{ route('admin.pendaftaran.prestasi', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Prestasi</a>
+            <a href="{{ route('admin.pendaftaran.esai', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Esai</a>
+            <a href="{{ route('admin.pendaftaran.penilaian.index', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">Penilaian</a>
         </div>
     </div>
 
@@ -29,7 +29,7 @@
 
     <x-jadwal.admin :pendaftaran="$pendaftaran" class="mt-6" />
 
-    <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="status-title">
+    <section class="mt-6 card rounded-2xl p-5" aria-labelledby="status-title">
         <h2 id="status-title" class="font-semibold">Status pendaftaran</h2>
 
         @if ($pendaftaran->status->transisiAdmin() === [])

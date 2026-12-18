@@ -1,7 +1,7 @@
 @props(['program'])
 
 {{-- Catalogue card for an open program; extra content (e.g. a match label) goes in the slot. --}}
-<article {{ $attributes->class('flex flex-col rounded-3xl border border-blue-100 bg-white shadow-glow p-5') }}>
+<article {{ $attributes->class('flex flex-col card rounded-2xl p-5') }}>
     <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
         <span class="rounded-md bg-blue-50 px-2 py-0.5 text-blue-700">{{ $program->kategori->nama_kategori }}</span>
         <span class="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600">{{ $program->jenjang->nama_jenjang }}</span>

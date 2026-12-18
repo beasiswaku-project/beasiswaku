@@ -4,7 +4,7 @@
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2">
         @forelse ($testimoni as $item)
-            <figure class="rounded-3xl border border-blue-100 bg-white shadow-glow p-6">
+            <figure class="card rounded-2xl p-6">
                 <blockquote class="whitespace-pre-line text-slate-800">“{{ $item->isi }}”</blockquote>
                 <figcaption class="mt-4 text-sm">
                     <span class="font-semibold">{{ $item->penerima->pendaftaran->mahasiswa->user->nama }}</span>
@@ -12,7 +12,7 @@
                 </figcaption>
             </figure>
         @empty
-            <p class="rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500 sm:col-span-2">Belum ada testimoni.</p>
+            <p class="card rounded-2xl px-5 py-12 text-center text-slate-500 sm:col-span-2">Belum ada testimoni.</p>
         @endforelse
     </div>
 

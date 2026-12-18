@@ -22,14 +22,14 @@ export default function ambientScene(stage, container) {
 
     addStudioLights(stage.scene);
 
-    const centrepiece = new Mesh(new TorusKnotGeometry(1.1, 0.34, 220, 32, 2, 3), ceramic(palette.clay, { roughness: 0.25 }));
+    const centrepiece = new Mesh(new TorusKnotGeometry(1.1, 0.34, 220, 32, 2, 3), ceramic(palette.blue, { roughness: 0.25 }));
     root.add(centrepiece);
 
-    const halo = createRing(2.2, palette.clayLight);
+    const halo = createRing(2.2, palette.blueLight);
     halo.rotation.x = Math.PI / 2.4;
     root.add(halo);
 
-    const colours = [palette.clayDeep, palette.amber, palette.rust, palette.clayLight];
+    const colours = [palette.blueDeep, palette.sky, palette.navy, palette.blueLight];
     const factories = [
         (index) => createBook(pickColour(colours, index)),
         () => createCoin(),

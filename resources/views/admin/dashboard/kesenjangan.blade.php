@@ -25,7 +25,7 @@
     </form>
 
     @if ($populasi === 0)
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-sm text-slate-500">
+        <section class="mt-6 card rounded-2xl px-5 py-12 text-center text-sm text-slate-500">
             Data belum tersedia. Indikator muncul setelah ada penerima yang ditetapkan pada program dan periode ini.
         </section>
     @else
@@ -36,7 +36,7 @@
         </dl>
 
         <div class="mt-6 grid gap-6 lg:grid-cols-2">
-            <section class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="provinsi-title">
+            <section class="card rounded-2xl p-5" aria-labelledby="provinsi-title">
                 <h2 id="provinsi-title" class="font-semibold">Sebaran penerima per provinsi</h2>
 
                 <div class="mt-4 space-y-4">
@@ -46,13 +46,13 @@
                 </div>
             </section>
 
-            <section class="overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="pembanding-title">
+            <section class="overflow-hidden card rounded-2xl" aria-labelledby="pembanding-title">
                 <div class="border-b border-blue-100 p-5">
                     <h2 id="pembanding-title" class="font-semibold">Pendaftar dibandingkan penerima</h2>
                     <p class="mt-1 text-sm text-slate-500">Pendaftar dihitung dari pendaftaran yang seluruh dokumen wajibnya valid. Selisih positif berarti seleksi mempersempit kesenjangan.</p>
                 </div>
 
-                <table class="w-full text-left text-sm">
+                <table class="w-full min-w-2xl text-left text-sm">
                     <thead class="bg-blue-50/70 text-ink">
                         <tr>
                             <th scope="col" class="px-5 py-3.5 font-semibold">Indikator</th>
