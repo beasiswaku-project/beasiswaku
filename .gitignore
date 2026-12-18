@@ -28,3 +28,6 @@ Thumbs.db
 
 docs
 Claude outputs
+
+.env.dusk.local
+/database/dusk.sqlite
