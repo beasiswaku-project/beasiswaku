@@ -31,7 +31,10 @@ class SeleksiTest extends DuskTestCase
 
     public function test_admin_dapat_membuka_program_draf(): void
     {
-        $program = Program::factory()->create(['judul' => 'Beasiswa Dusk Draf']);
+        $program = Program::factory()->create([
+            'judul' => 'Beasiswa Dusk Draf',
+            'deadline' => today()->addMonth(),
+        ]);
 
         $this->browse(function (Browser $browser) use ($program) {
             $browser->loginAs($this->admin)
