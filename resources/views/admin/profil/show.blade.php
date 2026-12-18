@@ -21,7 +21,7 @@
             >
                 @csrf
                 @method('PATCH')
-                <button type="submit" class="inline-flex items-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
+                <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50">
                     Nonaktifkan akun
                 </button>
             </form>
@@ -31,7 +31,7 @@
     <x-flash class="mt-6" />
 
     <div class="mt-8 grid gap-6 lg:grid-cols-3">
-        <dl class="grid gap-x-6 gap-y-5 rounded-3xl border border-blue-100 bg-white shadow-glow p-6 sm:grid-cols-2 lg:col-span-2">
+        <dl class="grid gap-x-6 gap-y-5 card rounded-2xl p-6 sm:grid-cols-2 lg:col-span-2">
             <div>
                 <dt class="text-sm text-slate-500">NIK</dt>
                 <dd class="mt-1 font-medium tabular-nums">{{ $profil->user->nik ?? '–' }}</dd>
@@ -80,7 +80,7 @@
         <x-profil.kelengkapan :profil="$profil" class="self-start" />
     </div>
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="prestasi-title">
+    <section class="mt-6 overflow-hidden card rounded-2xl" aria-labelledby="prestasi-title">
         <h2 id="prestasi-title" class="border-b border-blue-100 px-5 py-4 font-semibold">Prestasi dan organisasi</h2>
         <x-prestasi.tabel :daftar-prestasi="$profil->prestasi" />
     </section>

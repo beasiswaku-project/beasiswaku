@@ -17,9 +17,9 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <a href="{{ route('admin.pendaftaran.prestasi', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Prestasi</a>
-            <a href="{{ route('admin.pendaftaran.esai', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Esai</a>
-            <a href="{{ route('admin.program.peringkat', $pendaftaran->program) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Peringkat program</a>
+            <a href="{{ route('admin.pendaftaran.prestasi', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Prestasi</a>
+            <a href="{{ route('admin.pendaftaran.esai', $pendaftaran) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Esai</a>
+            <a href="{{ route('admin.program.peringkat', $pendaftaran->program) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Peringkat program</a>
         </div>
     </div>
 
@@ -27,7 +27,7 @@
 
     <x-penilaian.rincian :pendaftaran="$pendaftaran" :rincian="$rincian" class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="nilai-title">
+    <section class="mt-6 overflow-hidden card rounded-2xl" aria-labelledby="nilai-title">
         <div class="border-b border-blue-100 p-5">
             <h2 id="nilai-title" class="font-semibold">Nilai yang diinput</h2>
             <p class="mt-1 text-sm text-slate-500">Setiap revisi dan penghapusan dicatat pada log aktivitas.</p>
@@ -75,7 +75,7 @@
     </section>
 
     @if ($daftarKomponen)
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="input-title">
+        <section class="mt-6 card rounded-2xl p-5" aria-labelledby="input-title">
             <h2 id="input-title" class="font-semibold">Input nilai</h2>
             <p class="mt-1 text-sm text-slate-500">Prestasi dan esai dinilai pada tahap administrasi, wawancara pada tahap wawancara. Rentang nilai 0–100.</p>
 

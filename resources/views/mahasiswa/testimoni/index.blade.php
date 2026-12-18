@@ -9,7 +9,7 @@
     <x-flash class="mt-6" />
 
     @forelse ($penerima as $item)
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="testimoni-{{ $item->id }}-title">
+        <section class="mt-6 card rounded-2xl p-5" aria-labelledby="testimoni-{{ $item->id }}-title">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 id="testimoni-{{ $item->id }}-title" class="font-semibold">{{ $item->pendaftaran->program->judul }}</h2>
                 @if ($item->testimoni)
@@ -57,7 +57,7 @@
             @endif
         </section>
     @empty
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-sm text-slate-500">
+        <section class="mt-6 card rounded-2xl px-5 py-12 text-center text-sm text-slate-500">
             Testimoni dapat ditulis setelah kamu ditetapkan sebagai penerima beasiswa.
         </section>
     @endforelse

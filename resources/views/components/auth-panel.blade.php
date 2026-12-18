@@ -6,13 +6,13 @@
 ])
 
 {{--
-    Decorative side panel for the sign-in pages: a warm gradient with a WebGL
+    Decorative side panel for the sign-in pages: a pale blue surface with a WebGL
     scene of floating study objects behind the copy. The scene is optional
-    (see resources/js/three/mount.js); without it the gradient remains.
+    (see resources/js/three/mount.js); without it the plain surface remains.
 --}}
-<section {{ $attributes->class(['relative hidden flex-col justify-center overflow-hidden bg-linear-to-br from-blue-50 via-sky-50 to-blue-100 px-12 py-16 md:flex']) }}>
+<section {{ $attributes->class(['relative hidden flex-col justify-center overflow-hidden border-r border-blue-100 bg-blue-50 px-12 py-16 md:flex']) }}>
     <div class="scene-3d" data-scene="ambient" data-scene-seed="{{ $seed }}" data-scene-distance="14"></div>
-    <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-white/85 via-white/50 to-transparent" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute inset-0 bg-linear-to-r from-blue-50 via-blue-50/70 to-transparent" aria-hidden="true"></div>
 
     <div class="relative">
         @if ($withLogo)

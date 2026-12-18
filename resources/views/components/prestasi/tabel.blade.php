@@ -2,7 +2,7 @@
 
 {{-- Achievement table shared by the student's own page (editable) and admin pages (read-only). --}}
 <div {{ $attributes->class('overflow-x-auto') }}>
-    <table class="w-full text-left text-sm">
+    <table class="w-full min-w-2xl text-left text-sm">
         <thead class="bg-blue-50/70 text-ink">
             <tr>
                 <th scope="col" class="px-5 py-3.5 font-semibold">Kegiatan</th>

@@ -16,7 +16,7 @@
         <div class="flex items-center gap-2">
             <button
                 type="button"
-                class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                 data-dialog-target="wilayah-dialog"
             >
                 <x-icon name="pencil" class="size-4" />
@@ -30,15 +30,15 @@
     <x-flash class="mt-6" />
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Status wilayah</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $wilayah->is_3t ? 'Wilayah 3T' : 'Non-3T' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Skor prioritas</dt>
             <dd class="mt-1 text-2xl font-semibold tabular-nums">{{ $wilayah->skor_prioritas }} <span class="text-base font-normal text-slate-500">/ 100</span></dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Profil mahasiswa</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $wilayah->mahasiswa_count }}</dd>
         </div>

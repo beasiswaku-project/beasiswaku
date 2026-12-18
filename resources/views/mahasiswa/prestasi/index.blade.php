@@ -12,7 +12,7 @@
     <x-flash class="mt-6" />
 
     @if (! $profil)
-        <div class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-6">
+        <div class="mt-6 card rounded-2xl p-6">
             <p class="text-slate-700">Isi data diri terlebih dahulu sebelum menambah prestasi.</p>
             <a href="{{ route('mahasiswa.profil.show') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
                 Isi data diri
@@ -20,13 +20,13 @@
             </a>
         </div>
     @else
-        <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+        <section class="mt-6 overflow-hidden card rounded-2xl">
             <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <p class="text-sm text-slate-500">{{ $profil->prestasi->count() }} data tercatat</p>
 
                 <button
                     type="button"
-                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                    class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                     data-dialog-target="prestasi-dialog"
                     data-dialog-title="Tambah prestasi"
                     data-action="{{ route('mahasiswa.prestasi.store') }}"

@@ -8,7 +8,7 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
         <div class="border-b border-blue-100 p-5">
             <form method="GET" action="{{ route('admin.jadwal-wawancara.index') }}" class="flex w-full flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <label for="filter-program" class="sr-only">Filter program</label>
@@ -36,8 +36,8 @@
             </form>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+        <div class="relative overflow-x-auto">
+            <table class="w-full min-w-2xl text-left text-sm">
                 <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Waktu</th>

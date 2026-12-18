@@ -13,7 +13,7 @@
         @if ($penerimaAktif->isNotEmpty())
             <button
                 type="button"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="laporan-dialog"
                 data-dialog-title="Kirim laporan"
                 data-action="{{ route('mahasiswa.laporan-studi.store') }}"
@@ -30,7 +30,7 @@
     <x-flash class="mt-6" />
 
     @forelse ($penerima as $item)
-        <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="penerima-{{ $item->id }}-title">
+        <section class="mt-6 overflow-hidden card rounded-2xl" aria-labelledby="penerima-{{ $item->id }}-title">
             <div class="flex items-center justify-between gap-4 border-b border-blue-100 p-5">
                 <h2 id="penerima-{{ $item->id }}-title" class="font-semibold">{{ $item->pendaftaran->program->judul }}</h2>
                 <x-penerima.status-badge :penerima="$item" />
@@ -90,7 +90,7 @@
             </ul>
         </section>
     @empty
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-sm text-slate-500">
+        <section class="mt-6 card rounded-2xl px-5 py-12 text-center text-sm text-slate-500">
             Laporan studi tersedia setelah kamu ditetapkan sebagai penerima beasiswa.
         </section>
     @endforelse

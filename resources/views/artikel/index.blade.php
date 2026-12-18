@@ -24,7 +24,7 @@
 
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         @forelse ($artikel as $item)
-            <article class="flex flex-col rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <article class="flex flex-col card rounded-2xl p-5">
                 @if ($item->kategori)
                     <p class="text-xs font-semibold tracking-wider text-blue-600 uppercase">{{ $item->kategori }}</p>
                 @endif
@@ -35,7 +35,7 @@
                 <p class="mt-4 text-xs text-slate-500">{{ $item->tgl_terbit->translatedFormat('j F Y') }}</p>
             </article>
         @empty
-            <p class="rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500 sm:col-span-2 lg:col-span-3">
+            <p class="card rounded-2xl px-5 py-12 text-center text-slate-500 sm:col-span-2 lg:col-span-3">
                 {{ $search !== '' || $kategori !== '' ? 'Tidak ada artikel yang cocok.' : 'Belum ada artikel.' }}
             </p>
         @endforelse

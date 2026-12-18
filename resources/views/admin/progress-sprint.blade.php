@@ -8,16 +8,16 @@
     <p class="mt-2 text-slate-500">Ringkasan Product Backlog Item yang sudah selesai dan masuk ke branch <code class="rounded bg-slate-100 px-1.5 py-0.5 text-sm">develop</code>.</p>
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">PBI selesai</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ count($pbiList) }} / {{ count($pbiList) }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Anggota terlibat</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $anggota->count() }}</dd>
             <p class="mt-1 text-sm text-slate-500">{{ $anggota->join(', ') }}</p>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Status sprint</dt>
             <dd class="mt-1 inline-flex items-center gap-1.5 text-2xl font-semibold text-green-600">
                 <x-icon name="check" class="size-6" />
@@ -28,7 +28,7 @@
 
     <section class="mt-8 grid gap-4 lg:grid-cols-2">
         @foreach ($pbiList as $pbi)
-            <article class="flex flex-col rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+            <article class="flex flex-col card rounded-2xl p-5">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <p class="text-xs font-semibold tracking-wide text-blue-600 uppercase">{{ $pbi['kode'] }} · {{ $pbi['pic'] }}</p>

@@ -7,7 +7,7 @@
     $isPersyaratanError = in_array(old('_form'), ['persyaratan-create', 'persyaratan-edit'], true) && $errors->any();
 @endphp
 
-<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="persyaratan-title">
+<section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="persyaratan-title">
     <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h2 id="persyaratan-title" class="font-semibold">Persyaratan</h2>
@@ -23,7 +23,7 @@
         @unless ($isTerkunci)
             <button
                 type="button"
-                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="persyaratan-dialog"
                 data-dialog-title="Tambah syarat"
                 data-action="{{ route('admin.program.persyaratan.store', $program) }}"

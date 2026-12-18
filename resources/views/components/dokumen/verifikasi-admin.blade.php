@@ -1,7 +1,7 @@
 @props(['pendaftaran', 'daftarStatus'])
 
 {{-- Admin view of a registration's documents with a verification form per file. --}}
-<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="dokumen-title">
+<section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="dokumen-title">
     <h2 id="dokumen-title" class="border-b border-blue-100 px-5 py-4 font-semibold">Dokumen persyaratan</h2>
 
     <ul class="divide-y divide-blue-50">

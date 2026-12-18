@@ -6,8 +6,8 @@ import { SmoothPointer } from '../pointer';
 import { between, seededRandom } from '../random';
 
 /**
- * Landing hero: a breathing clay orb wearing a graduation cap, circled by
- * books, coins and beads on tilted orbits, inside a field of warm dust.
+ * Landing hero: a breathing blue orb wearing a graduation cap, circled by
+ * books, coins and beads on tilted orbits, inside a field of soft blue dust.
  * The whole arrangement leans towards the pointer and drifts with scroll.
  *
  * @param {import('../stage').Stage} stage
@@ -42,15 +42,15 @@ export default function heroScene(stage, container) {
      * @type {Array<{radius: number, tilt: [number, number], speed: number, items: import('three').Object3D[]}>}
      */
     const orbits = [
-        { radius: 2.7, tilt: [1.2, 0.2], speed: 0.28, items: [createBook(palette.clayDeep), createCoin(), createBead(0.16, palette.amber)] },
-        { radius: 3.5, tilt: [1.35, -0.35], speed: -0.18, items: [createBook(palette.amber), createBead(0.22, palette.clayLight), createCoin(), createBook(palette.rust)] },
+        { radius: 2.7, tilt: [1.2, 0.2], speed: 0.28, items: [createBook(palette.blueDeep), createCoin(), createBead(0.16, palette.sky)] },
+        { radius: 3.5, tilt: [1.35, -0.35], speed: -0.18, items: [createBook(palette.sky), createBead(0.22, palette.blueLight), createCoin(), createBook(palette.navy)] },
     ];
 
     const orbitGroups = orbits.map((orbit) => {
         const pivot = new Group();
         pivot.rotation.set(orbit.tilt[0], 0, orbit.tilt[1]);
 
-        const ring = createRing(orbit.radius, palette.clayLight);
+        const ring = createRing(orbit.radius, palette.blueLight);
         pivot.add(ring);
 
         const spinner = new Group();

@@ -12,7 +12,7 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="versi-baru-title">
+    <section class="mt-6 card rounded-2xl p-5" aria-labelledby="versi-baru-title">
         <h2 id="versi-baru-title" class="font-semibold">Buat versi baru</h2>
         <p class="mt-1 text-sm text-slate-500">Versi baru hanya dipakai program yang dibuat sesudahnya. Setiap kelompok bobot harus berjumlah 100%.</p>
 
@@ -65,11 +65,11 @@
         </form>
     </section>
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="riwayat-title">
+    <section class="mt-6 overflow-hidden card rounded-2xl" aria-labelledby="riwayat-title">
         <h2 id="riwayat-title" class="border-b border-blue-100 p-5 font-semibold">Riwayat versi</h2>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+        <div class="relative overflow-x-auto">
+            <table class="w-full min-w-2xl text-left text-sm">
                 <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Versi</th>

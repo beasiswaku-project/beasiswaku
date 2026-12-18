@@ -15,7 +15,7 @@
         <form
             method="POST"
             action="{{ $esai ? route('mahasiswa.esai.update', $esai) : route('mahasiswa.pendaftaran.esai.store', $pendaftaran) }}"
-            class="mt-6 space-y-5 rounded-3xl border border-blue-100 bg-white shadow-glow p-6"
+            class="mt-6 space-y-5 card rounded-2xl p-6"
             novalidate
         >
             @csrf
@@ -42,6 +42,6 @@
     @elseif ($esai)
         <x-esai.baca :esai="$esai" class="mt-6" />
     @else
-        <p class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500">Pendaftaran ini dikirim tanpa esai.</p>
+        <p class="mt-6 card rounded-2xl px-5 py-12 text-center text-slate-500">Pendaftaran ini dikirim tanpa esai.</p>
     @endif
 </x-layouts.app>

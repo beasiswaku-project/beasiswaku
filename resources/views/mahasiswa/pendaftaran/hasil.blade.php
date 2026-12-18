@@ -11,15 +11,15 @@
     <p class="mt-2 text-slate-500">{{ $pendaftaran->program->judul }} · {{ $pendaftaran->program->penyedia->nama_penyedia }}</p>
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-3">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Tahap berjalan</dt>
             <dd class="mt-1 font-semibold">{{ $tahapBerjalan?->nama_tahap->label() ?? 'Belum ada tahap yang berjalan' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Peringkat</dt>
             <dd class="mt-1 font-semibold">{{ $pendaftaran->peringkat ? "{$pendaftaran->peringkat} dari {$jumlahPeserta}" : '–' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kuota penerima</dt>
             <dd class="mt-1 font-semibold">{{ $pendaftaran->program->kuota }}</dd>
         </div>

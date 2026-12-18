@@ -1,17 +1,11 @@
-<section class="px-4 pb-24">
-    <div class="relative mx-auto max-w-5xl overflow-hidden rounded-[3rem] bg-linear-to-br from-sky-100 via-blue-100 to-indigo-200 px-6 py-14 text-center shadow-glow sm:px-14" data-reveal>
-        <div class="pointer-events-none absolute -top-20 left-1/4 size-72 animate-blob bg-white/70 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute -right-16 -bottom-20 size-72 animate-blob bg-indigo-300/50 blur-3xl [animation-delay:-6s]" aria-hidden="true"></div>
-
-        {{-- Floating study objects in WebGL; purely decorative and skipped with reduced motion. --}}
-        <div class="scene-3d opacity-60" data-scene="ambient" data-scene-seed="21" data-scene-distance="13"></div>
-
-        <div class="relative">
-            <x-landing.maskot class="mx-auto w-28 animate-float" />
-            <h2 class="mt-6 text-4xl tracking-tight text-ink sm:text-5xl">Siap menjemput <span class="text-gradient">beasiswamu?</span></h2>
+<section class="px-4 pb-20 sm:px-6">
+    <div class="mx-auto max-w-6xl rounded-2xl border border-blue-100 bg-blue-50 px-6 py-12 text-center" data-reveal>
+        <div>
+            <x-landing.maskot class="mx-auto w-24 animate-float" />
+            <h2 class="mt-5 text-3xl tracking-tight text-ink sm:text-4xl">Siap menjemput <span class="text-blue-600">beasiswamu?</span></h2>
             <p class="mx-auto mt-4 max-w-xl text-lg text-slate-600">Buat akun sekarang, lengkapi profil, dan biarkan BeasiswaKu menunjukkan beasiswa yang paling cocok untukmu.</p>
 
-            <div class="mt-9 flex flex-wrap justify-center gap-4">
+            <div class="mt-8 flex flex-wrap justify-center gap-3">
                 @auth
                     <x-landing.button :href="route(auth()->user()->role->homeRoute())">
                         Buka Dashboard <x-icon name="arrow-right" class="size-5" />

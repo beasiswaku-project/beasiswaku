@@ -14,9 +14,9 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
+        <div class="relative overflow-x-auto">
+            <table class="w-full min-w-2xl text-left text-sm">
                 <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">#</th>

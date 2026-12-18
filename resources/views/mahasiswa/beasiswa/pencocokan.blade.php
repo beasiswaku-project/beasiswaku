@@ -5,7 +5,7 @@
     <x-beasiswa.katalog-tabs class="mt-8" />
 
     @if (! $profil)
-        <div class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-6">
+        <div class="mt-6 card rounded-2xl p-6">
             <p class="text-slate-700">Isi profil terlebih dahulu agar kami bisa mencocokkan beasiswa untukmu.</p>
             <a href="{{ route('mahasiswa.profil.show') }}" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 hover:text-blue-700">
                 Isi profil
@@ -13,7 +13,7 @@
             </a>
         </div>
     @elseif ($rekomendasi->isEmpty())
-        <p class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow px-5 py-12 text-center text-slate-500">
+        <p class="mt-6 card rounded-2xl px-5 py-12 text-center text-slate-500">
             Belum ada beasiswa yang cocok dengan profilmu. Pastikan profil dan riwayat IPK sudah lengkap, atau lihat seluruh katalog.
         </p>
     @else

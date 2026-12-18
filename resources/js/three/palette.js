@@ -1,18 +1,16 @@
 /**
- * Colours shared by every WebGL scene. They mirror the clay palette declared
+ * Colours shared by every WebGL scene. They mirror the blue palette declared
  * in resources/css/app.css so the 3D objects and the HTML around them match.
  */
 export const palette = {
-    clay: 0xd97757,
-    clayLight: 0xeca88b,
-    clayDeep: 0xa14a2d,
-    rust: 0x843a26,
-    amber: 0xe3a457,
-    sand: 0xe5dbc4,
-    cream: 0xf0eee6,
-    paper: 0xfaf9f5,
-    ink: 0x1f1a17,
-    gold: 0xf2b84b,
+    blue: 0x7ba6e8,
+    blueLight: 0xcfe0fa,
+    blueDeep: 0x5487d9,
+    navy: 0x3c6bc0,
+    sky: 0xa8c6f3,
+    paper: 0xf8fbff,
+    ink: 0x2b4a82,
+    ice: 0xe7f0fd,
 };
 
 /**

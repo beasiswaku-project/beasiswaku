@@ -4,7 +4,7 @@
         Semua artikel
     </a>
 
-    <article class="mt-4 rounded-3xl border border-blue-100 bg-white shadow-glow p-6 sm:p-10">
+    <article class="mt-4 card rounded-2xl p-6 sm:p-10">
         @if ($artikel->kategori)
             <p class="text-xs font-semibold tracking-wider text-blue-600 uppercase">{{ $artikel->kategori }}</p>
         @endif

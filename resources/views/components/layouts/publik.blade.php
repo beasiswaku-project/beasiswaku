@@ -13,33 +13,29 @@
     ];
 @endphp
 
-<x-layouts.base :title="$title" class="overflow-x-hidden bg-linear-to-b from-blue-50 via-white to-indigo-50/60 [&_:is(h1,h2)]:font-display">
-    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
-        <div class="grid-floor opacity-50"></div>
-    </div>
-
-    <header class="sticky top-0 z-40 px-4 pt-4">
-        <div class="glass mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 rounded-[2rem] py-2 pr-2 pl-3 shadow-glow sm:rounded-full">
+<x-layouts.base :title="$title" class="overflow-x-clip [&_:is(h1,h2)]:font-display">
+    <header class="sticky top-0 z-40 border-b border-blue-100 bg-white/90 backdrop-blur">
+        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6">
             <a href="{{ route('home') }}" aria-label="{{ config('app.name') }} beranda">
                 <x-landing.logo />
             </a>
 
-            <nav aria-label="Menu publik" class="flex flex-wrap items-center gap-1 text-sm font-semibold">
+            <nav aria-label="Menu publik" class="order-last flex w-full items-center gap-1 text-sm font-medium sm:order-none sm:ml-auto sm:w-auto">
                 @foreach ($menu as $item)
                     @php($isActive = request()->routeIs($item['active']))
                     <a
                         href="{{ route($item['route']) }}"
-                        @class(['rounded-full px-4 py-2 transition', 'bg-blue-50 text-blue-700' => $isActive, 'text-slate-600 hover:bg-blue-50 hover:text-blue-600' => ! $isActive])
+                        @class(['rounded-xl px-3 py-2 transition sm:px-4', 'bg-blue-50 text-blue-700' => $isActive, 'text-slate-600 hover:bg-blue-50 hover:text-blue-600' => ! $isActive])
                         @if ($isActive) aria-current="page" @endif
                     >{{ $item['label'] }}</a>
                 @endforeach
-
-                @auth
-                    <x-landing.button :href="route(auth()->user()->role->homeRoute())" class="ml-1 px-5 py-2">Dashboard</x-landing.button>
-                @else
-                    <x-landing.button :href="route('login')" class="ml-1 px-5 py-2">Masuk</x-landing.button>
-                @endauth
             </nav>
+
+            @auth
+                <x-landing.button :href="route(auth()->user()->role->homeRoute())" class="px-5 py-2">Dashboard</x-landing.button>
+            @else
+                <x-landing.button :href="route('login')" class="px-5 py-2">Masuk</x-landing.button>
+            @endauth
         </div>
     </header>
 

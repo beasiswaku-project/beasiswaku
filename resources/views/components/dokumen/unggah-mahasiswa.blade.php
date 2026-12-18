@@ -6,7 +6,7 @@
 @endphp
 
 {{-- The student's documents for a registration: status per file plus upload and replace forms. --}}
-<section {{ $attributes->class('overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow') }} aria-labelledby="dokumen-title">
+<section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="dokumen-title">
     <div class="border-b border-blue-100 p-5">
         <h2 id="dokumen-title" class="font-semibold">Dokumen persyaratan</h2>
         <p class="mt-1 text-sm text-slate-500">PDF, JPG, atau PNG, maksimal 2 MB per file. Dokumen yang ditolak dapat diganti hingga tahap verifikasi selesai.</p>

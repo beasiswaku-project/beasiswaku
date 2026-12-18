@@ -31,15 +31,15 @@
     };
 @endphp
 
-<aside class="glass sticky top-4 hidden h-[calc(100vh-2rem)] w-64 shrink-0 flex-col overflow-hidden rounded-[2rem] shadow-glow lg:flex">
-    <a href="{{ route($user->role->homeRoute()) }}" class="flex h-20 items-center px-5" aria-label="{{ config('app.name') }} dashboard">
+<aside class="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-blue-100 bg-white lg:flex">
+    <a href="{{ route($user->role->homeRoute()) }}" class="flex h-16 shrink-0 items-center border-b border-blue-100 px-5" aria-label="{{ config('app.name') }} dashboard">
         <x-landing.logo />
     </a>
 
-    <nav class="flex-1 overflow-y-auto px-4 py-6" aria-label="Menu utama">
-        <p class="px-3 text-xs font-bold tracking-wider text-blue-400 uppercase">{{ $user->isAdmin() ? 'Admin menu' : 'Menu' }}</p>
+    <nav class="flex-1 overflow-y-auto px-3 py-5" aria-label="Menu utama">
+        <p class="px-3 text-xs font-semibold text-slate-500">{{ $user->isAdmin() ? 'Admin menu' : 'Menu' }}</p>
 
-        <ul class="mt-4 space-y-1">
+        <ul class="mt-2 space-y-1">
             @foreach ($menu as $item)
                 <li>
                     @if ($item['route'])
@@ -47,9 +47,9 @@
                         <a
                             href="{{ route($item['route']) }}"
                             @class([
-                                'flex items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold transition',
-                                'bg-linear-to-r from-blue-500 to-indigo-500 text-white shadow-[0_4px_0_var(--color-clay-700),0_12px_20px_-8px_rgb(161_74_45/0.5)]' => $isActive,
-                                'text-slate-600 hover:-translate-y-0.5 hover:bg-white hover:text-blue-600 hover:shadow-[0_3px_0_var(--color-clay-100)]' => ! $isActive,
+                                'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
+                                'bg-blue-100 text-blue-700' => $isActive,
+                                'text-slate-600 hover:bg-blue-50/60 hover:text-blue-700' => ! $isActive,
                             ])
                             @if ($isActive) aria-current="page" @endif
                         >
@@ -57,7 +57,7 @@
                             {{ $item['label'] }}
                         </a>
                     @else
-                        <span class="flex cursor-not-allowed items-center gap-3 rounded-2xl px-3 py-3 text-sm font-semibold text-slate-400" aria-disabled="true" title="Segera hadir">
+                        <span class="flex cursor-not-allowed items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-400" aria-disabled="true" title="Segera hadir">
                             <x-icon :name="$item['icon']" />
                             {{ $item['label'] }}
                         </span>
@@ -67,15 +67,15 @@
         </ul>
     </nav>
 
-    <div class="card-3d m-3 flex items-center gap-3 rounded-2xl px-3 py-3">
-        <span class="flex size-10 items-center justify-center rounded-full bg-linear-to-br from-blue-400 to-indigo-500 text-sm font-semibold text-white shadow-glow">{{ $user->initials }}</span>
+    <div class="flex items-center gap-3 border-t border-blue-100 px-4 py-3">
+        <span class="flex size-10 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">{{ $user->initials }}</span>
         <div class="min-w-0 flex-1">
             <p class="truncate text-sm font-semibold text-ink">{{ $user->nama }}</p>
             <p class="text-xs text-slate-500">{{ $user->role->label() }}</p>
         </div>
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="rounded-full p-2 text-slate-500 hover:bg-white hover:text-blue-600" aria-label="Keluar" title="Keluar">
+            <button type="submit" class="rounded-full p-2 text-slate-500 hover:bg-blue-50 hover:text-blue-600" aria-label="Keluar" title="Keluar">
                 <x-icon name="log-out" class="size-4" />
             </button>
         </form>

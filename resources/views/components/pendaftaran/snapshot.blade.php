@@ -3,7 +3,7 @@
 @php($snapshot = $pendaftaran->snapshot_ekonomi ?? [])
 
 {{-- Economic data and GPA frozen when the registration was submitted. --}}
-<section {{ $attributes->class('rounded-3xl border border-blue-100 bg-white shadow-glow p-6') }} aria-labelledby="snapshot-title">
+<section {{ $attributes->class('card rounded-2xl p-6') }} aria-labelledby="snapshot-title">
     <h2 id="snapshot-title" class="font-semibold">Data saat pendaftaran dikirim</h2>
     <p class="mt-1 text-sm text-slate-500">Dikirim {{ $pendaftaran->tgl_kirim?->translatedFormat('j F Y, H:i') }}. Perubahan profil sesudahnya tidak memengaruhi seleksi.</p>
 

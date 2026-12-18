@@ -9,7 +9,7 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow" aria-labelledby="tahap-title">
+    <section class="mt-6 overflow-hidden card rounded-2xl" aria-labelledby="tahap-title">
         <div class="border-b border-blue-100 p-5">
             <h2 id="tahap-title" class="font-semibold">Tahap aktif</h2>
             <p class="mt-1 text-sm text-slate-500">Status tahap hanya bisa maju: Belum aktif → Aktif → Selesai. Nilai hanya dapat diinput pada tahap yang sudah aktif.</p>
@@ -60,7 +60,7 @@
     </section>
 
     @if ($tahapTersedia)
-        <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="aktifkan-title">
+        <section class="mt-6 card rounded-2xl p-5" aria-labelledby="aktifkan-title">
             <h2 id="aktifkan-title" class="font-semibold">Aktifkan tahap</h2>
 
             <form method="POST" action="{{ route('admin.program.tahap.store', $program) }}" class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-end">

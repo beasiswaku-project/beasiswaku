@@ -14,16 +14,16 @@
         </div>
 
         <div class="flex items-center gap-2">
-            <a href="{{ route('admin.program.tahap.index', $program) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
+            <a href="{{ route('admin.program.tahap.index', $program) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                 <x-icon name="clipboard-check" class="size-4" />
                 Tahap seleksi
             </a>
 
-            <a href="{{ route('admin.program.peringkat', $program) }}" class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Peringkat</a>
+            <a href="{{ route('admin.program.peringkat', $program) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">Peringkat</a>
 
             <button
                 type="button"
-                class="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
+                class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50"
                 data-dialog-target="program-dialog"
             >
                 <x-icon name="pencil" class="size-4" />
@@ -37,25 +37,25 @@
     <x-flash class="mt-6" />
 
     <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kuota</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $program->kuota }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Pendaftar</dt>
             <dd class="mt-1 text-2xl font-semibold">{{ $program->pendaftaran_count }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Periode</dt>
             <dd class="mt-1 font-semibold">{{ $program->tgl_buka?->translatedFormat('j M Y') ?? '–' }} – {{ $program->deadline?->translatedFormat('j M Y') ?? '–' }}</dd>
         </div>
-        <div class="rounded-3xl border border-blue-100 bg-white shadow-glow p-5">
+        <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Konfigurasi penilaian</dt>
             <dd class="mt-1 font-semibold">Versi {{ $program->konfigurasi->versi }}</dd>
         </div>
     </dl>
 
-    <section class="mt-6 rounded-3xl border border-blue-100 bg-white shadow-glow p-5" aria-labelledby="status-title">
+    <section class="mt-6 card rounded-2xl p-5" aria-labelledby="status-title">
         <h2 id="status-title" class="font-semibold">Status program</h2>
         <p class="mt-1 text-sm text-slate-500">Hanya program berstatus Dibuka yang tampil di katalog mahasiswa.</p>
 

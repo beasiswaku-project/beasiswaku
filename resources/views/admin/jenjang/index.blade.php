@@ -11,7 +11,7 @@
 
     <x-flash class="mt-6" />
 
-    <section class="mt-6 overflow-hidden rounded-3xl border border-blue-100 bg-white shadow-glow">
+    <section class="mt-6 overflow-hidden card rounded-2xl">
         <div class="flex flex-col gap-4 border-b border-blue-100 p-5 sm:flex-row sm:items-center sm:justify-between">
             <form method="GET" action="{{ route('admin.jenjang.index') }}" role="search" class="relative w-full sm:max-w-sm">
                 <label for="q" class="sr-only">Cari jenjang</label>
@@ -28,7 +28,7 @@
 
             <button
                 type="button"
-                class="inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-blue-500 to-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-glow transition hover:-translate-y-0.5 hover:from-blue-600 hover:to-indigo-600 focus:ring-4 focus:ring-blue-100 focus:outline-none"
+                class="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 focus:ring-4 focus:ring-blue-100 focus:outline-none"
                 data-dialog-target="jenjang-dialog"
                 data-dialog-title="Tambah jenjang"
                 data-action="{{ route('admin.jenjang.store') }}"
@@ -39,8 +39,8 @@
             </button>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
+        <div class="relative overflow-x-auto">
+            <table class="w-full min-w-2xl text-left text-sm">
                 <thead class="bg-blue-50/70 text-ink">
                     <tr>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Nama jenjang</th>
