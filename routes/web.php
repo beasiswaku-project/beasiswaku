@@ -19,6 +19,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::patch('/profil/{profil}/nonaktif', [Admin\ProfilController::class, 'nonaktif'])->name('profil.nonaktif');
 
         Route::resource('penyedia', Admin\PenyediaController::class)->except(['create', 'edit'])->parameters(['penyedia' => 'penyedia']);
+        Route::patch('/penyedia/{penyedia}/status', [Admin\PenyediaController::class, 'toggleStatus'])->name('penyedia.status');
         Route::resource('program', Admin\ProgramController::class)->except(['create', 'edit']);
         Route::patch('/program/{program}/status', [Admin\ProgramController::class, 'status'])->name('program.status');
         Route::resource('program.persyaratan', Admin\PersyaratanController::class)->shallow()->only(['store', 'update', 'destroy']);

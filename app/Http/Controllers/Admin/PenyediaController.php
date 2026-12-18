@@ -12,9 +12,6 @@ use Illuminate\View\View;
 
 class PenyediaController extends Controller
 {
-    /**
-     * Display a list of providers, searchable and filterable by type.
-     */
     public function index(Request $request): View
     {
         $search = $request->string('q')->trim()->toString();
@@ -36,9 +33,6 @@ class PenyediaController extends Controller
         ]);
     }
 
-    /**
-     * Store a newly created provider.
-     */
     public function store(PenyediaRequest $request): RedirectResponse
     {
         $penyedia = Penyedia::create($request->validated());
@@ -47,9 +41,6 @@ class PenyediaController extends Controller
             ->with('success', "Penyedia \"{$penyedia->nama_penyedia}\" berhasil ditambahkan.");
     }
 
-    /**
-     * Display a provider together with how many programs it offers.
-     */
     public function show(Penyedia $penyedia): View
     {
         $penyedia->loadCount('programs');
@@ -60,9 +51,6 @@ class PenyediaController extends Controller
         ]);
     }
 
-    /**
-     * Update the given provider.
-     */
     public function update(PenyediaRequest $request, Penyedia $penyedia): RedirectResponse
     {
         $penyedia->update($request->validated());
@@ -70,9 +58,6 @@ class PenyediaController extends Controller
         return back()->with('success', "Penyedia \"{$penyedia->nama_penyedia}\" berhasil diperbarui.");
     }
 
-    /**
-     * Delete the given provider when it has no program.
-     */
     public function destroy(Penyedia $penyedia): RedirectResponse
     {
         if (! $penyedia->isDeletable()) {
@@ -83,5 +68,19 @@ class PenyediaController extends Controller
 
         return to_route('admin.penyedia.index')
             ->with('success', "Penyedia \"{$penyedia->nama_penyedia}\" berhasil dihapus.");
+    }
+
+    public function toggleStatus(Penyedia $penyedia): RedirectResponse
+    {
+        $penyedia->update([
+            'is_active' => ! $penyedia->is_active,
+        ]);
+
+        $status = $penyedia->is_active ? 'diaktifkan' : 'dinonaktifkan';
+
+        return back()->with(
+            'success',
+            "Penyedia \"{$penyedia->nama_penyedia}\" berhasil {$status}."
+        );
     }
 }

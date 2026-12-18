@@ -1,3 +1,4 @@
+
 @php
     /** Form state restored after a failed validation, so the dialog reopens in the right mode. */
     $editingId = old('_form') === 'edit' ? old('penyedia_id') : null;
@@ -69,20 +70,52 @@
                         <th scope="col" class="px-5 py-3.5 font-semibold">Jenis</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Kontak</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Program</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold">Status</th>
                         <th scope="col" class="px-5 py-3.5 text-right font-semibold">Aksi</th>
                     </tr>
                 </thead>
+
                 <tbody class="divide-y divide-gray-100">
                     @forelse ($penyedia as $item)
                         <tr class="hover:bg-gray-50">
                             <td class="px-5 py-4 font-medium">
-                                <a href="{{ route('admin.penyedia.show', $item) }}" class="hover:text-blue-600">{{ $item->nama_penyedia }}</a>
+                                <a href="{{ route('admin.penyedia.show', $item) }}" class="hover:text-blue-600">
+                                    {{ $item->nama_penyedia }}
+                                </a>
                             </td>
+
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->jenis->label() }}</td>
+
                             <td class="px-5 py-4 text-gray-500">{{ $item->kontak ?? '–' }}</td>
+
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->programs_count }} program</td>
+
                             <td class="px-5 py-4">
-                                <div class="flex items-center justify-end gap-1">
+                                @if ($item->is_active)
+                                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                        Aktif
+                                    </span>
+                                @else
+                                    <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                                        Nonaktif
+                                    </span>
+                                @endif
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-end gap-2">
+                                    <form method="POST" action="{{ route('admin.penyedia.status', $item) }}">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button
+                                            type="submit"
+                                            class="rounded-lg px-3 py-2 text-xs font-semibold {{ $item->is_active ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100' }}"
+                                        >
+                                            {{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+
                                     <button
                                         type="button"
                                         class="rounded-lg p-2 text-gray-700 hover:bg-gray-100"
@@ -103,7 +136,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-gray-500">
+                            <td colspan="6" class="px-5 py-12 text-center text-gray-500">
                                 @if ($isFiltered)
                                     Tidak ada penyedia yang cocok dengan filter ini.
                                 @else
