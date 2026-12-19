@@ -57,12 +57,13 @@ class TahapSeleksiController extends Controller
     public function update(TahapSeleksiRequest $request, TahapSeleksi $tahap, ScoringService $scoring): RedirectResponse
     {
         DB::transaction(function () use ($request, $tahap, $scoring): void {
+            $status = $request->enum('status', StatusTahap::class);
             $isAdministrasiDitutup = $tahap->nama_tahap === NamaTahap::Administrasi
                 && ! $tahap->isSelesai()
-                && $request->enum('status', StatusTahap::class) === StatusTahap::Selesai;
+                && $status === StatusTahap::Selesai;
 
             $tahap->urutan = $request->integer('urutan');
-            $tahap->status = $request->enum('status', StatusTahap::class);
+            $tahap->status = $status;
             $tahap->save();
 
             if ($isAdministrasiDitutup) {
