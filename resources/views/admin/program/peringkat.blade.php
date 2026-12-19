@@ -1,5 +1,5 @@
 @php
-    $angka = fn ($nilai): string => $nilai === null ? '–' : number_format((float) $nilai, 2, ',', '.');
+    $angka = \App\Support\Format\Nilai::format(...);
     $isKuotaPenuh = $jumlahPenerima >= $program->kuota;
 @endphp
 
