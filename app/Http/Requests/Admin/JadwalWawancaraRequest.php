@@ -50,7 +50,7 @@ class JadwalWawancaraRequest extends FormRequest
         if (! $this->isMethod('POST')) {
             return [
                 function (Validator $validator): void {
-                    if ($this->jadwal()->status === StatusJadwal::Dibatalkan) {
+                    if (! $this->jadwal()->status->isDapatDiubah()) {
                         $validator->errors()->add('status', 'Jadwal yang sudah dibatalkan tidak dapat diubah. Buat jadwal baru.');
                     }
                 },
