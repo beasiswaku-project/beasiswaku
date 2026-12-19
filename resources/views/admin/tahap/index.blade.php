@@ -35,7 +35,7 @@
 
                             <x-form.select name="status" :id="'status-'.$tahap->id" label="Status" class="w-40">
                                 @foreach ($daftarStatus as $status)
-                                    <option value="{{ $status->value }}" @selected($tahap->status === $status) @disabled($status->tingkat() < $tahap->status->tingkat())>{{ $status->label() }}</option>
+                                    <option value="{{ $status->value }}" @selected($tahap->status === $status) @disabled(! $tahap->status->isDapatDiubahKe($status))>{{ $status->label() }}</option>
                                 @endforeach
                             </x-form.select>
 
