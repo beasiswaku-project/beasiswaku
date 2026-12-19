@@ -37,7 +37,7 @@
             @forelse ($pendaftaran->penilaian as $penilaian)
                 <li class="flex items-start justify-between gap-4 px-5 py-4 text-sm">
                     <div class="min-w-0">
-                        <p class="font-medium">{{ $penilaian->komponen->label() }}: <span class="tabular-nums">{{ number_format($penilaian->nilai, 2, ',', '.') }}</span></p>
+                        <p class="font-medium">{{ $penilaian->komponen->label() }}: <span class="tabular-nums">{{ \App\Support\Format\Nilai::format($penilaian->nilai) }}</span></p>
                         <p class="text-slate-500">Tahap {{ $penilaian->tahap->nama_tahap->label() }}{{ $penilaian->catatan ? ' · '.$penilaian->catatan : '' }}</p>
                     </div>
 
