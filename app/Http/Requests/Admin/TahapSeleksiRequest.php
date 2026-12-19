@@ -62,7 +62,7 @@ class TahapSeleksiRequest extends FormRequest
             function (Validator $validator): void {
                 $status = StatusTahap::tryFrom((string) $this->input('status'));
 
-                if ($status && $status->tingkat() < $this->tahap()->status->tingkat()) {
+                if ($status && ! $this->tahap()->status->isDapatDiubahKe($status)) {
                     $validator->errors()->add('status', 'Status tahap tidak dapat dikembalikan ke '.$status->label().'.');
                 }
             },
