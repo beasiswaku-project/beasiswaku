@@ -11,8 +11,9 @@
         <x-form.field name="lokasi_atau_link" id="lokasi-ubah" label="Lokasi atau tautan" maxlength="255" required />
 
         <x-form.select name="status" id="status-jadwal" label="Status">
-            <option value="dijadwalkan" @selected(old('status') === 'dijadwalkan')>Dijadwalkan</option>
-            <option value="selesai" @selected(old('status') === 'selesai')>Selesai</option>
+            @foreach (\App\Enums\StatusJadwal::dapatDipilihAdmin() as $status)
+                <option value="{{ $status->value }}" @selected(old('status') === $status->value)>{{ $status->label() }}</option>
+            @endforeach
         </x-form.select>
 
         <div class="flex justify-end gap-3 pt-2">
