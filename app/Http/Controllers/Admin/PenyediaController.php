@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\JenisPenyedia;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PenyediaRequest;
+use App\Models\LogAktivitas;
 use App\Models\Penyedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -73,11 +74,13 @@ class PenyediaController extends Controller
             ->with('success', "Penyedia \"{$penyedia->nama_penyedia}\" berhasil dihapus.");
     }
 
-    public function toggleStatus(Penyedia $penyedia): RedirectResponse
+    public function toggleStatus(Request $request, Penyedia $penyedia): RedirectResponse
     {
         $penyedia->update([
             'is_active' => ! $penyedia->is_active,
         ]);
+
+        LogAktivitas::catat($request->user(), 'penyedia.ubah_status', $penyedia, ['is_active' => ! $penyedia->is_active], ['is_active' => $penyedia->is_active]);
 
         $status = $penyedia->is_active ? 'diaktifkan' : 'dinonaktifkan';
 
