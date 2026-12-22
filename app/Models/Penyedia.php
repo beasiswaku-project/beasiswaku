@@ -19,6 +19,9 @@ class Penyedia extends Model
     /** @use HasFactory<PenyediaFactory> */
     use HasFactory;
 
+    /** @var array<string, mixed> */
+    protected $attributes = ['is_active' => true];
+
     protected function casts(): array
     {
         return [
