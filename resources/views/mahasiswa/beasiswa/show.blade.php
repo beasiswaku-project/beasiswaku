@@ -70,6 +70,7 @@
                             {{ $persyaratan->deskripsi() }}
                             <span class="text-slate-500">({{ $persyaratan->wajib ? 'wajib' : 'preferensi' }})</span>
                             @if ($profil && ! $persyaratan->jenis->isDokumen())
+                                <span class="block text-slate-500">{{ $persyaratan->keteranganProfil($profil) }}</span>
                                 <span class="sr-only">{{ $persyaratan->isTerpenuhiOleh($profil) ? 'terpenuhi' : 'belum terpenuhi' }}</span>
                             @endif
                         </span>

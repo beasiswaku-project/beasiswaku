@@ -51,6 +51,29 @@ class Persyaratan extends Model
     }
 
     /**
+     * The profile value this requirement is compared against, so students can
+     * see why it is met or not. Null for document requirements.
+     */
+    public function keteranganProfil(Mahasiswa $mahasiswa): ?string
+    {
+        return match ($this->jenis) {
+            JenisPersyaratan::IpkMinimum => ($ipk = $mahasiswa->ipkTerakhir()) === null
+                ? 'IPK belum diisi'
+                : 'IPK kamu '.number_format($ipk, 2, ',', '.'),
+            JenisPersyaratan::PenghasilanMaksimum => 'Penghasilan di profilmu Rp'.number_format((float) $mahasiswa->penghasilan_ortu, 0, ',', '.'),
+            JenisPersyaratan::SemesterMinimum => ($semester = $mahasiswa->semesterTerakhir()) === null
+                ? 'Semester belum diisi'
+                : "Semester kamu {$semester}",
+            JenisPersyaratan::Kipk => $mahasiswa->punya_kipk ? 'Kamu tercatat punya KIP-K' : 'Kamu belum tercatat punya KIP-K',
+            JenisPersyaratan::Dtsen => $mahasiswa->terdaftar_dtsen && $mahasiswa->desil_dtsen !== null
+                ? "Desil DTSEN kamu {$mahasiswa->desil_dtsen}"
+                : 'Data DTSEN belum tercatat',
+            JenisPersyaratan::Wilayah3t => $mahasiswa->wilayah->is_3t ? 'Wilayahmu termasuk 3T' : 'Wilayahmu bukan 3T',
+            JenisPersyaratan::Dokumen => null,
+        };
+    }
+
+    /**
      * Whether the student's current profile meets this requirement. DTSEN uses
      * the status declared on the profile, since proof is verified only after
      * registering. Document requirements always count as met here because they
