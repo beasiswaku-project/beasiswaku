@@ -198,6 +198,43 @@ class ProgramTest extends TestCase
         $this->assertModelExists($program);
     }
 
+    public function test_programs_can_be_filtered_by_provider_and_searched_by_its_name(): void
+    {
+        $penyedia = Penyedia::factory()->create(['nama_penyedia' => 'Yayasan Pelita']);
+        Program::factory()->for($penyedia)->create(['judul' => 'Program Milik Pelita']);
+        Program::factory()->create(['judul' => 'Program Lain']);
+
+        foreach ([['penyedia' => $penyedia->id], ['q' => 'pelita']] as $query) {
+            $this->actingAs($this->admin)
+                ->get(route('admin.program.index', $query))
+                ->assertSeeText('Program Milik Pelita')
+                ->assertDontSeeText('Program Lain');
+        }
+    }
+
+    public function test_catalogue_can_be_sorted_by_title(): void
+    {
+        $jenjang = Jenjang::factory()->create();
+        Program::factory()->dibuka()->for($jenjang)->create(['judul' => 'Zeta', 'deadline' => today()->addDay()]);
+        Program::factory()->dibuka()->for($jenjang)->create(['judul' => 'Alfa', 'deadline' => today()->addMonth()]);
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('beasiswa.index', ['urut' => 'judul']))
+            ->assertSeeTextInOrder(['Alfa', 'Zeta']);
+    }
+
+    public function test_duplicating_a_program_creates_a_draft_with_its_requirements(): void
+    {
+        $program = Program::factory()->dibuka()->create(['judul' => 'Asli']);
+        $program->persyaratan()->create(['jenis' => 'kipk', 'nilai' => null, 'wajib' => true]);
+
+        $this->actingAs($this->admin)->post(route('admin.program.duplikat', $program));
+
+        $salinan = Program::query()->where('judul', 'Asli (salinan)')->sole();
+        $this->assertSame(StatusProgram::Draft, $salinan->status);
+        $this->assertSame(1, $salinan->persyaratan()->count());
+    }
+
     public function test_student_cannot_manage_programs(): void
     {
         $program = Program::factory()->create();
