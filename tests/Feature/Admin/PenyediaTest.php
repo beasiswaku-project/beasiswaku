@@ -131,6 +131,27 @@ class PenyediaTest extends TestCase
         $this->assertModelExists($penyedia);
     }
 
+    public function test_admin_can_toggle_provider_status_and_it_is_logged(): void
+    {
+        $penyedia = Penyedia::factory()->create();
+
+        $this->actingAs($this->admin)->patch(route('admin.penyedia.status', $penyedia));
+
+        $this->assertFalse($penyedia->refresh()->is_active);
+        $this->assertDatabaseHas('log_aktivitas', ['aksi' => 'penyedia.ubah_status', 'entitas_id' => $penyedia->id]);
+    }
+
+    public function test_providers_can_be_filtered_by_status(): void
+    {
+        Penyedia::factory()->create(['nama_penyedia' => 'Penyedia Jalan']);
+        Penyedia::factory()->create(['nama_penyedia' => 'Penyedia Berhenti', 'is_active' => false]);
+
+        $this->actingAs($this->admin)
+            ->get(route('admin.penyedia.index', ['status' => 'nonaktif']))
+            ->assertSeeText('Penyedia Berhenti')
+            ->assertDontSeeText('Penyedia Jalan');
+    }
+
     public function test_student_cannot_manage_providers(): void
     {
         $student = User::factory()->create();

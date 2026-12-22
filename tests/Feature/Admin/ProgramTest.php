@@ -113,6 +113,15 @@ class ProgramTest extends TestCase
         $this->assertSame($konfigurasi->id, $program->konfigurasi_id);
     }
 
+    public function test_inactive_provider_cannot_be_chosen_for_a_new_program(): void
+    {
+        $penyedia = Penyedia::factory()->create(['is_active' => false]);
+
+        $this->actingAs($this->admin)
+            ->post(route('admin.program.store'), $this->validPayload(['penyedia_id' => $penyedia->id]))
+            ->assertSessionHasErrors('penyedia_id');
+    }
+
     public function test_deadline_must_not_be_before_the_opening_date(): void
     {
         $this->actingAs($this->admin)
