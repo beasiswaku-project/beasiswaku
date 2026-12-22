@@ -16,10 +16,12 @@ class PenyediaController extends Controller
     {
         $search = $request->string('q')->trim()->toString();
         $jenis = $request->string('jenis')->toString();
+        $status = $request->string('status')->toString();
 
         $penyedia = Penyedia::query()
             ->search($search)
             ->ofJenis($jenis)
+            ->ofStatus($status)
             ->withCount('programs')
             ->orderBy('nama_penyedia')
             ->paginate(10)
@@ -29,6 +31,7 @@ class PenyediaController extends Controller
             'penyedia' => $penyedia,
             'search' => $search,
             'jenis' => $jenis,
+            'status' => $status,
             'daftarJenis' => JenisPenyedia::cases(),
         ]);
     }

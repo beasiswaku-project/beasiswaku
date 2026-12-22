@@ -2,7 +2,7 @@
 @php
     /** Form state restored after a failed validation, so the dialog reopens in the right mode. */
     $editingId = old('_form') === 'edit' ? old('penyedia_id') : null;
-    $isFiltered = $search !== '' || $jenis !== '';
+    $isFiltered = $search !== '' || $jenis !== '' || $status !== '';
 @endphp
 
 <x-layouts.app title="Penyedia beasiswa" :breadcrumbs="['Admin', 'Beasiswa', 'Penyedia']">
@@ -39,6 +39,13 @@
                     @foreach ($daftarJenis as $item)
                         <option value="{{ $item->value }}" @selected($jenis === $item->value)>{{ $item->label() }}</option>
                     @endforeach
+                </select>
+
+                <label for="filter-status" class="sr-only">Filter status penyedia</label>
+                <select id="filter-status" name="status" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+                    <option value="">Semua status</option>
+                    <option value="aktif" @selected($status === 'aktif')>Aktif</option>
+                    <option value="nonaktif" @selected($status === 'nonaktif')>Nonaktif</option>
                 </select>
 
                 <div class="flex items-center gap-3">

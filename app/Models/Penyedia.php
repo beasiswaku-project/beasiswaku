@@ -50,6 +50,17 @@ class Penyedia extends Model
         ));
     }
 
+    /**
+     * Filter by active state; any other value shows every provider.
+     *
+     * @param  Builder<self>  $query
+     */
+    #[Scope]
+    protected function ofStatus(Builder $query, ?string $status): void
+    {
+        $query->when(in_array($status, ['aktif', 'nonaktif'], true), fn (Builder $query) => $query->where('is_active', $status === 'aktif'));
+    }
+
     #[Scope]
     protected function ofJenis(Builder $query, ?string $jenis): void
     {
