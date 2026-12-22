@@ -35,6 +35,9 @@
         <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Periode pendaftaran</dt>
             <dd class="mt-1 font-semibold">{{ $program->tgl_buka?->translatedFormat('j M Y') ?? '–' }} – {{ $program->deadline?->translatedFormat('j M Y') ?? '–' }}</dd>
+            @if ($sisa = $program->labelSisaHari())
+                <dd class="mt-1 text-sm text-blue-700">{{ $sisa }}</dd>
+            @endif
         </div>
         <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kuota</dt>

@@ -216,6 +216,20 @@ class Program extends Model
     }
 
     /**
+     * Short text on how close the deadline is, or null when there is none or it has passed.
+     */
+    public function labelSisaHari(): ?string
+    {
+        if ($this->deadline === null || $this->deadline->lt(today())) {
+            return null;
+        }
+
+        $hari = (int) today()->diffInDays($this->deadline);
+
+        return $hari === 0 ? 'Ditutup hari ini' : "{$hari} hari lagi";
+    }
+
+    /**
      * Programs students can currently see and apply to; see isTerbuka().
      *
      * @param  Builder<self>  $query
