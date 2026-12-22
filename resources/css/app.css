@@ -10,3 +10,250 @@
     --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/*
+ * Monochrome blue palette.
+ *
+ * Every accent in the views resolves to one soft blue ramp, so the UI stays
+ * blue and white. `indigo`, `sky`, `violet` and `cyan` are aliases of `blue`.
+ * `green` (success) is a deeper tint of the same blue and `amber` (waiting) a
+ * cool grey; these states always carry a text label as well. `red` is left
+ * alone on purpose: errors and destructive actions must stand out.
+ */
+@theme {
+    --color-blue-50: #f5f9ff;
+    --color-blue-100: #e7f0fd;
+    --color-blue-200: #cfe0fa;
+    --color-blue-300: #a8c6f3;
+    --color-blue-400: #7ba6e8;
+    --color-blue-500: #5487d9;
+    --color-blue-600: #3c6bc0;
+    --color-blue-700: #31589f;
+    --color-blue-800: #2b4a82;
+    --color-blue-900: #263f6b;
+    --color-blue-950: #18284a;
+
+    --color-indigo-50: var(--color-blue-50);
+    --color-indigo-100: var(--color-blue-100);
+    --color-indigo-200: var(--color-blue-200);
+    --color-indigo-300: var(--color-blue-300);
+    --color-indigo-400: var(--color-blue-400);
+    --color-indigo-500: var(--color-blue-500);
+    --color-indigo-600: var(--color-blue-600);
+    --color-indigo-700: var(--color-blue-700);
+    --color-indigo-800: var(--color-blue-800);
+    --color-indigo-900: var(--color-blue-900);
+    --color-indigo-950: var(--color-blue-950);
+
+    --color-sky-50: var(--color-blue-50);
+    --color-sky-100: var(--color-blue-100);
+    --color-sky-200: var(--color-blue-200);
+    --color-sky-300: var(--color-blue-300);
+    --color-sky-400: var(--color-blue-400);
+    --color-sky-500: var(--color-blue-500);
+    --color-sky-600: var(--color-blue-600);
+    --color-sky-700: var(--color-blue-700);
+    --color-sky-800: var(--color-blue-800);
+    --color-sky-900: var(--color-blue-900);
+    --color-sky-950: var(--color-blue-950);
+
+    --color-violet-50: var(--color-blue-50);
+    --color-violet-100: var(--color-blue-100);
+    --color-violet-200: var(--color-blue-200);
+    --color-violet-300: var(--color-blue-300);
+    --color-violet-400: var(--color-blue-400);
+    --color-violet-500: var(--color-blue-500);
+    --color-violet-600: var(--color-blue-600);
+    --color-violet-700: var(--color-blue-700);
+    --color-violet-800: var(--color-blue-800);
+    --color-violet-900: var(--color-blue-900);
+    --color-violet-950: var(--color-blue-950);
+
+    --color-cyan-50: var(--color-blue-50);
+    --color-cyan-100: var(--color-blue-100);
+    --color-cyan-200: var(--color-blue-200);
+    --color-cyan-300: var(--color-blue-300);
+    --color-cyan-400: var(--color-blue-400);
+    --color-cyan-500: var(--color-blue-500);
+    --color-cyan-600: var(--color-blue-600);
+    --color-cyan-700: var(--color-blue-700);
+    --color-cyan-800: var(--color-blue-800);
+    --color-cyan-900: var(--color-blue-900);
+    --color-cyan-950: var(--color-blue-950);
+
+    --color-green-50: var(--color-blue-100);
+    --color-green-200: var(--color-blue-200);
+    --color-green-500: var(--color-blue-500);
+    --color-green-600: var(--color-blue-600);
+    --color-green-700: var(--color-blue-800);
+
+    --color-slate-50: #f7f9fc;
+    --color-slate-100: #eef2f8;
+    --color-slate-200: #dfe6f0;
+    --color-slate-300: #c5d0df;
+    --color-slate-400: #93a2b8;
+    --color-slate-500: #62718a;
+    --color-slate-600: #4b5a72;
+    --color-slate-700: #39475d;
+    --color-slate-800: #273347;
+    --color-slate-900: #1a2436;
+    --color-slate-950: #101827;
+
+    --color-gray-50: var(--color-slate-50);
+    --color-gray-100: var(--color-slate-100);
+    --color-gray-200: var(--color-slate-200);
+    --color-gray-300: var(--color-slate-300);
+    --color-gray-400: var(--color-slate-400);
+    --color-gray-500: var(--color-slate-500);
+    --color-gray-600: var(--color-slate-600);
+    --color-gray-700: var(--color-slate-700);
+    --color-gray-800: var(--color-slate-800);
+    --color-gray-900: var(--color-slate-900);
+    --color-gray-950: var(--color-slate-950);
+
+    --color-amber-50: var(--color-slate-100);
+    --color-amber-200: var(--color-slate-200);
+    --color-amber-700: var(--color-slate-700);
+
+    --color-paper: #f8fbff;
+}
+
+/* Landing page typography and motion. */
+@theme {
+    --font-display: 'Fredoka', 'Inter', ui-rounded, system-ui, sans-serif;
+
+    /* Deep navy used for headings. */
+    --color-ink: #1c2b4a;
+
+    --animate-float: float 6s ease-in-out infinite;
+    --animate-float-slow: float 9s ease-in-out infinite;
+    --animate-wave: wave 1.8s ease-in-out infinite;
+    --animate-blink: blink 4s ease-in-out infinite;
+    --animate-marquee: marquee 28s linear infinite;
+    --animate-pop: pop 0.5s ease both;
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-8px); }
+    }
+
+    @keyframes wave {
+        0%, 60%, 100% { transform: rotate(0deg); }
+        15%, 45% { transform: rotate(-24deg); }
+        30% { transform: rotate(8deg); }
+    }
+
+    @keyframes blink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        95% { transform: scaleY(0.1); }
+    }
+
+    @keyframes marquee {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+    }
+
+    @keyframes pop {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+}
+
+@layer base {
+    body {
+        background-color: var(--color-paper);
+        accent-color: var(--color-blue-600);
+    }
+
+    ::selection {
+        background-color: var(--color-blue-200);
+        color: var(--color-ink);
+    }
+}
+
+@layer components {
+    /* Barely-there blue shadow used by every raised surface. */
+    .shadow-glow,
+    .card {
+        box-shadow:
+            0 1px 2px rgb(38 63 107 / 0.04),
+            0 8px 24px -12px rgb(38 63 107 / 0.12);
+    }
+
+    /* Translucent white bar that lets the page show through while scrolling. */
+    .glass {
+        border: 1px solid var(--color-blue-100);
+        background-color: rgb(255 255 255 / 0.85);
+        backdrop-filter: blur(12px);
+    }
+
+    /* The standard surface: white, hairline border, soft shadow. */
+    .card {
+        border: 1px solid var(--color-blue-100);
+        background-color: white;
+    }
+
+    /*
+     * A WebGL canvas mounted by resources/js/three/mount.js. It fills its
+     * positioned parent and fades in once the first frame has rendered, so the
+     * static fallback underneath never flashes away abruptly.
+     */
+    .scene-3d {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+    }
+
+    .scene-3d > canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.9s ease;
+    }
+
+    .scene-3d.is-ready > canvas {
+        opacity: 1;
+    }
+
+    .scene-3d.is-ready + [data-scene-fallback],
+    .scene-3d.is-ready [data-scene-fallback] {
+        opacity: 0;
+        transition: opacity 0.6s ease;
+    }
+
+    /*
+     * Elements fade in once scrolled into view (see resources/js/landing.js).
+     * Only hidden when scripting is enabled, so content never disappears without JS.
+     */
+    @media (scripting: enabled) {
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(16px);
+            transition:
+                opacity 0.5s ease,
+                transform 0.5s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        [data-reveal].is-revealed {
+            opacity: 1;
+            transform: none;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    [data-reveal] {
+        opacity: 1;
+        transform: none;
+    }
+}

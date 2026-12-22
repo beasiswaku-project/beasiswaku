@@ -2,7 +2,7 @@
 
 @if ($mahasiswaCount > 0)
     <span
-        class="cursor-not-allowed rounded-lg p-2 text-gray-300"
+        class="cursor-not-allowed rounded-lg p-2 text-slate-300"
         aria-disabled="true"
         title="Tidak dapat dihapus, dipakai {{ $mahasiswaCount }} profil mahasiswa"
     >

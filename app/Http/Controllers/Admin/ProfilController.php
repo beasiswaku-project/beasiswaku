@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\LogAktivitas;
 use App\Models\Mahasiswa;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class ProfilController extends Controller
      * Deactivate the account that owns the profile. The data is kept; the
      * student is logged out on their next request and can no longer sign in.
      */
-    public function nonaktif(Mahasiswa $profil): RedirectResponse
+    public function nonaktif(Request $request, Mahasiswa $profil): RedirectResponse
     {
         $user = $profil->user;
 
@@ -56,6 +57,8 @@ class ProfilController extends Controller
         }
 
         $user->forceFill(['is_active' => false])->save();
+
+        LogAktivitas::catat($request->user(), 'akun.nonaktif', $user, ['is_active' => true], ['is_active' => false]);
 
         return back()->with('success', "Akun \"{$user->nama}\" berhasil dinonaktifkan.");
     }

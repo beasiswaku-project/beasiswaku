@@ -94,3 +94,8 @@ function resetValidationState(form) {
     form.querySelectorAll('[data-error]').forEach((element) => element.remove());
     form.querySelectorAll('[aria-invalid]').forEach((element) => element.removeAttribute('aria-invalid'));
 }
+
+import './landing';
+import { setupScenes } from './three/mount';
+
+setupScenes();

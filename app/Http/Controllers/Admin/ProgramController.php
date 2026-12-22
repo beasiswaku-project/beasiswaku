@@ -10,6 +10,7 @@ use App\Http\Requests\Admin\StatusProgramRequest;
 use App\Models\Jenjang;
 use App\Models\Kategori;
 use App\Models\KonfigurasiPenilaian;
+use App\Models\LogAktivitas;
 use App\Models\Penyedia;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
@@ -85,8 +86,14 @@ class ProgramController extends Controller
      */
     public function status(StatusProgramRequest $request, Program $program): RedirectResponse
     {
+        $statusLama = $program->status;
+
         $program->status = $request->enum('status', StatusProgram::class);
         $program->save();
+
+        if ($statusLama !== $program->status) {
+            LogAktivitas::catat($request->user(), 'program.ubah_status', $program, ['status' => $statusLama->value], ['status' => $program->status->value]);
+        }
 
         return back()->with('success', "Status program diubah menjadi {$program->status->label()}.");
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\NamaTahap;
 use App\Enums\StatusProgram;
 use Database\Factories\ProgramFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -12,6 +13,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
+use Illuminate\Support\Collection;
 
 /**
  * A scholarship program offered by a provider. `status` is changed through its
@@ -91,6 +94,33 @@ class Program extends Model
     }
 
     /**
+     * Selection stages in the order they run.
+     *
+     * @return HasMany<TahapSeleksi, $this>
+     */
+    public function tahapSeleksi(): HasMany
+    {
+        return $this->hasMany(TahapSeleksi::class)->orderBy('urutan');
+    }
+
+    /**
+     * The activated stage with the given name, if any.
+     */
+    public function tahap(NamaTahap $nama): ?TahapSeleksi
+    {
+        return $this->tahapSeleksi->firstWhere('nama_tahap', $nama);
+    }
+
+    /**
+     * The economic score is locked once the administrative stage has finished
+     * (KF-30); later document changes no longer affect it.
+     */
+    public function isSkorEkonomiTerkunci(): bool
+    {
+        return (bool) $this->tahap(NamaTahap::Administrasi)?->isSelesai();
+    }
+
+    /**
      * Match the student's current profile against this program's requirements
      * (proposal subbab 4.6.3). Document requirements are left out. The program
      * qualifies only when every mandatory requirement is met; the percentage is
@@ -114,6 +144,33 @@ class Program extends Model
     }
 
     /**
+     * Open programs recommended for the student's current profile (proposal
+     * subbab 4.6.3): programs for another level are skipped, programs failing
+     * a mandatory requirement are hidden, and the rest are sorted by match
+     * percentage, then by nearest deadline, with programs without
+     * non-document requirements ("terbuka umum") last.
+     *
+     * @return Collection<int, array{program: self, memenuhi: bool, persentase: int|null, terpenuhi: int, total: int}>
+     */
+    public static function rekomendasiUntuk(Mahasiswa $profil): Collection
+    {
+        return static::query()
+            ->terbuka()
+            ->where('jenjang_id', $profil->jenjang_id)
+            ->with(['penyedia', 'kategori', 'jenjang', 'persyaratan'])
+            ->get()
+            ->map(fn (self $program): array => ['program' => $program, ...$program->hasilPencocokan($profil)])
+            ->filter(fn (array $hasil): bool => $hasil['memenuhi'])
+            ->sortBy([
+                fn (array $a, array $b): int => ($a['persentase'] === null) <=> ($b['persentase'] === null),
+                fn (array $a, array $b): int => ($b['persentase'] ?? 0) <=> ($a['persentase'] ?? 0),
+                fn (array $a, array $b): int => $a['program']->deadline <=> $b['program']->deadline,
+            ])
+            ->values()
+            ->toBase();
+    }
+
+    /**
      * Whether requirements may still change: only before anyone registers.
      */
     public function isPersyaratanTerkunci(): bool
@@ -127,6 +184,16 @@ class Program extends Model
     public function pendaftaran(): HasMany
     {
         return $this->hasMany(Pendaftaran::class);
+    }
+
+    /**
+     * Recipients chosen for the program, through its registrations.
+     *
+     * @return HasManyThrough<Penerima, Pendaftaran, $this>
+     */
+    public function penerima(): HasManyThrough
+    {
+        return $this->hasManyThrough(Penerima::class, Pendaftaran::class);
     }
 
     /**
