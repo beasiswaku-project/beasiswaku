@@ -126,6 +126,40 @@ class PersyaratanTest extends TestCase
         $this->assertDatabaseCount('persyaratan', 1);
     }
 
+    public function test_duplicate_requirements_are_rejected(): void
+    {
+        Persyaratan::factory()->for($this->program)->dokumen('SKTM')->create();
+
+        $this->actingAs($this->admin)
+            ->post(route('admin.program.persyaratan.store', $this->program), ['jenis' => 'dokumen', 'nilai' => 'sktm'])
+            ->assertSessionHasErrors('jenis');
+
+        $this->assertDatabaseCount('persyaratan', 1);
+    }
+
+    public function test_program_without_requirements_needs_confirmation_to_open(): void
+    {
+        $this->program->update(['deadline' => today()->addWeek()]);
+
+        $this->actingAs($this->admin)
+            ->patch(route('admin.program.status', $this->program), ['status' => 'dibuka'])
+            ->assertSessionHasErrors('status');
+    }
+
+    public function test_requirements_can_be_copied_without_duplicates(): void
+    {
+        $sumber = Program::factory()->create();
+        Persyaratan::factory()->for($sumber)->create();
+        Persyaratan::factory()->for($sumber)->dokumen('SKTM')->create();
+        Persyaratan::factory()->for($this->program)->dokumen('SKTM')->create();
+
+        $this->actingAs($this->admin)
+            ->post(route('admin.program.persyaratan.salin', $this->program), ['sumber_id' => $sumber->id])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(2, $this->program->persyaratan()->count());
+    }
+
     public function test_student_cannot_manage_requirements(): void
     {
         $this->actingAs(User::factory()->create())
