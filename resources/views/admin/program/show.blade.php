@@ -30,6 +30,11 @@
                 Ubah
             </button>
 
+            <form method="POST" action="{{ route('admin.program.duplikat', $program) }}">
+                @csrf
+                <x-button variant="secondary">Duplikat</x-button>
+            </form>
+
             <x-program.delete-button :program="$program" :pendaftaran-count="$program->pendaftaran_count" />
         </div>
     </div>

@@ -15,6 +15,8 @@ use App\Models\Penyedia;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProgramController extends Controller
@@ -97,6 +99,33 @@ class ProgramController extends Controller
         }
 
         return back()->with('success', "Status program diubah menjadi {$program->status->label()}.");
+    }
+
+    /**
+     * Copy a program and its requirements into a new draft.
+     */
+    public function duplikat(Request $request, Program $program): RedirectResponse
+    {
+        if (! $program->penyedia->is_active) {
+            return back()->with('error', 'Program tidak dapat diduplikat karena penyedianya nonaktif.');
+        }
+
+        $salinan = DB::transaction(function () use ($request, $program): Program {
+            $salinan = $program->replicate(['status']);
+            $salinan->judul = Str::limit($program->judul, 190, '').' (salinan)';
+            $salinan->status = StatusProgram::Draft;
+            $salinan->konfigurasi()->associate(KonfigurasiPenilaian::versiTerbaru($request->user()));
+            $salinan->save();
+
+            foreach ($program->persyaratan as $persyaratan) {
+                $salinan->persyaratan()->create($persyaratan->only(['jenis', 'nilai', 'wajib']));
+            }
+
+            return $salinan;
+        });
+
+        return to_route('admin.program.show', $salinan)
+            ->with('success', 'Program diduplikat sebagai draf. Periksa tanggal buka dan deadline sebelum dibuka.');
     }
 
     /**
