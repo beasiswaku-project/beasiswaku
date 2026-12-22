@@ -67,7 +67,7 @@ class ProgramController extends Controller
         return view('admin.program.show', [
             'program' => $program,
             'daftarJenisPersyaratan' => JenisPersyaratan::cases(),
-            ...$this->pilihan(),
+            ...$this->pilihan($program->penyedia_id),
         ]);
     }
 
@@ -118,10 +118,12 @@ class ProgramController extends Controller
      *
      * @return array<string, mixed>
      */
-    private function pilihan(): array
+    private function pilihan(?int $penyediaSaatIni = null): array
     {
         return [
-            'daftarPenyedia' => Penyedia::query()->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
+            'daftarPenyedia' => Penyedia::query()
+                ->where(fn ($query) => $query->where('is_active', true)->orWhere('id', $penyediaSaatIni))
+                ->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
             'daftarKategori' => Kategori::query()->orderBy('nama_kategori')->get(['id', 'nama_kategori']),
             'daftarJenjang' => Jenjang::query()->orderBy('nama_jenjang')->get(['id', 'nama_jenjang']),
             'daftarStatus' => StatusProgram::cases(),
