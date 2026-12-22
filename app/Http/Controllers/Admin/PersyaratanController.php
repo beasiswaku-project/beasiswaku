@@ -7,6 +7,8 @@ use App\Http\Requests\Admin\PersyaratanRequest;
 use App\Models\Persyaratan;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 /**
  * Requirements are listed on the program detail page; they can only change
@@ -57,6 +59,31 @@ class PersyaratanController extends Controller
 
         return to_route('admin.program.show', $persyaratan->program)
             ->with('success', "Syarat \"{$persyaratan->deskripsi()}\" berhasil dihapus.");
+    }
+
+    /**
+     * Copy another program's requirements, skipping ones this program already has.
+     */
+    public function salin(Request $request, Program $program): RedirectResponse
+    {
+        if ($program->isPersyaratanTerkunci()) {
+            return $this->terkunci($program);
+        }
+
+        $data = $request->validate([
+            'sumber_id' => ['required', 'integer', Rule::exists(Program::class, 'id'), Rule::notIn([$program->id])],
+        ], attributes: ['sumber_id' => 'program sumber']);
+
+        $kunci = fn (Persyaratan $syarat): string => $syarat->jenis->value.($syarat->jenis->isDokumen() ? ':'.mb_strtolower((string) $syarat->nilai) : '');
+        $sudahAda = $program->persyaratan->map($kunci);
+        $baru = Program::findOrFail($data['sumber_id'])->persyaratan->reject(fn (Persyaratan $syarat): bool => $sudahAda->contains($kunci($syarat)));
+
+        foreach ($baru as $syarat) {
+            $program->persyaratan()->create($syarat->only(['jenis', 'nilai', 'wajib']));
+        }
+
+        return to_route('admin.program.show', $program)
+            ->with('success', "{$baru->count()} syarat berhasil disalin.");
     }
 
     private function terkunci(Program $program): RedirectResponse

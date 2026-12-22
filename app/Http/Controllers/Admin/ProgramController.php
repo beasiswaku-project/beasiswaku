@@ -70,6 +70,7 @@ class ProgramController extends Controller
         return view('admin.program.show', [
             'program' => $program,
             'daftarJenisPersyaratan' => JenisPersyaratan::cases(),
+            'programSumber' => Program::query()->whereKeyNot($program->id)->has('persyaratan')->orderBy('judul')->get(['id', 'judul']),
             ...$this->pilihan($program->penyedia_id),
         ]);
     }

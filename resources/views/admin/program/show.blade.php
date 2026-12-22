@@ -84,6 +84,18 @@
 
     <x-program.persyaratan :program="$program" :daftar-jenis="$daftarJenisPersyaratan" class="mt-6" />
 
+    @if ($program->pendaftaran_count === 0 && $programSumber->isNotEmpty())
+        <form method="POST" action="{{ route('admin.program.persyaratan.salin', $program) }}" class="mt-4 card flex flex-col gap-3 rounded-2xl p-5 sm:flex-row sm:items-end">
+            @csrf
+            <x-form.select name="sumber_id" label="Salin syarat dari program lain" placeholder="Pilih program" class="sm:w-80" required>
+                @foreach ($programSumber as $sumber)
+                    <option value="{{ $sumber->id }}">{{ $sumber->judul }}</option>
+                @endforeach
+            </x-form.select>
+            <x-button variant="secondary">Salin syarat</x-button>
+        </form>
+    @endif
+
     <x-modal id="program-dialog" title="Ubah program" :data-open-on-load="$errors->hasAny(['judul', 'penyedia_id', 'kategori_id', 'jenjang_id', 'kuota', 'tgl_buka', 'deadline'])">
         <form method="POST" action="{{ route('admin.program.update', $program) }}" class="space-y-5 px-6 py-5" novalidate>
             @csrf

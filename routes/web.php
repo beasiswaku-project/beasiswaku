@@ -37,6 +37,7 @@ Route::middleware(['auth', 'active'])->group(function () {
         Route::resource('program', Admin\ProgramController::class)->except(['create', 'edit']);
         Route::post('/program/{program}/duplikat', [Admin\ProgramController::class, 'duplikat'])->name('program.duplikat');
         Route::patch('/program/{program}/status', [Admin\ProgramController::class, 'status'])->name('program.status');
+        Route::post('/program/{program}/persyaratan/salin', [Admin\PersyaratanController::class, 'salin'])->name('program.persyaratan.salin');
         Route::resource('program.persyaratan', Admin\PersyaratanController::class)->shallow()->only(['store', 'update', 'destroy']);
         Route::resource('program.tahap', Admin\TahapSeleksiController::class)->shallow()->only(['index', 'store', 'update', 'destroy']);
         Route::get('/program/{program}/peringkat', Admin\PeringkatController::class)->name('program.peringkat');
