@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Enums\StatusPenerima;
 use App\Models\Jenjang;
 use App\Models\Kategori;
 use App\Models\Penyedia;
@@ -15,6 +16,14 @@ use Illuminate\Validation\Rule;
  */
 class ProgramRequest extends FormRequest
 {
+    /**
+     * Recipients that still count against the quota (revoked ones do not).
+     */
+    private function jumlahPenerima(): int
+    {
+        return $this->route('program')?->penerima()->where('penerima.status', '!=', StatusPenerima::Dicabut)->count() ?? 0;
+    }
+
     protected function prepareForValidation(): void
     {
         $this->merge([
@@ -39,7 +48,7 @@ class ProgramRequest extends FormRequest
             )],
             'kategori_id' => ['required', 'integer', Rule::exists(Kategori::class, 'id')],
             'jenjang_id' => ['required', 'integer', Rule::exists(Jenjang::class, 'id')],
-            'kuota' => ['required', 'integer', 'between:1,100000'],
+            'kuota' => ['required', 'integer', 'between:1,100000', 'min:'.$this->jumlahPenerima()],
             'tgl_buka' => ['required', 'date'],
             'deadline' => ['required', 'date', 'after_or_equal:tgl_buka'],
         ];
@@ -50,7 +59,10 @@ class ProgramRequest extends FormRequest
      */
     public function messages(): array
     {
-        return ['penyedia_id.exists' => 'Penyedia tidak ditemukan atau sedang nonaktif.'];
+        return [
+            'penyedia_id.exists' => 'Penyedia tidak ditemukan atau sedang nonaktif.',
+            'kuota.min' => 'Kuota tidak boleh di bawah jumlah penerima saat ini (:min).',
+        ];
     }
 
     /**
