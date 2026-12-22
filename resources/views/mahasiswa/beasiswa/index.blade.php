@@ -44,6 +44,13 @@
             @endforeach
         </select>
 
+        <label for="urut" class="sr-only">Urutkan</label>
+        <select id="urut" name="urut" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+            <option value="deadline">Deadline terdekat</option>
+            <option value="judul" @selected($urut === 'judul')>Judul A–Z</option>
+            <option value="kuota" @selected($urut === 'kuota')>Kuota terbanyak</option>
+        </select>
+
         <div class="flex items-center gap-3">
             <x-button variant="secondary">Terapkan</x-button>
             @if ($isFiltered)

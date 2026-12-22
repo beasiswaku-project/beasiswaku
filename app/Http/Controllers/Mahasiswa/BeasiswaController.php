@@ -20,11 +20,15 @@ class BeasiswaController extends Controller
         $search = $request->string('q')->trim()->toString();
         $filter = $request->only(['penyedia', 'kategori', 'jenjang']);
 
+        $urut = $request->string('urut')->toString();
+
         $program = Program::query()
             ->terbuka()
             ->with(['penyedia', 'kategori', 'jenjang'])
             ->search($search)
             ->filter($filter)
+            ->when($urut === 'judul', fn ($query) => $query->orderBy('judul'))
+            ->when($urut === 'kuota', fn ($query) => $query->orderByDesc('kuota'))
             ->orderBy('deadline')
             ->paginate(9)
             ->withQueryString();
@@ -33,6 +37,7 @@ class BeasiswaController extends Controller
             'program' => $program,
             'search' => $search,
             'filter' => $filter,
+            'urut' => $urut,
             'daftarPenyedia' => Penyedia::query()->whereHas('programs', fn ($query) => $query->terbuka())->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
             'daftarKategori' => Kategori::query()->orderBy('nama_kategori')->get(['id', 'nama_kategori']),
             'daftarJenjang' => Jenjang::query()->orderBy('nama_jenjang')->get(['id', 'nama_jenjang']),
