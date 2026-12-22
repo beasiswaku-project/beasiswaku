@@ -41,6 +41,20 @@
         </div>
     </dl>
 
+    <section class="mt-6 card rounded-2xl p-5" aria-labelledby="program-title">
+        <h2 id="program-title" class="font-semibold">Daftar program</h2>
+        <ul class="mt-3 divide-y divide-blue-50 text-sm">
+            @forelse ($penyedia->programs as $program)
+                <li class="flex items-center justify-between gap-4 py-3">
+                    <a href="{{ route('admin.program.show', $program) }}" class="font-medium hover:text-blue-600">{{ $program->judul }}</a>
+                    <x-program.status-badge :program="$program" />
+                </li>
+            @empty
+                <li class="py-3 text-slate-500">Penyedia ini belum memiliki program.</li>
+            @endforelse
+        </ul>
+    </section>
+
     <x-modal id="penyedia-dialog" title="Ubah penyedia" :data-open-on-load="$errors->any()">
         <form method="POST" action="{{ route('admin.penyedia.update', $penyedia) }}" class="space-y-5 px-6 py-5" novalidate>
             @csrf

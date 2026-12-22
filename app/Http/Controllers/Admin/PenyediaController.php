@@ -47,7 +47,7 @@ class PenyediaController extends Controller
 
     public function show(Penyedia $penyedia): View
     {
-        $penyedia->loadCount('programs');
+        $penyedia->loadCount('programs')->load(['programs' => fn ($query) => $query->latest('id')]);
 
         return view('admin.penyedia.show', [
             'penyedia' => $penyedia,
