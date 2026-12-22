@@ -229,14 +229,18 @@ class Program extends Model
     }
 
     /**
-     * Filter programs whose title contains the given keyword.
+     * Filter programs whose title or provider name contains the given keyword.
      *
      * @param  Builder<self>  $query
      */
     #[Scope]
     protected function search(Builder $query, ?string $keyword): void
     {
-        $query->when($keyword, fn (Builder $query) => $query->whereLike('judul', "%{$keyword}%"));
+        $query->when($keyword, fn (Builder $query) => $query->where(
+            fn (Builder $query) => $query
+                ->whereLike('judul', "%{$keyword}%")
+                ->orWhereHas('penyedia', fn (Builder $query) => $query->whereLike('nama_penyedia', "%{$keyword}%"))
+        ));
     }
 
     /**

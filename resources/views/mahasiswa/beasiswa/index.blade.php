@@ -15,7 +15,7 @@
                 name="q"
                 type="search"
                 value="{{ $search }}"
-                placeholder="Cari judul beasiswa"
+                placeholder="Cari judul atau penyedia"
                 class="block w-full rounded-xl border border-blue-100 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
             >
         </div>
