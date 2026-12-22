@@ -25,7 +25,7 @@ class ProgramController extends Controller
     public function index(Request $request): View
     {
         $search = $request->string('q')->trim()->toString();
-        $filter = $request->only(['kategori', 'jenjang', 'status']);
+        $filter = $request->only(['penyedia', 'kategori', 'jenjang', 'status']);
 
         $program = Program::query()
             ->with(['penyedia', 'kategori', 'jenjang'])
@@ -40,6 +40,7 @@ class ProgramController extends Controller
             'program' => $program,
             'search' => $search,
             'filter' => $filter,
+            'semuaPenyedia' => Penyedia::query()->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
             ...$this->pilihan(),
         ]);
     }

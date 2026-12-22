@@ -27,6 +27,14 @@
                     >
                 </div>
 
+                <label for="filter-penyedia" class="sr-only">Filter penyedia</label>
+                <select id="filter-penyedia" name="penyedia" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+                    <option value="">Semua penyedia</option>
+                    @foreach ($semuaPenyedia as $penyedia)
+                        <option value="{{ $penyedia->id }}" @selected(($filter['penyedia'] ?? '') == $penyedia->id)>{{ $penyedia->nama_penyedia }}</option>
+                    @endforeach
+                </select>
+
                 <label for="filter-kategori" class="sr-only">Filter kategori</label>
                 <select id="filter-kategori" name="kategori" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
                     <option value="">Semua kategori</option>

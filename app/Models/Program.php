@@ -243,12 +243,13 @@ class Program extends Model
      * Filter by category, level, and status; empty or unknown values are ignored.
      *
      * @param  Builder<self>  $query
-     * @param  array{kategori?: int|string|null, jenjang?: int|string|null, status?: string|null}  $filter
+     * @param  array{penyedia?: int|string|null, kategori?: int|string|null, jenjang?: int|string|null, status?: string|null}  $filter
      */
     #[Scope]
     protected function filter(Builder $query, array $filter): void
     {
         $query
+            ->when($filter['penyedia'] ?? null, fn (Builder $query, int|string $id) => $query->where('penyedia_id', $id))
             ->when($filter['kategori'] ?? null, fn (Builder $query, int|string $id) => $query->where('kategori_id', $id))
             ->when($filter['jenjang'] ?? null, fn (Builder $query, int|string $id) => $query->where('jenjang_id', $id))
             ->when(StatusProgram::tryFrom((string) ($filter['status'] ?? '')), fn (Builder $query, StatusProgram $status) => $query->where('status', $status));
