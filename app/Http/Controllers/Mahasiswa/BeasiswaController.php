@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Mahasiswa;
 use App\Http\Controllers\Controller;
 use App\Models\Jenjang;
 use App\Models\Kategori;
+use App\Models\Penyedia;
 use App\Models\Program;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -17,7 +18,7 @@ class BeasiswaController extends Controller
     public function index(Request $request): View
     {
         $search = $request->string('q')->trim()->toString();
-        $filter = $request->only(['kategori', 'jenjang']);
+        $filter = $request->only(['penyedia', 'kategori', 'jenjang']);
 
         $program = Program::query()
             ->terbuka()
@@ -32,6 +33,7 @@ class BeasiswaController extends Controller
             'program' => $program,
             'search' => $search,
             'filter' => $filter,
+            'daftarPenyedia' => Penyedia::query()->whereHas('programs', fn ($query) => $query->terbuka())->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
             'daftarKategori' => Kategori::query()->orderBy('nama_kategori')->get(['id', 'nama_kategori']),
             'daftarJenjang' => Jenjang::query()->orderBy('nama_jenjang')->get(['id', 'nama_jenjang']),
         ]);
