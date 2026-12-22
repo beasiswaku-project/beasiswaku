@@ -74,6 +74,10 @@
                 @endforeach
             </x-form.select>
 
+            @if ($program->persyaratan->isEmpty() && $program->status !== \App\Enums\StatusProgram::Dibuka)
+                <x-form.checkbox name="tanpa_syarat" label="Buka tanpa persyaratan" description="Program akan terbuka umum." :checked="false" />
+            @endif
+
             <x-button variant="secondary">Simpan status</x-button>
         </form>
     </section>

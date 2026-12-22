@@ -154,7 +154,7 @@ class ProgramTest extends TestCase
         $program = Program::factory()->create(['deadline' => today()->addWeek()]);
 
         $this->actingAs($this->admin)
-            ->patch(route('admin.program.status', $program), ['status' => 'dibuka'])
+            ->patch(route('admin.program.status', $program), ['status' => 'dibuka', 'tanpa_syarat' => '1'])
             ->assertSessionHasNoErrors();
         $this->assertSame(StatusProgram::Dibuka, $program->refresh()->status);
 
