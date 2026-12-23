@@ -35,6 +35,9 @@
         <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Periode pendaftaran</dt>
             <dd class="mt-1 font-semibold">{{ $program->tgl_buka?->translatedFormat('j M Y') ?? '–' }} – {{ $program->deadline?->translatedFormat('j M Y') ?? '–' }}</dd>
+            @if ($sisa = $program->labelSisaHari())
+                <dd class="mt-1 text-sm text-blue-700">{{ $sisa }}</dd>
+            @endif
         </div>
         <div class="card rounded-2xl p-5">
             <dt class="text-sm text-slate-500">Kuota</dt>
@@ -67,6 +70,7 @@
                             {{ $persyaratan->deskripsi() }}
                             <span class="text-slate-500">({{ $persyaratan->wajib ? 'wajib' : 'preferensi' }})</span>
                             @if ($profil && ! $persyaratan->jenis->isDokumen())
+                                <span class="block text-slate-500">{{ $persyaratan->keteranganProfil($profil) }}</span>
                                 <span class="sr-only">{{ $persyaratan->isTerpenuhiOleh($profil) ? 'terpenuhi' : 'belum terpenuhi' }}</span>
                             @endif
                         </span>

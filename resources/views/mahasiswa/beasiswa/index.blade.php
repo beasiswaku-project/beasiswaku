@@ -15,10 +15,18 @@
                 name="q"
                 type="search"
                 value="{{ $search }}"
-                placeholder="Cari judul beasiswa"
+                placeholder="Cari judul atau penyedia"
                 class="block w-full rounded-xl border border-blue-100 bg-white py-2.5 pr-3.5 pl-10 text-sm placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none"
             >
         </div>
+
+        <label for="filter-penyedia" class="sr-only">Filter penyedia</label>
+        <select id="filter-penyedia" name="penyedia" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+            <option value="">Semua penyedia</option>
+            @foreach ($daftarPenyedia as $penyedia)
+                <option value="{{ $penyedia->id }}" @selected(($filter['penyedia'] ?? '') == $penyedia->id)>{{ $penyedia->nama_penyedia }}</option>
+            @endforeach
+        </select>
 
         <label for="filter-kategori" class="sr-only">Filter kategori</label>
         <select id="filter-kategori" name="kategori" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
@@ -34,6 +42,13 @@
             @foreach ($daftarJenjang as $jenjang)
                 <option value="{{ $jenjang->id }}" @selected(($filter['jenjang'] ?? '') == $jenjang->id)>{{ $jenjang->nama_jenjang }}</option>
             @endforeach
+        </select>
+
+        <label for="urut" class="sr-only">Urutkan</label>
+        <select id="urut" name="urut" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+            <option value="deadline">Deadline terdekat</option>
+            <option value="judul" @selected($urut === 'judul')>Judul A–Z</option>
+            <option value="kuota" @selected($urut === 'kuota')>Kuota terbanyak</option>
         </select>
 
         <div class="flex items-center gap-3">

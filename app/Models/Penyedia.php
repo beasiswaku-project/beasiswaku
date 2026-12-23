@@ -12,51 +12,34 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
-/**
- * A scholarship provider (government, company, campus, or foundation).
- */
 #[Table('penyedia', timestamps: false)]
-#[Fillable(['nama_penyedia', 'jenis', 'kontak', 'alamat'])]
+#[Fillable(['nama_penyedia', 'jenis', 'kontak', 'alamat', 'is_active'])]
 class Penyedia extends Model
 {
     /** @use HasFactory<PenyediaFactory> */
     use HasFactory;
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
+    /** @var array<string, mixed> */
+    protected $attributes = ['is_active' => true];
+
     protected function casts(): array
     {
         return [
             'jenis' => JenisPenyedia::class,
+            'is_active' => 'boolean',
         ];
     }
 
-    /**
-     * Scholarship programs offered by this provider.
-     *
-     * @return HasMany<Program, $this>
-     */
     public function programs(): HasMany
     {
         return $this->hasMany(Program::class);
     }
 
-    /**
-     * A provider may only be deleted while it has no program.
-     */
     public function isDeletable(): bool
     {
         return ! $this->programs()->exists();
     }
 
-    /**
-     * Filter providers whose name or contact contains the given keyword.
-     *
-     * @param  Builder<self>  $query
-     */
     #[Scope]
     protected function search(Builder $query, ?string $keyword): void
     {
@@ -68,10 +51,16 @@ class Penyedia extends Model
     }
 
     /**
-     * Filter providers by type; unknown values show every provider.
+     * Filter by active state; any other value shows every provider.
      *
      * @param  Builder<self>  $query
      */
+    #[Scope]
+    protected function ofStatus(Builder $query, ?string $status): void
+    {
+        $query->when(in_array($status, ['aktif', 'nonaktif'], true), fn (Builder $query) => $query->where('is_active', $status === 'aktif'));
+    }
+
     #[Scope]
     protected function ofJenis(Builder $query, ?string $jenis): void
     {

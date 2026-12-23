@@ -19,6 +19,9 @@
         <div>
             <dt class="text-slate-500">Deadline</dt>
             <dd class="font-medium">{{ $program->deadline?->translatedFormat('j M Y') ?? '–' }}</dd>
+            @if ($sisa = $program->labelSisaHari())
+                <dd class="text-xs text-blue-700">{{ $sisa }}</dd>
+            @endif
         </div>
         <div>
             <dt class="text-slate-500">Kuota</dt>

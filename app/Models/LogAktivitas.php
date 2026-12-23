@@ -29,6 +29,7 @@ class LogAktivitas extends Model
         'penilaian.hapus' => 'Hapus nilai',
         'dokumen.verifikasi' => 'Verifikasi dokumen',
         'pendaftaran.ubah_status' => 'Ubah status pendaftaran',
+        'penyedia.ubah_status' => 'Ubah status penyedia',
         'program.ubah_status' => 'Ubah status program',
         'penerima.tetapkan' => 'Tetapkan penerima',
         'penerima.ubah_status' => 'Ubah status penerima',

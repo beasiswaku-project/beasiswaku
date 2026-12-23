@@ -15,6 +15,8 @@ use App\Models\Penyedia;
 use App\Models\Program;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class ProgramController extends Controller
@@ -25,7 +27,7 @@ class ProgramController extends Controller
     public function index(Request $request): View
     {
         $search = $request->string('q')->trim()->toString();
-        $filter = $request->only(['kategori', 'jenjang', 'status']);
+        $filter = $request->only(['penyedia', 'kategori', 'jenjang', 'status']);
 
         $program = Program::query()
             ->with(['penyedia', 'kategori', 'jenjang'])
@@ -40,6 +42,7 @@ class ProgramController extends Controller
             'program' => $program,
             'search' => $search,
             'filter' => $filter,
+            'semuaPenyedia' => Penyedia::query()->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
             ...$this->pilihan(),
         ]);
     }
@@ -67,7 +70,8 @@ class ProgramController extends Controller
         return view('admin.program.show', [
             'program' => $program,
             'daftarJenisPersyaratan' => JenisPersyaratan::cases(),
-            ...$this->pilihan(),
+            'programSumber' => Program::query()->whereKeyNot($program->id)->has('persyaratan')->orderBy('judul')->get(['id', 'judul']),
+            ...$this->pilihan($program->penyedia_id),
         ]);
     }
 
@@ -99,6 +103,33 @@ class ProgramController extends Controller
     }
 
     /**
+     * Copy a program and its requirements into a new draft.
+     */
+    public function duplikat(Request $request, Program $program): RedirectResponse
+    {
+        if (! $program->penyedia->is_active) {
+            return back()->with('error', 'Program tidak dapat diduplikat karena penyedianya nonaktif.');
+        }
+
+        $salinan = DB::transaction(function () use ($request, $program): Program {
+            $salinan = $program->replicate(['status']);
+            $salinan->judul = Str::limit($program->judul, 190, '').' (salinan)';
+            $salinan->status = StatusProgram::Draft;
+            $salinan->konfigurasi()->associate(KonfigurasiPenilaian::versiTerbaru($request->user()));
+            $salinan->save();
+
+            foreach ($program->persyaratan as $persyaratan) {
+                $salinan->persyaratan()->create($persyaratan->only(['jenis', 'nilai', 'wajib']));
+            }
+
+            return $salinan;
+        });
+
+        return to_route('admin.program.show', $salinan)
+            ->with('success', 'Program diduplikat sebagai draf. Periksa tanggal buka dan deadline sebelum dibuka.');
+    }
+
+    /**
      * Delete the program when nobody has registered for it.
      */
     public function destroy(Program $program): RedirectResponse
@@ -118,10 +149,12 @@ class ProgramController extends Controller
      *
      * @return array<string, mixed>
      */
-    private function pilihan(): array
+    private function pilihan(?int $penyediaSaatIni = null): array
     {
         return [
-            'daftarPenyedia' => Penyedia::query()->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
+            'daftarPenyedia' => Penyedia::query()
+                ->where(fn ($query) => $query->where('is_active', true)->orWhere('id', $penyediaSaatIni))
+                ->orderBy('nama_penyedia')->get(['id', 'nama_penyedia']),
             'daftarKategori' => Kategori::query()->orderBy('nama_kategori')->get(['id', 'nama_kategori']),
             'daftarJenjang' => Jenjang::query()->orderBy('nama_jenjang')->get(['id', 'nama_jenjang']),
             'daftarStatus' => StatusProgram::cases(),

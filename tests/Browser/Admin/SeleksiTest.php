@@ -40,6 +40,7 @@ class SeleksiTest extends DuskTestCase
             $browser->loginAs($this->admin)
                 ->visit('/admin/program/'.$program->id)
                 ->select('status', StatusProgram::Dibuka->value)
+                ->check('tanpa_syarat')
                 ->press('Simpan status')
                 ->waitForText('Status program diubah menjadi Dibuka');
         });

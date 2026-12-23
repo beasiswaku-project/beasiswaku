@@ -1,7 +1,8 @@
+
 @php
     /** Form state restored after a failed validation, so the dialog reopens in the right mode. */
     $editingId = old('_form') === 'edit' ? old('penyedia_id') : null;
-    $isFiltered = $search !== '' || $jenis !== '';
+    $isFiltered = $search !== '' || $jenis !== '' || $status !== '';
 @endphp
 
 <x-layouts.app title="Penyedia beasiswa" :breadcrumbs="['Admin', 'Beasiswa', 'Penyedia']">
@@ -40,6 +41,13 @@
                     @endforeach
                 </select>
 
+                <label for="filter-status" class="sr-only">Filter status penyedia</label>
+                <select id="filter-status" name="status" class="block w-full rounded-xl border border-blue-100 bg-white px-3.5 py-2.5 text-sm focus:border-blue-500 focus:ring-4 focus:ring-blue-100 focus:outline-none sm:w-auto">
+                    <option value="">Semua status</option>
+                    <option value="aktif" @selected($status === 'aktif')>Aktif</option>
+                    <option value="nonaktif" @selected($status === 'nonaktif')>Nonaktif</option>
+                </select>
+
                 <div class="flex items-center gap-3">
                     <x-button variant="secondary">Terapkan</x-button>
                     @if ($isFiltered)
@@ -69,6 +77,7 @@
                         <th scope="col" class="px-5 py-3.5 font-semibold">Jenis</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Kontak</th>
                         <th scope="col" class="px-5 py-3.5 font-semibold">Program</th>
+                        <th scope="col" class="px-5 py-3.5 font-semibold">Status</th>
                         <th scope="col" class="px-5 py-3.5 text-right font-semibold">Aksi</th>
                     </tr>
                 </thead>
@@ -76,13 +85,41 @@
                     @forelse ($penyedia as $item)
                         <tr class="hover:bg-blue-50">
                             <td class="px-5 py-4 font-medium">
-                                <a href="{{ route('admin.penyedia.show', $item) }}" class="hover:text-blue-600">{{ $item->nama_penyedia }}</a>
+                                <a href="{{ route('admin.penyedia.show', $item) }}" class="hover:text-blue-600">
+                                    {{ $item->nama_penyedia }}
+                                </a>
                             </td>
+
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->jenis->label() }}</td>
                             <td class="px-5 py-4 text-slate-500">{{ $item->kontak ?? '–' }}</td>
                             <td class="px-5 py-4 whitespace-nowrap">{{ $item->programs_count }} program</td>
+
                             <td class="px-5 py-4">
-                                <div class="flex items-center justify-end gap-1">
+                                @if ($item->is_active)
+                                    <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                                        Aktif
+                                    </span>
+                                @else
+                                    <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                                        Nonaktif
+                                    </span>
+                                @endif
+                            </td>
+
+                            <td class="px-5 py-4">
+                                <div class="flex items-center justify-end gap-2">
+                                    <form method="POST" action="{{ route('admin.penyedia.status', $item) }}">
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button
+                                            type="submit"
+                                            class="rounded-lg px-3 py-2 text-xs font-semibold {{ $item->is_active ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-green-50 text-green-600 hover:bg-green-100' }}"
+                                        >
+                                            {{ $item->is_active ? 'Nonaktifkan' : 'Aktifkan' }}
+                                        </button>
+                                    </form>
+
                                     <button
                                         type="button"
                                         class="rounded-lg p-2 text-slate-700 hover:bg-blue-50"
@@ -103,7 +140,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="px-5 py-12 text-center text-slate-500">
+                            <td colspan="6" class="px-5 py-12 text-center text-slate-500">
                                 @if ($isFiltered)
                                     Tidak ada penyedia yang cocok dengan filter ini.
                                 @else

@@ -37,6 +37,13 @@ class StatusProgramRequest extends FormRequest
                 /** @var Program $program */
                 $program = $this->route('program');
 
+                if ($this->input('status') === StatusProgram::Dibuka->value
+                    && $program->status !== StatusProgram::Dibuka
+                    && ! $this->boolean('tanpa_syarat')
+                    && $program->persyaratan()->doesntExist()) {
+                    $validator->errors()->add('status', 'Program belum punya persyaratan. Tambahkan syarat, atau centang konfirmasi untuk membukanya sebagai terbuka umum.');
+                }
+
                 if ($this->input('status') === StatusProgram::Dibuka->value && $program->deadline?->lt(today())) {
                     $validator->errors()->add('status', 'Program tidak dapat dibuka karena deadline sudah lewat. Ubah deadline terlebih dahulu.');
                 }

@@ -216,6 +216,20 @@ class Program extends Model
     }
 
     /**
+     * Short text on how close the deadline is, or null when there is none or it has passed.
+     */
+    public function labelSisaHari(): ?string
+    {
+        if ($this->deadline === null || $this->deadline->lt(today())) {
+            return null;
+        }
+
+        $hari = (int) today()->diffInDays($this->deadline);
+
+        return $hari === 0 ? 'Ditutup hari ini' : "{$hari} hari lagi";
+    }
+
+    /**
      * Programs students can currently see and apply to; see isTerbuka().
      *
      * @param  Builder<self>  $query
@@ -229,26 +243,31 @@ class Program extends Model
     }
 
     /**
-     * Filter programs whose title contains the given keyword.
+     * Filter programs whose title or provider name contains the given keyword.
      *
      * @param  Builder<self>  $query
      */
     #[Scope]
     protected function search(Builder $query, ?string $keyword): void
     {
-        $query->when($keyword, fn (Builder $query) => $query->whereLike('judul', "%{$keyword}%"));
+        $query->when($keyword, fn (Builder $query) => $query->where(
+            fn (Builder $query) => $query
+                ->whereLike('judul', "%{$keyword}%")
+                ->orWhereHas('penyedia', fn (Builder $query) => $query->whereLike('nama_penyedia', "%{$keyword}%"))
+        ));
     }
 
     /**
      * Filter by category, level, and status; empty or unknown values are ignored.
      *
      * @param  Builder<self>  $query
-     * @param  array{kategori?: int|string|null, jenjang?: int|string|null, status?: string|null}  $filter
+     * @param  array{penyedia?: int|string|null, kategori?: int|string|null, jenjang?: int|string|null, status?: string|null}  $filter
      */
     #[Scope]
     protected function filter(Builder $query, array $filter): void
     {
         $query
+            ->when($filter['penyedia'] ?? null, fn (Builder $query, int|string $id) => $query->where('penyedia_id', $id))
             ->when($filter['kategori'] ?? null, fn (Builder $query, int|string $id) => $query->where('kategori_id', $id))
             ->when($filter['jenjang'] ?? null, fn (Builder $query, int|string $id) => $query->where('jenjang_id', $id))
             ->when(StatusProgram::tryFrom((string) ($filter['status'] ?? '')), fn (Builder $query, StatusProgram $status) => $query->where('status', $status));
