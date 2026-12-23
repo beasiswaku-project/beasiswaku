@@ -1,6 +1,6 @@
 @props(['pendaftaran', 'rincian'])
 
-@php($angka = fn (?float $nilai): string => $nilai === null ? '–' : number_format($nilai, 2, ',', '.'))
+@php($angka = \App\Support\Format\Nilai::format(...))
 
 {{-- Every component of the final score with its weight, so the result can be traced (KF-22). --}}
 <section {{ $attributes->class('overflow-hidden card rounded-2xl') }} aria-labelledby="rincian-title">

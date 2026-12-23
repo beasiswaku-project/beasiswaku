@@ -34,7 +34,7 @@ class JadwalWawancaraRequest extends FormRequest
         return [
             ...$this->isMethod('POST')
                 ? ['pendaftaran_id' => ['required', 'integer', Rule::exists('pendaftaran', 'id')]]
-                : ['status' => ['required', Rule::in([StatusJadwal::Dijadwalkan->value, StatusJadwal::Selesai->value])]],
+                : ['status' => ['required', Rule::enum(StatusJadwal::class)->only(StatusJadwal::dapatDipilihAdmin())]],
             'tanggal' => ['required', 'date', ...$this->isMethod('POST') || $this->input('status') === StatusJadwal::Dijadwalkan->value ? ['after:now'] : []],
             'lokasi_atau_link' => ['required', 'string', 'max:255'],
         ];
@@ -50,7 +50,7 @@ class JadwalWawancaraRequest extends FormRequest
         if (! $this->isMethod('POST')) {
             return [
                 function (Validator $validator): void {
-                    if ($this->jadwal()->status === StatusJadwal::Dibatalkan) {
+                    if (! $this->jadwal()->status->isDapatDiubah()) {
                         $validator->errors()->add('status', 'Jadwal yang sudah dibatalkan tidak dapat diubah. Buat jadwal baru.');
                     }
                 },
