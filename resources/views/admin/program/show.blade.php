@@ -13,7 +13,7 @@
             <p class="mt-2 text-slate-500">{{ $program->penyedia->nama_penyedia }} · {{ $program->kategori->nama_kategori }} · {{ $program->jenjang->nama_jenjang }}</p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             <a href="{{ route('admin.program.tahap.index', $program) }}" class="inline-flex items-center gap-2 rounded-xl border border-blue-100 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">
                 <x-icon name="clipboard-check" class="size-4" />
                 Tahap seleksi
