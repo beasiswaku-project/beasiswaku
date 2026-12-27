@@ -68,6 +68,7 @@ class PencairanRequest extends FormRequest
         return [
             'periode.unique' => 'Pencairan untuk periode ini sudah dicatat.',
             'tgl_cair.required_if' => 'Isi tanggal cair untuk pencairan yang sudah cair.',
+            'tgl_cair.before_or_equal' => 'Tanggal cair tidak boleh melewati hari ini.',
         ];
     }
 

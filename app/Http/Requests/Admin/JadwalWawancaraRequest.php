@@ -92,6 +92,18 @@ class JadwalWawancaraRequest extends FormRequest
         ];
     }
 
+    /**
+     * Get custom messages for validator errors.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'tanggal.after' => 'Tanggal dan jam harus setelah waktu sekarang.',
+        ];
+    }
+
     private function jadwal(): JadwalWawancara
     {
         return $this->route('jadwalWawancara');
