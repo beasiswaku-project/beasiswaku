@@ -37,12 +37,12 @@ class TahapSeleksiTest extends TestCase
             ->assertSeeText('Aktif');
     }
 
-    public function test_admin_can_activate_a_stage_at_its_default_position(): void
+    public function test_admin_can_add_a_stage_at_its_default_position(): void
     {
         $this->actingAs($this->admin)
             ->post(route('admin.program.tahap.store', $this->program), ['nama_tahap' => 'wawancara'])
             ->assertRedirect(route('admin.program.tahap.index', $this->program))
-            ->assertSessionHas('success');
+            ->assertSessionHas('success', 'Tahap Wawancara ditambahkan. Ubah statusnya ke Aktif untuk mulai menilai.');
 
         $this->assertDatabaseHas('tahap_seleksi', [
             'program_id' => $this->program->id,
@@ -52,7 +52,7 @@ class TahapSeleksiTest extends TestCase
         ]);
     }
 
-    public function test_a_stage_cannot_be_activated_twice(): void
+    public function test_a_stage_cannot_be_added_twice(): void
     {
         TahapSeleksi::factory()->for($this->program)->create();
 

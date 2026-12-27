@@ -12,8 +12,8 @@ use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 /**
- * Validates activating a stage on a program (POST) and changing a stage's
- * order or status (PUT). Each stage can be activated once per program and
+ * Validates adding a stage to a program (POST) and changing a stage's
+ * order or status (PUT). Each stage can be added once per program and
  * its status only moves forward, so the selection history stays traceable.
  */
 class TahapSeleksiRequest extends FormRequest
@@ -89,7 +89,7 @@ class TahapSeleksiRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'nama_tahap.unique' => 'Tahap ini sudah aktif pada program.',
+            'nama_tahap.unique' => 'Tahap ini sudah ditambahkan ke program.',
             'urutan.unique' => 'Urutan ini sudah dipakai tahap lain.',
         ];
     }

@@ -16,7 +16,7 @@ use Tests\DuskTestCase;
  *
  * Strategi pengujian (black-box, E2E):
  * - Partisi status tahap: maju (Belum aktif → Aktif → Selesai) diterima, mundur ditolak.
- * - Partisi aktivasi: tahap yang belum aktif bisa diaktifkan, tahap yang sudah aktif tidak muncul lagi di pilihan.
+ * - Partisi penambahan: tahap yang belum ada bisa ditambahkan, tahap yang sudah ada tidak muncul lagi di pilihan.
  * - Kondisi batas urutan (1–10): 10 diterima, 11 ditolak, dan urutan yang sudah dipakai tahap lain ditolak.
  * - Partisi hapus: tahap Belum aktif bisa dihapus, tahap yang sudah berjalan tidak menampilkan tombol hapus.
  */
@@ -36,15 +36,15 @@ class TahapSeleksiTest extends DuskTestCase
         $this->program = Program::factory()->dibuka()->create(['judul' => 'Beasiswa Dusk Tahap']);
     }
 
-    public function test_admin_dapat_mengaktifkan_tahap_di_urutan_bawaan(): void
+    public function test_admin_dapat_menambah_tahap_di_urutan_bawaan(): void
     {
         $this->browse(function (Browser $browser) {
             $browser->loginAs($this->admin)
                 ->visit($this->halamanTahap())
                 ->assertSee('Belum ada tahap seleksi')
                 ->select('nama_tahap', NamaTahap::Wawancara->value)
-                ->press('Aktifkan')
-                ->waitForText('Tahap Wawancara berhasil diaktifkan.')
+                ->press('Tambah tahap')
+                ->waitForText('Tahap Wawancara ditambahkan. Ubah statusnya ke Aktif untuk mulai menilai.')
                 ->assertSee('2. Wawancara')
                 ->assertSelectMissingOption('nama_tahap', NamaTahap::Wawancara->value);
         });
