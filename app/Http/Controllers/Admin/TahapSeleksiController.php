@@ -16,7 +16,7 @@ use Illuminate\View\View;
 class TahapSeleksiController extends Controller
 {
     /**
-     * Display the program's selection stages and the ones not activated yet.
+     * Display the program's selection stages and the ones not added yet.
      */
     public function index(Program $program): View
     {
@@ -32,7 +32,8 @@ class TahapSeleksiController extends Controller
     }
 
     /**
-     * Activate a fixed stage on the program at its default position.
+     * Add a fixed stage to the program at its default position. It starts as
+     * "Belum aktif" until the admin moves its status forward.
      */
     public function store(TahapSeleksiRequest $request, Program $program): RedirectResponse
     {
@@ -46,7 +47,7 @@ class TahapSeleksiController extends Controller
         $program->tahapSeleksi()->save($tahap);
 
         return to_route('admin.program.tahap.index', $program)
-            ->with('success', "Tahap {$nama->label()} berhasil diaktifkan.");
+            ->with('success', "Tahap {$nama->label()} ditambahkan. Ubah statusnya ke Aktif untuk mulai menilai.");
     }
 
     /**
