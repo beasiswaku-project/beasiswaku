@@ -52,6 +52,6 @@ Chrome 159 diuji lewat Laravel Dusk. **Safari, Firefox, dan ponsel fisik belum d
 | ID | Temuan | Status |
 | --- | --- | --- |
 | NF-01 | Header keamanan dasar belum dikirim | Diperbaiki, ada test otomatis |
-| NF-02 | `composer audit` melaporkan celah pada Laravel, Symfony, Guzzle, dan beberapa paket lain | Diperbaiki di BEAS-45 (branch `Galang`, menunggu merge): `composer audit` turun dari 85 peringatan menjadi 0. Celah npm `ws` dan `es-toolkit` juga ditutup. Satu celah kritis pada server pengembangan Vite 8.3.5 (GHSA-p4f5-76q4-ffq7) masih terbuka; jangan jalankan `npm run dev` dengan opsi `--host` |
+| NF-02 | `composer audit` melaporkan celah pada Laravel, Symfony, Guzzle, dan beberapa paket lain | Diperbaiki di BEAS-45 (PR #47): `composer audit` turun dari 85 peringatan menjadi 0. Celah npm `ws` dan `es-toolkit` juga ditutup. Celah kritis pada server pengembangan Vite 8.3.5 (GHSA-p4f5-76q4-ffq7) ditutup di BEAS-46 dengan Vite 8.3.7: `npm audit` 0 celah |
 | NF-03 | Detail program admin meluber di layar ponsel | Diperbaiki |
 | NF-04 | CSP dan HSTS belum dipasang | Terbuka, diatur saat aplikasi dipasang di server HTTPS |
