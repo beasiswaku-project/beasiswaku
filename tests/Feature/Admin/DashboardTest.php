@@ -127,4 +127,11 @@ class DashboardTest extends TestCase
             ->get(route('admin.dashboard.kesenjangan'))
             ->assertForbidden();
     }
+
+    public function test_students_cannot_open_the_admin_dashboard(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.dashboard'))
+            ->assertForbidden();
+    }
 }
